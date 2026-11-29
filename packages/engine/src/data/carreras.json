@@ -1,0 +1,1055 @@
+[
+ {
+  "id": "C01",
+  "nombre": "Ingeniería de Sistemas",
+  "tipo": "U",
+  "area": "Tecnología",
+  "dur": 5,
+  "min": 0,
+  "max": 2200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Inglés"
+  ],
+  "int": [
+   "tecnología",
+   "resolver problemas"
+  ],
+  "sal": [
+   "Desarrollo de software",
+   "Análisis de sistemas",
+   "Gestión de proyectos TI"
+  ]
+ },
+ {
+  "id": "C02",
+  "nombre": "Ciencia de Datos",
+  "tipo": "U",
+  "area": "Tecnología",
+  "dur": 5,
+  "min": 0,
+  "max": 2400,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "datos",
+   "investigar",
+   "tecnología"
+  ],
+  "sal": [
+   "Análisis de datos",
+   "Ciencia de datos",
+   "Análisis de negocios"
+  ]
+ },
+ {
+  "id": "C03",
+  "nombre": "Ingeniería de Software",
+  "tipo": "U",
+  "area": "Tecnología",
+  "dur": 5,
+  "min": 900,
+  "max": 2500,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Inglés"
+  ],
+  "int": [
+   "programar",
+   "crear aplicaciones"
+  ],
+  "sal": [
+   "Desarrollo web o móvil",
+   "Control de calidad",
+   "Arquitectura de software"
+  ]
+ },
+ {
+  "id": "C04",
+  "nombre": "Ciberseguridad",
+  "tipo": "U",
+  "area": "Tecnología",
+  "dur": 5,
+  "min": 900,
+  "max": 2400,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Inglés"
+  ],
+  "int": [
+   "seguridad digital",
+   "investigar",
+   "tecnología"
+  ],
+  "sal": [
+   "Análisis de seguridad",
+   "Auditoría de sistemas",
+   "Respuesta a incidentes"
+  ]
+ },
+ {
+  "id": "C05",
+  "nombre": "Ingeniería Electrónica",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 2200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "circuitos",
+   "robótica",
+   "armar cosas"
+  ],
+  "sal": [
+   "Diseño electrónico",
+   "Automatización",
+   "Telecomunicaciones"
+  ]
+ },
+ {
+  "id": "C06",
+  "nombre": "Ingeniería Industrial",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 2300,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "organizar",
+   "mejorar procesos",
+   "negocios"
+  ],
+  "sal": [
+   "Mejora de procesos",
+   "Logística",
+   "Producción"
+  ]
+ },
+ {
+  "id": "C07",
+  "nombre": "Ingeniería Civil",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 2400,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "construcción",
+   "diseño",
+   "trabajo de campo"
+  ],
+  "sal": [
+   "Obras",
+   "Proyectos",
+   "Supervisión"
+  ]
+ },
+ {
+  "id": "C08",
+  "nombre": "Ingeniería Mecánica",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 2200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "máquinas",
+   "armar cosas"
+  ],
+  "sal": [
+   "Mantenimiento",
+   "Diseño mecánico",
+   "Energía"
+  ]
+ },
+ {
+  "id": "C09",
+  "nombre": "Ingeniería Ambiental",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 1900,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Ciencia y Tecnología",
+   "Matemática"
+  ],
+  "int": [
+   "medio ambiente",
+   "naturaleza",
+   "investigar"
+  ],
+  "sal": [
+   "Gestión ambiental",
+   "Consultoría",
+   "Fiscalización"
+  ]
+ },
+ {
+  "id": "C10",
+  "nombre": "Ingeniería de Minas",
+  "tipo": "U",
+  "area": "Ingeniería",
+  "dur": 5,
+  "min": 0,
+  "max": 2300,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión",
+   "examen médico para prácticas"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "trabajo de campo",
+   "naturaleza",
+   "máquinas"
+  ],
+  "sal": [
+   "Operaciones mineras",
+   "Seguridad",
+   "Planeamiento de mina"
+  ]
+ },
+ {
+  "id": "C11",
+  "nombre": "Medicina Humana",
+  "tipo": "U",
+  "area": "Salud",
+  "dur": 7,
+  "min": 0,
+  "max": 4500,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión muy competitivo"
+  ],
+  "cur": [
+   "Ciencia y Tecnología",
+   "Comunicación"
+  ],
+  "int": [
+   "salud",
+   "ayudar a personas",
+   "investigar"
+  ],
+  "sal": [
+   "Medicina general",
+   "Especialidades",
+   "Salud pública"
+  ]
+ },
+ {
+  "id": "C12",
+  "nombre": "Enfermería",
+  "tipo": "U",
+  "area": "Salud",
+  "dur": 5,
+  "min": 0,
+  "max": 1800,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Ciencia y Tecnología",
+   "Comunicación"
+  ],
+  "int": [
+   "salud",
+   "ayudar a personas"
+  ],
+  "sal": [
+   "Hospitales y clínicas",
+   "Salud comunitaria",
+   "Salud ocupacional"
+  ]
+ },
+ {
+  "id": "C13",
+  "nombre": "Psicología",
+  "tipo": "U",
+  "area": "Salud",
+  "dur": 5,
+  "min": 0,
+  "max": 2000,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Comunicación",
+   "Ciencias Sociales"
+  ],
+  "int": [
+   "escuchar",
+   "ayudar a personas",
+   "investigar"
+  ],
+  "sal": [
+   "Psicología clínica",
+   "Psicología educativa",
+   "Recursos humanos"
+  ]
+ },
+ {
+  "id": "C14",
+  "nombre": "Odontología",
+  "tipo": "U",
+  "area": "Salud",
+  "dur": 5,
+  "min": 0,
+  "max": 3000,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión",
+   "costo de instrumental"
+  ],
+  "cur": [
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "salud",
+   "trabajo manual de precisión"
+  ],
+  "sal": [
+   "Consultorio",
+   "Clínicas",
+   "Salud pública"
+  ]
+ },
+ {
+  "id": "C15",
+  "nombre": "Nutrición y Dietética",
+  "tipo": "U",
+  "area": "Salud",
+  "dur": 5,
+  "min": 0,
+  "max": 1900,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "salud",
+   "deporte",
+   "alimentación"
+  ],
+  "sal": [
+   "Nutrición clínica",
+   "Nutrición deportiva",
+   "Industria alimentaria"
+  ]
+ },
+ {
+  "id": "C16",
+  "nombre": "Administración",
+  "tipo": "U",
+  "area": "Negocios",
+  "dur": 5,
+  "min": 0,
+  "max": 2100,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Comunicación"
+  ],
+  "int": [
+   "liderar",
+   "negocios",
+   "organizar"
+  ],
+  "sal": [
+   "Gestión de empresas",
+   "Emprendimiento",
+   "Operaciones"
+  ]
+ },
+ {
+  "id": "C17",
+  "nombre": "Contabilidad",
+  "tipo": "U",
+  "area": "Negocios",
+  "dur": 5,
+  "min": 0,
+  "max": 1800,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática"
+  ],
+  "int": [
+   "orden",
+   "números"
+  ],
+  "sal": [
+   "Contabilidad",
+   "Auditoría",
+   "Tributación"
+  ]
+ },
+ {
+  "id": "C18",
+  "nombre": "Economía",
+  "tipo": "U",
+  "area": "Negocios",
+  "dur": 5,
+  "min": 0,
+  "max": 2500,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencias Sociales"
+  ],
+  "int": [
+   "analizar",
+   "datos",
+   "sociedad"
+  ],
+  "sal": [
+   "Análisis económico",
+   "Banca",
+   "Sector público"
+  ]
+ },
+ {
+  "id": "C19",
+  "nombre": "Marketing",
+  "tipo": "U",
+  "area": "Negocios",
+  "dur": 5,
+  "min": 700,
+  "max": 2400,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Comunicación",
+   "Arte y Cultura"
+  ],
+  "int": [
+   "creatividad",
+   "negocios",
+   "redes sociales"
+  ],
+  "sal": [
+   "Marketing digital",
+   "Investigación de mercados",
+   "Gestión de marca"
+  ]
+ },
+ {
+  "id": "C20",
+  "nombre": "Negocios Internacionales",
+  "tipo": "U",
+  "area": "Negocios",
+  "dur": 5,
+  "min": 700,
+  "max": 2500,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Inglés",
+   "Matemática"
+  ],
+  "int": [
+   "idiomas",
+   "negocios",
+   "viajar"
+  ],
+  "sal": [
+   "Comercio exterior",
+   "Aduanas",
+   "Ventas internacionales"
+  ]
+ },
+ {
+  "id": "C21",
+  "nombre": "Derecho",
+  "tipo": "U",
+  "area": "Sociales y comunicación",
+  "dur": 6,
+  "min": 0,
+  "max": 2200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Comunicación",
+   "Ciencias Sociales"
+  ],
+  "int": [
+   "debatir",
+   "leer",
+   "justicia"
+  ],
+  "sal": [
+   "Abogacía",
+   "Asesoría legal",
+   "Sector público"
+  ]
+ },
+ {
+  "id": "C22",
+  "nombre": "Ciencias de la Comunicación",
+  "tipo": "U",
+  "area": "Sociales y comunicación",
+  "dur": 5,
+  "min": 0,
+  "max": 2200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Comunicación",
+   "Arte y Cultura"
+  ],
+  "int": [
+   "contar historias",
+   "medios",
+   "creatividad"
+  ],
+  "sal": [
+   "Periodismo",
+   "Comunicación corporativa",
+   "Producción audiovisual"
+  ]
+ },
+ {
+  "id": "C23",
+  "nombre": "Educación",
+  "tipo": "U",
+  "area": "Sociales y comunicación",
+  "dur": 5,
+  "min": 0,
+  "max": 1200,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Comunicación",
+   "Ciencias Sociales"
+  ],
+  "int": [
+   "enseñar",
+   "ayudar a personas"
+  ],
+  "sal": [
+   "Docencia",
+   "Tutoría",
+   "Diseño de materiales"
+  ]
+ },
+ {
+  "id": "C24",
+  "nombre": "Trabajo Social",
+  "tipo": "U",
+  "area": "Sociales y comunicación",
+  "dur": 5,
+  "min": 0,
+  "max": 1300,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión"
+  ],
+  "cur": [
+   "Ciencias Sociales",
+   "Comunicación"
+  ],
+  "int": [
+   "ayudar a personas",
+   "comunidad"
+  ],
+  "sal": [
+   "Programas sociales",
+   "Salud",
+   "Recursos humanos"
+  ]
+ },
+ {
+  "id": "C25",
+  "nombre": "Arquitectura",
+  "tipo": "U",
+  "area": "Arte y diseño",
+  "dur": 5,
+  "min": 0,
+  "max": 2700,
+  "req": [
+   "Secundaria completa",
+   "examen de admisión y de aptitud"
+  ],
+  "cur": [
+   "Arte y Cultura",
+   "Matemática"
+  ],
+  "int": [
+   "dibujar",
+   "diseño",
+   "construcción"
+  ],
+  "sal": [
+   "Diseño arquitectónico",
+   "Urbanismo",
+   "Supervisión"
+  ]
+ },
+ {
+  "id": "C26",
+  "nombre": "Diseño Gráfico",
+  "tipo": "U",
+  "area": "Arte y diseño",
+  "dur": 5,
+  "min": 600,
+  "max": 2300,
+  "req": [
+   "Secundaria completa",
+   "algunas instituciones piden prueba de aptitud"
+  ],
+  "cur": [
+   "Arte y Cultura",
+   "Comunicación"
+  ],
+  "int": [
+   "dibujar",
+   "creatividad",
+   "diseño"
+  ],
+  "sal": [
+   "Diseño de marca",
+   "Diseño digital",
+   "Ilustración"
+  ]
+ },
+ {
+  "id": "C27",
+  "nombre": "Desarrollo de Software",
+  "tipo": "T",
+  "area": "Tecnología",
+  "dur": 3,
+  "min": 0,
+  "max": 900,
+  "req": [
+   "Secundaria completa",
+   "evaluación de ingreso"
+  ],
+  "cur": [
+   "Matemática",
+   "Inglés"
+  ],
+  "int": [
+   "programar",
+   "crear aplicaciones"
+  ],
+  "sal": [
+   "Programación",
+   "Soporte de aplicaciones",
+   "Pruebas de software"
+  ]
+ },
+ {
+  "id": "C28",
+  "nombre": "Redes y Computación en la Nube",
+  "tipo": "T",
+  "area": "Tecnología",
+  "dur": 3,
+  "min": 0,
+  "max": 900,
+  "req": [
+   "Secundaria completa",
+   "evaluación de ingreso"
+  ],
+  "cur": [
+   "Matemática",
+   "Inglés"
+  ],
+  "int": [
+   "tecnología",
+   "redes",
+   "armar cosas"
+  ],
+  "sal": [
+   "Administración de redes",
+   "Soporte en la nube",
+   "Infraestructura"
+  ]
+ },
+ {
+  "id": "C29",
+  "nombre": "Soporte de Tecnologías de la Información",
+  "tipo": "T",
+  "area": "Tecnología",
+  "dur": 3,
+  "min": 0,
+  "max": 700,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Matemática",
+   "Educación para el Trabajo"
+  ],
+  "int": [
+   "reparar equipos",
+   "ayudar a personas"
+  ],
+  "sal": [
+   "Mesa de ayuda",
+   "Soporte técnico",
+   "Mantenimiento"
+  ]
+ },
+ {
+  "id": "C30",
+  "nombre": "Diseño y Desarrollo Web",
+  "tipo": "T",
+  "area": "Tecnología",
+  "dur": 3,
+  "min": 350,
+  "max": 900,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Arte y Cultura",
+   "Inglés"
+  ],
+  "int": [
+   "diseño",
+   "programar"
+  ],
+  "sal": [
+   "Desarrollo web",
+   "Maquetación",
+   "Diseño de interfaces"
+  ]
+ },
+ {
+  "id": "C31",
+  "nombre": "Electrónica y Automatización Industrial",
+  "tipo": "T",
+  "area": "Industria",
+  "dur": 3,
+  "min": 0,
+  "max": 1000,
+  "req": [
+   "Secundaria completa",
+   "evaluación de ingreso"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "robótica",
+   "armar cosas",
+   "máquinas"
+  ],
+  "sal": [
+   "Automatización",
+   "Instrumentación",
+   "Mantenimiento"
+  ]
+ },
+ {
+  "id": "C32",
+  "nombre": "Mecatrónica Automotriz",
+  "tipo": "T",
+  "area": "Industria",
+  "dur": 3,
+  "min": 0,
+  "max": 1100,
+  "req": [
+   "Secundaria completa",
+   "evaluación de ingreso"
+  ],
+  "cur": [
+   "Ciencia y Tecnología",
+   "Educación para el Trabajo"
+  ],
+  "int": [
+   "autos",
+   "reparar equipos",
+   "máquinas"
+  ],
+  "sal": [
+   "Diagnóstico automotriz",
+   "Talleres",
+   "Concesionarios"
+  ]
+ },
+ {
+  "id": "C33",
+  "nombre": "Electricidad Industrial",
+  "tipo": "T",
+  "area": "Industria",
+  "dur": 3,
+  "min": 0,
+  "max": 900,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Matemática",
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "instalaciones",
+   "trabajo manual de precisión"
+  ],
+  "sal": [
+   "Instalaciones eléctricas",
+   "Mantenimiento",
+   "Energía"
+  ]
+ },
+ {
+  "id": "C34",
+  "nombre": "Enfermería Técnica",
+  "tipo": "T",
+  "area": "Salud",
+  "dur": 3,
+  "min": 0,
+  "max": 700,
+  "req": [
+   "Secundaria completa",
+   "examen médico para prácticas"
+  ],
+  "cur": [
+   "Ciencia y Tecnología"
+  ],
+  "int": [
+   "salud",
+   "ayudar a personas"
+  ],
+  "sal": [
+   "Clínicas y postas",
+   "Cuidado de pacientes",
+   "Campañas de salud"
+  ]
+ },
+ {
+  "id": "C35",
+  "nombre": "Gastronomía",
+  "tipo": "T",
+  "area": "Servicios",
+  "dur": 3,
+  "min": 0,
+  "max": 1500,
+  "req": [
+   "Secundaria completa",
+   "costo de insumos y uniforme"
+  ],
+  "cur": [
+   "Educación para el Trabajo",
+   "Arte y Cultura"
+  ],
+  "int": [
+   "cocinar",
+   "creatividad",
+   "emprender"
+  ],
+  "sal": [
+   "Cocina",
+   "Pastelería",
+   "Negocio propio"
+  ]
+ },
+ {
+  "id": "C36",
+  "nombre": "Administración de Empresas (técnica)",
+  "tipo": "T",
+  "area": "Negocios",
+  "dur": 3,
+  "min": 0,
+  "max": 800,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Matemática",
+   "Comunicación"
+  ],
+  "int": [
+   "organizar",
+   "negocios",
+   "emprender"
+  ],
+  "sal": [
+   "Asistencia administrativa",
+   "Ventas",
+   "Negocio propio"
+  ]
+ },
+ {
+  "id": "C37",
+  "nombre": "Contabilidad (técnica)",
+  "tipo": "T",
+  "area": "Negocios",
+  "dur": 3,
+  "min": 0,
+  "max": 700,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Matemática"
+  ],
+  "int": [
+   "orden",
+   "números"
+  ],
+  "sal": [
+   "Asistencia contable",
+   "Caja",
+   "Planillas"
+  ]
+ },
+ {
+  "id": "C38",
+  "nombre": "Logística y Operaciones",
+  "tipo": "T",
+  "area": "Negocios",
+  "dur": 3,
+  "min": 0,
+  "max": 900,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Matemática",
+   "Educación para el Trabajo"
+  ],
+  "int": [
+   "organizar",
+   "resolver problemas"
+  ],
+  "sal": [
+   "Almacén",
+   "Despacho",
+   "Compras"
+  ]
+ },
+ {
+  "id": "C39",
+  "nombre": "Marketing Digital y Publicidad",
+  "tipo": "T",
+  "area": "Arte y diseño",
+  "dur": 3,
+  "min": 350,
+  "max": 1100,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Comunicación",
+   "Arte y Cultura"
+  ],
+  "int": [
+   "redes sociales",
+   "creatividad"
+  ],
+  "sal": [
+   "Gestión de redes",
+   "Creación de contenido",
+   "Campañas digitales"
+  ]
+ },
+ {
+  "id": "C40",
+  "nombre": "Turismo y Hotelería",
+  "tipo": "T",
+  "area": "Servicios",
+  "dur": 3,
+  "min": 0,
+  "max": 900,
+  "req": [
+   "Secundaria completa"
+  ],
+  "cur": [
+   "Inglés",
+   "Ciencias Sociales"
+  ],
+  "int": [
+   "idiomas",
+   "atender personas",
+   "viajar"
+  ],
+  "sal": [
+   "Guiado turístico",
+   "Hoteles",
+   "Agencias de viaje"
+  ]
+ }
+]

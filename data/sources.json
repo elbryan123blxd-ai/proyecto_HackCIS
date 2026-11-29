@@ -1,0 +1,74 @@
+[
+  {
+    "nombre": "Ingresos laborales esperados de egresados de la educación superior en el sector formal por familia de carrera (MINEDU-PRONABEC)",
+    "url": "https://hdl.handle.net/20.500.12799/10820",
+    "formato": "PDF (anexos 3 y 4: promedio, p10 y p90 por familia de carrera; ingresos Planilla 2023, egresados 2018-2022)",
+    "fecha_dato": "2023 (publicado 2024-12)",
+    "licencia_o_tos": "CC BY 4.0 (acceso abierto, repositorio.minedu.gob.pe)",
+    "estado": "usado",
+    "notas": "Fuente principal de mercado.csv. Cifras son PROMEDIOS (no medianas) de empleo formal dependiente por familia INEI 2018; excluye outliers; solo familias con 25+ casos. Descarga: repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/10820/Ingresos%20laborales...pdf?sequence=3&isAllowed=y"
+  },
+  {
+    "nombre": "Ponte en Carrera (Minedu) - Cuánto ganan profesionales universitarios",
+    "url": "https://ponteencarrera.minedu.gob.pe/pec-portal-web/assets/archivos/cuanto-ganan-profesionales-universitarios.pdf",
+    "formato": "PDF",
+    "fecha_dato": "2020 (egresados 2017-2019; Planilla Electrónica 2020)",
+    "licencia_o_tos": "Sitio público Minedu; sin licencia explícita revisada",
+    "estado": "descartado como fuente principal (antiguo)",
+    "notas": "Verificado: p10/p90 explícitos. Sirve solo como contraste histórico; reemplazado por el informe dic 2024."
+  },
+  {
+    "nombre": "Ponte en Carrera (Minedu) - Cuánto ganan técnicos",
+    "url": "https://ponteencarrera.minedu.gob.pe/pec-portal-web/assets/archivos/cuanto-ganan-tecnicos.pdf",
+    "formato": "PDF",
+    "fecha_dato": "2020 (egresados 2017-2019)",
+    "licencia_o_tos": "Sitio público Minedu; sin licencia explícita revisada",
+    "estado": "descartado como fuente principal (antiguo)",
+    "notas": "Igual que el anterior: solo contraste histórico."
+  },
+  {
+    "nombre": "Mi Carrera (MTPE) - plataforma de orientación vocacional (SOVIO)",
+    "url": "https://micarrera.trabajo.gob.pe/",
+    "formato": "Portal web interactivo",
+    "fecha_dato": "variable; MTPE reporta actualización con Planilla Electrónica",
+    "licencia_o_tos": "No revisada",
+    "estado": "pendiente: no se extrajeron cifras por carrera (portal dinámico, no probado)",
+    "notas": "Artículo El Peruano 10/07/2026 confirma que existe y que ~7 de cada 10 jóvenes terminan en ocupaciones sin relación con lo estudiado (estimación del sector). Revisar si ofrece descarga o API."
+  },
+  {
+    "nombre": "Encuesta de Demanda Ocupacional (EDO) - MTPE",
+    "url": "https://www.gob.pe/institucion/mtpe/campañas/29518-encuesta-de-demanda-ocupacional-edo",
+    "formato": "Informes PDF nacionales y regionales (p. ej. informe EDO 2025 Huánuco en cdn.www.gob.pe)",
+    "fecha_dato": "2025",
+    "licencia_o_tos": "gob.pe; no se pudo leer ToS",
+    "estado": "bloqueado: gob.pe devolvió HTTP 418 a la lectura automática; no se eludió",
+    "notas": "Demanda usada solo de forma indirecta vía Gestión 21/04/2025 (EDO 2025 + oferta Minedu 2021-2023, estudio CAPPES): Ing. Sistemas 5226 puestos vs 4808 egresados/año; Ciencias de la Computación 1795 vs 337; Educación Primaria 2014 vs 1184. Pedir descarga manual de los informes nacionales."
+  },
+  {
+    "nombre": "Beca 18 - Pronabec",
+    "url": "https://www.pronabec.gob.pe/beca-18/",
+    "formato": "Página web y bases en PDF",
+    "fecha_dato": "convocatoria 2026 cerrada; 2027 con inscripción hasta 18-oct-2026 según prensa",
+    "licencia_o_tos": "gob.pe; sin ToS leído",
+    "estado": "parcialmente verificado: gob.pe bloqueó la lectura (HTTP 418); requisitos tomados de Andina 22/08/2025 y confirmados en búsquedas",
+    "notas": "Mostrar siempre 'verifica en Pronabec'. No confirmados: número de vacantes (prensa dice 20 000 para 2026 y 6 000 para 2027), monto de manutención."
+  },
+  {
+    "nombre": "Andina - Beca 18-2026: requisitos para postular",
+    "url": "https://andina.pe/agencia/noticia-beca-182026-aqui-los-requisitos-para-postular-y-estudiar-gratis-una-carrera-1041992.aspx",
+    "formato": "Artículo de agencia estatal de noticias",
+    "fecha_dato": "2025-08-22",
+    "licencia_o_tos": "Contenido periodístico; citar, no reproducir",
+    "estado": "usado para financiamiento.csv",
+    "notas": "Fuente secundaria; contrastar con bases oficiales."
+  },
+  {
+    "nombre": "Gestión - Profesiones con alta demanda por encima de la oferta de egresados",
+    "url": "https://gestion.pe/economia/management-empleo/profesiones-con-alta-demanda-de-las-empresas-en-peru-por-encima-de-la-oferta-de-egresados-universitarios-y-tecnicos-noticia/",
+    "formato": "Artículo de prensa citando EDO 2025 (MTPE), Minedu y CAPPES",
+    "fecha_dato": "2025-04-21",
+    "licencia_o_tos": "Contenido periodístico; citar, no reproducir",
+    "estado": "usado indirectamente (demanda de C01 y C23, confianza media/baja)",
+    "notas": "Solo 3 de 10 carreras superan la oferta; no menciona técnicas."
+  }
+]

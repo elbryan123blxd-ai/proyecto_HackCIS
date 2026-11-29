@@ -1,0 +1,57 @@
+[
+ {
+  "id": "F01",
+  "nombre": "Beca 18",
+  "entidad": "Pronabec (Minedu)",
+  "para_quien": "Egresados de secundaria con alto rendimiento y condición de vulnerabilidad o situación especial",
+  "cubre": "Beca integral: estudios superiores con todos los gastos cubiertos por el Estado (detalle de manutención y otros beneficios: ver bases oficiales)",
+  "requisitos_resumen": "Certificado de estudios o Constancia de Logros de Aprendizaje; rendimiento en los 2 últimos años de secundaria: tercio superior (Ordinaria Vraem Huallaga) o medio superior (Protección FF.AA. EIB CNA y PA) o nota mínima 12 (Repared); Ordinaria exige pobreza o pobreza extrema (Sisfoh); menores de 22 años en Ordinaria Vraem Huallaga Protección; ser admitido en una institución elegible; la convocatoria 2027 ya está en curso (fuentes hablan de 9 o 10 modalidades): verificar bases vigentes",
+  "url": "https://www.pronabec.gob.pe/beca-18/",
+  "fecha_verificacion": "2026-11-29",
+  "requisito_nota": "tercio superior (Ordinaria); medio superior u otra según modalidad"
+ },
+ {
+  "id": "F02",
+  "nombre": "Beca Permanencia",
+  "entidad": "Pronabec (Minedu)",
+  "para_quien": "Estudiantes de universidades públicas con buen rendimiento académico y escasos recursos (ya matriculados)",
+  "cubre": "Subvención mensual para alimentación, movilidad local y útiles, más acompañamiento socioemocional (según convocatoria 2025)",
+  "requisitos_resumen": "Estar cursando pregrado en universidad pública; buen rendimiento; condición socioeconómica; postulación virtual y gratuita; la convocatoria 2025 cerró el 4/11/2025: revisar la siguiente en las bases oficiales",
+  "url": "https://www.gob.pe/institucion/pronabec/campa%C3%B1as/122724-beca-permanencia-convocatoria-2025",
+  "fecha_verificacion": "2026-11-29",
+  "requisito_nota": "buen rendimiento (ver bases)"
+ },
+ {
+  "id": "F03",
+  "nombre": "Crédito Pro (crédito educativo)",
+  "entidad": "Pronabec (Minedu)",
+  "para_quien": "Estudiantes de alto rendimiento sin recursos suficientes para seguir sus estudios",
+  "cubre": "Préstamo para pagar estudios; en 2025: tasa 4.04% anual y hasta 7 años para pagar tras egresar (según Andina); la tasa 2026 puede variar: confirmar",
+  "requisitos_resumen": "Nacionalidad peruana y residencia en el país; alto rendimiento académico; insuficiencia de recursos; puede requerir garante; postulación virtual en pronabec.gob.pe",
+  "url": "https://andina.pe/agencia/noticia-credito-pro-2025-financia-tu-carrera-y-paga-hasta-7-anos-despues-egresar-1030512.aspx",
+  "fecha_verificacion": "2026-11-29",
+  "requisito_nota": "alto rendimiento (ver bases)"
+ },
+ {
+  "id": "F04",
+  "nombre": "Exoneración del pago de inscripción para primeros puestos",
+  "entidad": "UNMSM (San Marcos)",
+  "para_quien": "Primeros puestos de colegios públicos o COAR que postulan a San Marcos",
+  "cubre": "Exonera el PAGO de inscripción al examen de admisión (no exonera el examen)",
+  "requisitos_resumen": "Certificado de secundaria completa y resolución directoral del cuadro de méritos que acredite 1.er o 2.º puesto (reglamento admisión 2026-II, según La República)",
+  "url": "https://larepublica.pe/sociedad/2026/01/23/san-marcos-oficializo-requisitos-para-postular-gratis-al-proximo-examen-de-admision-2026ii-asi-puede-ser-exonerado-del-pago-1123757",
+  "fecha_verificacion": "2026-11-29",
+  "requisito_nota": "primer o segundo puesto (colegio público o COAR)"
+ },
+ {
+  "id": "F05",
+  "nombre": "Becas Universitarias UDEP 2026",
+  "entidad": "Universidad de Piura",
+  "para_quien": "Jóvenes que inician estudios superiores por primera vez y terminaron el colegio en 2023-2025",
+  "cubre": "Becas y semibecas (montos y cobertura: ver bases)",
+  "requisitos_resumen": "Excelencia en el tercio superior o rendimiento destacado de 3.º a 5.º de secundaria; ingreso por modalidades como Concurso de Becas y Semibecas, COAR, Rendimiento superior o Excelencia Académica",
+  "url": "https://www.udep.edu.pe/admision-piura/wp-content/uploads/sites/75/2025/12/Bases-Becas-Universitarias-2026.pdf",
+  "fecha_verificacion": "2026-11-29",
+  "requisito_nota": "tercio superior"
+ }
+]

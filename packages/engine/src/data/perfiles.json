@@ -1,0 +1,301 @@
+[
+ {
+  "id": "P01",
+  "edad": 16,
+  "ciudad": "Lima",
+  "intereses": [
+   "tecnología",
+   "programar",
+   "videojuegos"
+  ],
+  "fortalezas": [
+   "lógica",
+   "paciencia"
+  ],
+  "notas": {
+   "Matemática": 4,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 3,
+   "Ciencias Sociales": 2,
+   "Inglés": 3,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 2
+  },
+  "presupuesto": 800,
+  "pref": "corta",
+  "prefTexto": "carrera corta para trabajar pronto",
+  "preocupacionTexto": "que la universidad sea muy cara",
+  "preocupaciones": [
+   "caro"
+  ]
+ },
+ {
+  "id": "P02",
+  "edad": 15,
+  "ciudad": "Arequipa",
+  "intereses": [
+   "salud",
+   "ayudar a personas",
+   "deporte"
+  ],
+  "fortalezas": [
+   "empatía",
+   "constancia"
+  ],
+  "notas": {
+   "Matemática": 2,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 4,
+   "Ciencias Sociales": 3,
+   "Inglés": 2,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 3
+  },
+  "presupuesto": 1500,
+  "pref": "uni",
+  "prefTexto": "universidad",
+  "preocupacionTexto": "no saber si aguantará una carrera larga",
+  "preocupaciones": [
+   "larga"
+  ]
+ },
+ {
+  "id": "P03",
+  "edad": 17,
+  "ciudad": "Trujillo",
+  "intereses": [
+   "dibujar",
+   "diseño",
+   "redes sociales"
+  ],
+  "fortalezas": [
+   "creatividad",
+   "comunicación visual"
+  ],
+  "notas": {
+   "Matemática": 1,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 3,
+   "Inglés": 2,
+   "Arte y Cultura": 4,
+   "Educación para el Trabajo": 3
+  },
+  "presupuesto": 600,
+  "pref": "nose",
+  "prefTexto": "algo creativo con salida laboral",
+  "preocupacionTexto": "que en casa piensen que el arte no da trabajo",
+  "preocupaciones": [
+   "familia"
+  ]
+ },
+ {
+  "id": "P04",
+  "edad": 16,
+  "ciudad": "Cusco",
+  "intereses": [
+   "idiomas",
+   "viajar",
+   "atender personas"
+  ],
+  "fortalezas": [
+   "sociabilidad",
+   "inglés"
+  ],
+  "notas": {
+   "Matemática": 2,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 4,
+   "Inglés": 4,
+   "Arte y Cultura": 3,
+   "Educación para el Trabajo": 2
+  },
+  "presupuesto": 500,
+  "pref": "nose",
+  "prefTexto": "estudiar cerca de casa",
+  "preocupacionTexto": "el costo de mudarse",
+  "preocupaciones": [
+   "caro"
+  ]
+ },
+ {
+  "id": "P05",
+  "edad": 16,
+  "ciudad": "Piura",
+  "intereses": [
+   "negocios",
+   "emprender",
+   "liderar"
+  ],
+  "fortalezas": [
+   "organización",
+   "iniciativa"
+  ],
+  "notas": {
+   "Matemática": 3,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 3,
+   "Inglés": 2,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 4
+  },
+  "presupuesto": 1200,
+  "pref": "trabajar",
+  "prefTexto": "trabajar y estudiar a la vez",
+  "preocupacionTexto": "elegir mal y perder dinero",
+  "preocupaciones": [
+   "caro",
+   "elegirmal"
+  ]
+ },
+ {
+  "id": "P06",
+  "edad": 15,
+  "ciudad": "Huancayo",
+  "intereses": [
+   "máquinas",
+   "reparar equipos",
+   "autos"
+  ],
+  "fortalezas": [
+   "trabajo manual",
+   "resolver problemas"
+  ],
+  "notas": {
+   "Matemática": 2,
+   "Comunicación": 1,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 2,
+   "Inglés": 1,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 4
+  },
+  "presupuesto": 400,
+  "pref": "corta",
+  "prefTexto": "programa técnico",
+  "preocupacionTexto": "que su rendimiento en letras no alcance",
+  "preocupaciones": [
+   "notas"
+  ]
+ },
+ {
+  "id": "P07",
+  "edad": 17,
+  "ciudad": "Iquitos",
+  "intereses": [
+   "medio ambiente",
+   "naturaleza",
+   "investigar"
+  ],
+  "fortalezas": [
+   "curiosidad",
+   "observación"
+  ],
+  "notas": {
+   "Matemática": 3,
+   "Comunicación": 3,
+   "Ciencia y Tecnología": 4,
+   "Ciencias Sociales": 3,
+   "Inglés": 2,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 2
+  },
+  "presupuesto": 900,
+  "pref": "uni",
+  "prefTexto": "universidad pública",
+  "preocupacionTexto": "que no haya la carrera en su ciudad",
+  "preocupaciones": []
+ },
+ {
+  "id": "P08",
+  "edad": 16,
+  "ciudad": "Chiclayo",
+  "intereses": [
+   "debatir",
+   "leer",
+   "sociedad"
+  ],
+  "fortalezas": [
+   "argumentación",
+   "redacción"
+  ],
+  "notas": {
+   "Matemática": 2,
+   "Comunicación": 4,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 4,
+   "Inglés": 3,
+   "Arte y Cultura": 2,
+   "Educación para el Trabajo": 2
+  },
+  "presupuesto": 1800,
+  "pref": "uni",
+  "prefTexto": "universidad",
+  "preocupacionTexto": "la presión familiar por estudiar medicina",
+  "preocupaciones": [
+   "familia"
+  ]
+ },
+ {
+  "id": "P09",
+  "edad": 17,
+  "ciudad": "Puno",
+  "intereses": [
+   "números",
+   "orden",
+   "analizar"
+  ],
+  "fortalezas": [
+   "cálculo",
+   "responsabilidad"
+  ],
+  "notas": {
+   "Matemática": 4,
+   "Comunicación": 2,
+   "Ciencia y Tecnología": 3,
+   "Ciencias Sociales": 3,
+   "Inglés": 1,
+   "Arte y Cultura": 1,
+   "Educación para el Trabajo": 3
+  },
+  "presupuesto": 300,
+  "pref": "nose",
+  "prefTexto": "opción pública o con beca",
+  "preocupacionTexto": "no poder pagar pensión",
+  "preocupaciones": [
+   "caro"
+  ]
+ },
+ {
+  "id": "P10",
+  "edad": 15,
+  "ciudad": "Lima",
+  "intereses": [
+   "música",
+   "videos",
+   "varias cosas"
+  ],
+  "fortalezas": [
+   "creatividad",
+   "curiosidad"
+  ],
+  "notas": {
+   "Matemática": 2,
+   "Comunicación": 2,
+   "Ciencia y Tecnología": 2,
+   "Ciencias Sociales": 2,
+   "Inglés": 2,
+   "Arte y Cultura": 3,
+   "Educación para el Trabajo": 2
+  },
+  "presupuesto": 1000,
+  "pref": "nose",
+  "prefTexto": "todavía no sabe",
+  "preocupacionTexto": "sentir que todos ya decidieron menos él o ella",
+  "preocupaciones": [
+   "atrasado"
+  ]
+ }
+]

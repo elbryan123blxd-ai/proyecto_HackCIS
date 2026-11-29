@@ -1,0 +1,41 @@
+carrera_id,ingreso_mediano_soles,ingreso_p10,ingreso_p90,empleo_formal_pct,demanda,fuente,url,fecha_dato,confianza
+C01,3017,1257,5500,,alta,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Sistemas y Cómputo' (valor = PROMEDIO no mediana; p10/p90; empleo formal dependiente); demanda: EDO 2025 MTPE 5226 puestos vs oferta 4808 egresados/año citado por Gestión 21/04/2025 (secundaria; no verificado en gob.pe)",https://hdl.handle.net/20.500.12799/10820,2023,media
+C02,2676,1113,5000,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Estadística' usada como PROXY (la familia de datos no existe como carrera aparte); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C03,3017,1257,5500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Sistemas y Cómputo' (familia más amplia que la carrera); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C04,3017,1257,5500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Sistemas y Cómputo' como PROXY (ciberseguridad es una subárea); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C05,2515,1222,4366,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Electrónica y Automatización'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C06,2626,1200,4670,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Industria y Productos Transformados' como PROXY (no confirmada la equivalencia con Ing. Industrial); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C07,2503,1025,4500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Construcción e Ingeniería Civil'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C08,2607,1209,4503,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Mecánica y Metalúrgica'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C09,2075,1025,3337,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Ecología y Medio Ambiente'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C10,2553,1200,4419,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Minería y Extracción'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C11,3353,1025,5993,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Medicina'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C12,1912,1059,3000,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Enfermería'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C13,1875,1025,3040,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Psicología'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C14,1428,1025,2200,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Odontología'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C15,1845,1025,2900,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Nutrición'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C16,2202,1025,4000,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Gestión y Administración'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C17,1965,1025,3123,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Contabilidad e Impuestos'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C18,2493,1100,4580,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Economía'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C19,2594,1108,4750,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Marketing y Publicidad'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C20,2097,1025,3603,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Negocios Internacionales'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C21,,,,,sin_dato,"Sin cifra única: el informe MINEDU-PRONABEC 2024 separa Derecho Privado (prom. S/3184) y Derecho Público (prom. S/2144) y no hay promedio combinado; no se inventó uno",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C22,2222,1055,3831,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Ciencias de la Comunicación'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C23,,,,,alta,"Sin cifra única: el informe 2024 separa Educación Inicial (S/1499) Primaria (S/1614) Secundaria (S/1706) etc.; demanda: EDO 2025 MTPE solo para Educación Primaria 2014 puestos vs oferta 1184 egresados/año (Gestión 21/04/2025; secundaria) extrapolada a la carrera = baja confianza",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C24,2177,1200,3268,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Trabajo Social'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C25,2124,1025,3550,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 3 familia 'Arquitectura y Urbanismo'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C26,,,,,sin_dato,"Sin equivalencia verificada de 'Diseño Gráfico' en las familias INEI del informe 2024; no se asignó cifra",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C27,2427,1058,4500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 (técnica y pedagógica) familia 'Sistemas y Cómputo'; promedio no mediana; familia más amplia que el programa",https://hdl.handle.net/20.500.12799/10820,2023,media
+C28,2427,1058,4500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Sistemas y Cómputo' como PROXY (redes/nube es subárea); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C29,2427,1058,4500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Sistemas y Cómputo' como PROXY (soporte TI es subárea; el promedio de la familia puede sobreestimar); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C30,2427,1058,4500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Sistemas y Cómputo' como PROXY (diseño web es subárea); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C31,2383,1113,3966,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Electrónica y Automatización'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C32,2587,1145,3759,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Vehículos Barcos y Aeronaves Motorizadas'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C33,,,,,sin_dato,"Fila 'Electricidad y Energía' del Anexo 4 sin cifras legibles en el PDF extraído; no se asignó valor",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C34,1449,1025,2000,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Enfermería'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,alta
+C35,1795,1076,2300,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Hotelería Restaurantes y Gastronomía'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C36,1641,1025,2358,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Gestión y Administración'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C37,1627,1025,2500,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Contabilidad e Impuestos'; promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C38,,,,,sin_dato,"Sin familia equivalente verificada de Logística en el Anexo 4 del informe 2024; no se asignó cifra",https://hdl.handle.net/20.500.12799/10820,2023,baja
+C39,1920,1025,2976,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Marketing y Publicidad' (marketing digital es subárea); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media
+C40,1494,1025,1957,,sin_dato,"MINEDU-PRONABEC dic 2024 Anexo 4 familia 'Viajes Turismo y Actividades Recreativas' (Hotelería aparte S/1795); promedio no mediana",https://hdl.handle.net/20.500.12799/10820,2023,media

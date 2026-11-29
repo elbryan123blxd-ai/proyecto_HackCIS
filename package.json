@@ -1,0 +1,20 @@
+{
+  "name": "rumbo",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "dev": "npm run dev -w @rumbo/web",
+    "dev:api": "npm run dev -w @rumbo/api",
+    "build": "npm run data && npm run build -w @rumbo/web",
+    "test": "npm run test -w @rumbo/engine",
+    "evals": "npx tsx evals/run-evals.ts"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
