@@ -468,6 +468,11 @@ def manejar_preguntar(body):
     else:
         contexto = "\n".join("- %s: %s, %s años, pensión S/ %s a %s" % (c["nombre"], c["tipo"], c["duracion_anios"], c["pension_mensual_min_soles_ref"], c["pension_mensual_max_soles_ref"]) for c in d["carreras"])
     perfil = schemas.normalizar_perfil(body.get("perfil")) if body.get("perfil") else None
+    ids = body.get("recomendaciones")
+    actuales = [d["por_id"][cid] for cid in ids[:3] if isinstance(cid, str) and cid in d["por_id"]] if isinstance(ids, list) else []
+    if actuales:
+        contexto += "\nTOP ACTUAL VISIBLE (en este orden; usa estas opciones al comparar sus tres rumbos, no calcules otro top):\n"
+        contexto += "\n".join("%s. %s" % (i + 1, _ficha_texto(c)) for i, c in enumerate(actuales))
     resumen = ""
     if perfil:
         top = sorted(schemas.LETRAS, key=lambda l: -perfil["riasec"][l]["puntaje"])[:2]

@@ -38,7 +38,7 @@ app.post("/api/chat", async (c) => {
 // ---- Modelo orientador (Amazon Bedrock): el navegador nunca ve la URL de AWS; este servidor reenvía la petición.
 const ORIENTADOR = (process.env.ORIENTADOR_API_URL ?? "").replace(/\/$/, "");
 app.get("/api/orientar/salud", (c) => c.json({ configurado: Boolean(ORIENTADOR) }));
-for (const ruta of ["chat", "recomendar"] as const) {
+for (const ruta of ["chat", "recomendar", "preguntar"] as const) {
   app.post(`/api/orientar/${ruta}`, async (c) => {
     if (!ORIENTADOR) return c.json({ error: "orientador_no_configurado" }, 503);
     if (limited(`or-${ruta}:` + ipOf(c.req.header("x-forwarded-for")), 40)) return c.json({ error: "demasiadas_solicitudes" }, 429);

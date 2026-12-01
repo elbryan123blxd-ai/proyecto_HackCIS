@@ -110,7 +110,8 @@ const initial: State = {
 function loadSaved(): Partial<State> {
   try {
     const j = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return j ? { nick: apodoSeguro(typeof j.nick === "string" ? j.nick : ""), xp: j.xp ?? 0, badges: j.badges ?? [], fav: j.fav ?? [], voiceOn: j.voiceOn ?? true, routeTasks: Array.isArray(j.routeTasks) ? j.routeTasks.filter((x: unknown) => typeof x === "string") : [] } : {};
+    const strings = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    return j && typeof j === "object" ? { nick: apodoSeguro(typeof j.nick === "string" ? j.nick : ""), xp: typeof j.xp === "number" && Number.isFinite(j.xp) && j.xp >= 0 ? j.xp : 0, badges: strings(j.badges).filter((x): x is BadgeId => ["explorer", "detective", "familia", "pregunton", "compartidor", "retador"].includes(x)), fav: strings(j.fav).filter((id) => Boolean(CARRERA_BY_ID[id])), voiceOn: typeof j.voiceOn === "boolean" ? j.voiceOn : true, routeTasks: strings(j.routeTasks) } : {};
   } catch {
     return {};
   }
@@ -121,6 +122,7 @@ interface Ctx {
   set: (p: Partial<State> | ((s: State) => Partial<State>)) => void;
   go: (screen: Screen) => void;
   profile: Profile;
+  budgetKnown: boolean;
   rec: Recommendation;
   hasProfile: boolean;
   addXp: (n: number) => void;
@@ -211,7 +213,9 @@ export function Provider({ children }: { children: ReactNode }) {
     [set],
   );
 
-  const value = useMemo<Ctx>(() => ({ s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf }), [s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf]);
+  const aiProfile = (s.ia.rec?.perfil ?? s.ia.perfil) as { restricciones?: { presupuesto_mensual?: unknown } } | null;
+  const budgetKnown = Boolean(s.demoId) || !s.ia.rec || (typeof aiProfile?.restricciones?.presupuesto_mensual === "number" && Number.isFinite(aiProfile.restricciones.presupuesto_mensual));
+  const value = useMemo<Ctx>(() => ({ s, set, go, profile, budgetKnown, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf }), [s, set, go, profile, budgetKnown, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf]);
   return <C.Provider value={value}>{children}</C.Provider>;
 }
 

@@ -157,6 +157,8 @@ def normalizar_perfil(p):
 def fusionar_perfil(actual, nuevo):
     """Combina el perfil anterior con el que devolvió el modelo, sin perder lo ya conocido."""
     a = normalizar_perfil(actual)
+    if not isinstance(nuevo, dict):
+        return a
     n = normalizar_perfil(nuevo)
     out = perfil_vacio()
     for k in ("edad", "grado", "ciudad"):
@@ -166,7 +168,10 @@ def fusionar_perfil(actual, nuevo):
         for e in a["riasec"][l]["evidencia"] + n["riasec"][l]["evidencia"]:
             if e not in ev:
                 ev.append(e)
-        out["riasec"][l] = {"puntaje": n["riasec"][l]["puntaje"], "evidencia": ev[:4]}
+        raw = nuevo.get("riasec")
+        item = raw.get(l) if isinstance(raw, dict) else None
+        valid = isinstance(item, dict) and _entero(item.get("puntaje"), 0, 5) is not None
+        out["riasec"][l] = {"puntaje": n["riasec"][l]["puntaje"] if valid else a["riasec"][l]["puntaje"], "evidencia": ev[:4]}
     out["temas"] = n["temas"] or a["temas"]
     out["fortalezas"] = n["fortalezas"] or a["fortalezas"]
     for ar in AREAS:

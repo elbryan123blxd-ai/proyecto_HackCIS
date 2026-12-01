@@ -25,13 +25,13 @@ function DecisionList({ items }: { items: string[] }) {
 }
 
 export function CareerFit({ c }: { c: Career }) {
-  const { profile, iaOf, set, go } = useApp();
+  const { profile, budgetKnown, iaOf, set, go } = useApp();
   const hasVideo = useVideos().has(c.id);
   const r = iaOf(c.id);
   const e = explain(c, profile);
   const activities = QUE_HARAS[c.id];
   const interests = c.int.filter((interest) => (profile.w[interest] ?? 0) > 0);
-  const reasons = r?.por_que_te_encaja?.length ? r.por_que_te_encaja : e.reasons.slice(0, 2).map((rasgo) => ({ rasgo, evidencia: "" }));
+  const reasons = r?.por_que_te_encaja?.length ? r.por_que_te_encaja : e.reasons.filter((text) => budgetKnown || !text.startsWith("Cuesta ")).slice(0, 2).map((rasgo) => ({ rasgo, evidencia: "" }));
   const warnings = r ? arr(r.ten_en_cuenta) : e.warnings;
   const requirements = r?.requisitos ? arr(r.requisitos) : c.req;
   const courses = r?.cursos_relacionados ? arr(r.cursos_relacionados) : c.cur;
@@ -79,15 +79,15 @@ export function CareerFit({ c }: { c: Career }) {
 }
 
 export function CareerValue({ c }: { c: Career }) {
-  const { s, profile, iaOf } = useApp();
+  const { s, profile, budgetKnown, iaOf } = useApp();
   const r = iaOf(c.id);
   const catalogMarket = MERCADO[c.id];
   const pension = r ? r.pension : { min: c.min, max: c.max };
-  const budgetMessage = r ? (r.presupuesto?.mensaje ?? "Compara tu presupuesto con las pensiones de las instituciones que te interesen.") : costFit(c, profile);
+  const budgetMessage = !budgetKnown ? "Todavía no conocemos tu presupuesto. Consulta las pensiones antes de comparar opciones." : r ? (r.presupuesto?.mensaje ?? "Compara tu presupuesto con las pensiones de las instituciones que te interesen.") : costFit(c, profile);
   const income = r ? r.mercado?.ingreso_egresados_2018_2022?.promedio : catalogMarket?.ingresoMediano;
   const incomeHint = income ?? r?.mercado?.ingreso_primer_anio?.promedio;
   const demand = r ? r.mercado?.demanda_texto : future(catalogMarket).detail;
-  const scholarships = matchBecas(FINANCIAMIENTO, { budget: profile.budget, grades: profile.grades }).slice(0, 3);
+  const scholarships = (budgetKnown ? matchBecas(FINANCIAMIENTO, { budget: profile.budget, grades: profile.grades }) : FINANCIAMIENTO.map((beca) => ({ beca, porque: "Consulta los requisitos y las bases oficiales." }))).slice(0, 3);
   return (
     <div className="career-decision" key={c.id}>
       <section className="decision-overview decision-overview--value">
@@ -102,7 +102,7 @@ export function CareerValue({ c }: { c: Career }) {
 
       <div className="decision-accordion">
         <DecisionSection icon={Wallet} title="Tu presupuesto y los costos" hint="Qué cubre y qué necesitas consultar" open>
-          <div className="decision-callout"><h3>Tu presupuesto: {money(profile.budget)} al mes</h3><p>{budgetMessage}</p></div>
+          <div className="decision-callout"><h3>{budgetKnown ? `Tu presupuesto: ${money(profile.budget)} al mes` : "Tu presupuesto: por confirmar"}</h3><p>{budgetMessage}</p></div>
           <p className="decision-cost-note">La pensión no incluye matrícula, materiales ni traslados. Consulta los pagos y el número de cuotas directamente con cada institución.</p>
         </DecisionSection>
         <DecisionSection icon={TrendingUp} title="Ingresos y oportunidades laborales" hint={incomeHint != null ? `Ingreso de referencia: ${money(incomeHint)} al mes` : "Ingresos por confirmar · explora el mercado laboral"}>

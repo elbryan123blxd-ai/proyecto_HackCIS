@@ -9,8 +9,8 @@ const YA_ESTUDIANDO = ["F02", "F03"];
 
 /** Oportunidades: qué becas y créditos existen y a qué carreras y tipos de estudio aplican. */
 export function Becas() {
-  const { profile, rec } = useApp();
-  const list = matchBecas(FINANCIAMIENTO, { budget: profile.budget, grades: profile.grades });
+  const { profile, budgetKnown, rec } = useApp();
+  const list = budgetKnown ? matchBecas(FINANCIAMIENTO, { budget: profile.budget, grades: profile.grades }) : FINANCIAMIENTO.map((beca) => ({ beca, porque: "Consulta los requisitos y las bases oficiales." }));
   const nombreBeca = (id: string) => FINANCIAMIENTO.find((f) => f.id === id)?.nombre ?? id;
   return (
     <Screen>

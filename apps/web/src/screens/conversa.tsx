@@ -38,6 +38,7 @@ export function Conversa() {
   const mensajes = useRef<HTMLDivElement>(null);
   const [oyendo, setOyendo] = useState(false);
   const reco = useRef<Reconocedor | null>(null);
+  const request = useRef(0);
   const dictadoOk = hayDictado();
   const ia = s.ia;
   const hist: IaMsg[] = ia.hist.length ? ia.hist : [{ rol: "assistant", texto: saludo(s.nick) }];
@@ -49,7 +50,7 @@ export function Conversa() {
     if (!ia.hist.length) {
       set((o) => ({ ia: { ...o.ia, hist: [{ rol: "assistant", texto: saludo(o.nick) }] } }));
     }
-    return () => { stopVoice(); reco.current?.stop(); };
+    return () => { request.current++; stopVoice(); reco.current?.stop(); set((o) => ({ ia: { ...o.ia, busy: false } })); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
@@ -61,15 +62,18 @@ export function Conversa() {
     async (t: string) => {
       const q = t.trim().slice(0, 500);
       if (!q || ia.busy) return;
+      const token = ++request.current;
       const nuevo: IaMsg[] = [...hist, { rol: "user", texto: q }];
       set((o) => ({ ia: { ...o.ia, hist: nuevo, busy: true, error: null, sugerencias: [] } }));
       setTexto("");
       try {
         const r = await iaChat(nuevo.slice(-24), ia.perfil);
+        if (token !== request.current) return;
         const conRespuesta: IaMsg[] = [...nuevo, { rol: "assistant", texto: r.mensaje }];
         set((o) => ({ ia: { ...o.ia, hist: conRespuesta, perfil: r.perfil, estado: r.estado, sugerencias: r.tipo === "apoyo" ? [] : (r.sugerencias ?? []), apoyo: r.tipo === "apoyo", busy: false } }));
         if (turnos === 0) addXp(5);
       } catch {
+        if (token !== request.current) return;
         set((o) => ({ ia: { ...o.ia, hist: nuevo, busy: false, error: "No pude conectarme ahora. Revisa tu internet e inténtalo otra vez." } }));
       }
     },
@@ -98,13 +102,17 @@ export function Conversa() {
 
   const verOpciones = async () => {
     if (ia.busy || turnos < 2) return;
+    const token = ++request.current;
     set((o) => ({ ia: { ...o.ia, busy: true, error: null } }));
     try {
       const r = await iaRecomendar(ia.perfil, turnos);
+      if (token !== request.current) return;
+      set({ demoId: null });
       set((o) => ({ ia: { ...o.ia, rec: r, busy: false } }));
       badge("explorer");
       go("results");
     } catch (e) {
+      if (token !== request.current) return;
       const poco = e instanceof Error && e.message === "perfil_insuficiente";
       set((o) => ({ ia: { ...o.ia, busy: false, error: poco ? "Cuéntame un poco más de lo que te gusta y lo que te preocupa, y te muestro opciones." : "No pude preparar tus opciones ahora. Inténtalo otra vez." } }));
       if (!poco) notify("Sin conexión con el orientador");

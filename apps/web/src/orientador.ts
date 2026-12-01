@@ -1,4 +1,43 @@
 /** Cliente del modelo orientador (Amazon Bedrock). El navegador habla con /api/orientar/*; el servidor reenvía a AWS. */
+import { CARRERA_BY_ID } from "@rumbo/engine";
+
+const object = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+const text = (v: unknown) => typeof v === "string";
+const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+const texts = (v: unknown) => Array.isArray(v) && v.every(text);
+const optional = (o: Record<string, unknown>, key: string, check: (v: unknown) => boolean) => o[key] == null || check(o[key]);
+const fields = (v: unknown, checks: Record<string, (v: unknown) => boolean>): boolean => object(v) && Object.entries(checks).every(([k, check]) => optional(v, k, check));
+const textList = (v: unknown) => text(v) || texts(v);
+const income = (v: unknown) => fields(v, { promedio: number, p10: number, p90: number });
+const profileValid = (v: unknown): boolean => v == null || fields(v, {
+  restricciones: (x) => fields(x, { presupuesto_mensual: number }),
+  notas: (x) => object(x) && Object.values(x).every((n) => n == null || ["AD", "A", "B", "C"].includes(String(n)) && text(n)),
+  riasec: (x) => object(x) && Object.values(x).every((r) => object(r) && number(r.puntaje) && optional(r, "evidencia", texts)),
+});
+
+/** Validate untrusted JSON before it reaches React or the recommendation store. */
+export function validResponse(route: string, v: unknown): boolean {
+  if (!object(v) || !profileValid(v.perfil)) return false;
+  if (route === "chat") return ["conversacion", "bloqueado", "apoyo"].includes(String(v.tipo)) && text(v.mensaje)
+    && object(v.estado) && typeof v.estado.listo_para_recomendar === "boolean" && optional(v, "sugerencias", texts);
+  if (route !== "recomendar") return false;
+  if (!Array.isArray(v.recomendaciones) || v.recomendaciones.length !== 3) return false;
+  if (!v.recomendaciones.every((r) => object(r) && typeof r.carrera_id === "string" && Boolean(CARRERA_BY_ID[r.carrera_id])
+    && ["alto", "medio", "exploratorio"].includes(String(r.nivel_ajuste)) && fields(r, {
+      nombre: text, tipo: text, area: text, duracion_anios: number,
+      pension: (p) => object(p) && number(p.min) && number(p.max) && Number(p.min) <= Number(p.max),
+      presupuesto: (p) => fields(p, { estado: text, mensaje: text }),
+      por_que_te_encaja: (p) => Array.isArray(p) && p.every((e) => object(e) && text(e.rasgo) && optional(e, "evidencia", text)),
+      requisitos: textList, cursos_relacionados: textList, salidas_laborales: textList,
+      ten_en_cuenta: textList, como_explorarla: textList, resumen_familia: text, responde_a_tu_preocupacion: text,
+      ruta_alterna: (p) => fields(p, { nombre: text, tipo: text, duracion_anios: number, pension_min: number, pension_max: number, presupuesto_mensaje: text }),
+      mercado: (p) => fields(p, { ingreso_primer_anio: income, ingreso_egresados_2018_2022: income, demanda_texto: text, calidad_dato: text, nota: text }),
+    }))) return false;
+  return new Set(v.recomendaciones.map((r) => r.carrera_id)).size === 3 && fields(v, {
+    mensaje_inicial: text, mensaje_cierre: text, aviso: text, confianza: text,
+    fuentes: (f) => object(f) && Object.values(f).every(text),
+  });
+}
 
 export interface IaMsg { rol: "user" | "assistant"; texto: string }
 export interface IaEstado { listo_para_recomendar: boolean; campos_faltantes: string[]; confianza: "baja" | "media" | "alta"; turnos: number }
@@ -44,6 +83,7 @@ async function post<T>(ruta: string, cuerpo: unknown): Promise<T> {
     const r = await fetch(BASE ? `${BASE}/${ruta}` : `/api/orientar/${ruta}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: ctrl.signal });
     const j = await r.json().catch(() => null);
     if (!r.ok || !j) throw new Error(j?.error ?? `http_${r.status}`);
+    if (!validResponse(ruta, j)) throw new Error("respuesta_invalida");
     return j as T;
   } finally {
     clearTimeout(t);
