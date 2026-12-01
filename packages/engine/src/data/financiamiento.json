@@ -53,5 +53,16 @@
   "url": "https://www.udep.edu.pe/admision-piura/wp-content/uploads/sites/75/2025/12/Bases-Becas-Universitarias-2026.pdf",
   "fecha_verificacion": "2026-11-29",
   "requisito_nota": "tercio superior"
+ },
+ {
+  "id": "F06",
+  "nombre": "Beca Perú 2026",
+  "entidad": "Pronabec (Minedu)",
+  "para_quien": "Peruanos de cualquier edad que terminaron el colegio y quieren estudiar una carrera profesional o técnica en una institución privada con vacantes financiadas",
+  "cubre": "Beca para estudiar en universidades e institutos privados que financian las vacantes (cobertura exacta: ver bases)",
+  "requisitos_resumen": "Se convoca por momentos y por regiones; las carreras, regiones y requisitos cambian en cada momento: revisa las bases vigentes",
+  "url": "https://www.gob.pe/institucion/pronabec/noticias/1407978-como-ganar-la-beca-peru-2026-para-estudiar-una-carrera-profesional-o-tecnica",
+  "fecha_verificacion": "2026-11-30",
+  "requisito_nota": ""
  }
 ]

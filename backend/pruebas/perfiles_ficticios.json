@@ -1,0 +1,647 @@
+{
+ "P01": {
+  "edad": 16,
+  "grado": "5",
+  "ciudad": "Lima",
+  "riasec": {
+   "R": {
+    "puntaje": 1,
+    "evidencia": [
+     "tecnología",
+     "programar"
+    ]
+   },
+   "I": {
+    "puntaje": 4,
+    "evidencia": [
+     "tecnología",
+     "programar",
+     "videojuegos"
+    ]
+   },
+   "A": {
+    "puntaje": 1,
+    "evidencia": [
+     "videojuegos"
+    ]
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "C": {
+    "puntaje": 1,
+    "evidencia": [
+     "tecnología",
+     "programar"
+    ]
+   }
+  },
+  "temas": [
+   "tecnologia"
+  ],
+  "fortalezas": [
+   "lógica",
+   "paciencia"
+  ],
+  "notas": {
+   "Matemática": "AD",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "A",
+   "Ciencias Sociales": "B",
+   "Inglés": "A",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "B"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 800,
+   "tipo_preferido": "corta",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "que la universidad sea muy cara"
+  ]
+ },
+ "P02": {
+  "edad": 15,
+  "grado": "4",
+  "ciudad": "Arequipa",
+  "riasec": {
+   "R": {
+    "puntaje": 1,
+    "evidencia": [
+     "deporte"
+    ]
+   },
+   "I": {
+    "puntaje": 1,
+    "evidencia": [
+     "salud"
+    ]
+   },
+   "A": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "S": {
+    "puntaje": 4,
+    "evidencia": [
+     "salud",
+     "ayudar a personas",
+     "deporte"
+    ]
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "salud"
+  ],
+  "fortalezas": [
+   "empatía",
+   "constancia"
+  ],
+  "notas": {
+   "Matemática": "B",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "AD",
+   "Ciencias Sociales": "A",
+   "Inglés": "B",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "A"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 1500,
+   "tipo_preferido": "universidad",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "no saber si aguantará una carrera larga"
+  ]
+ },
+ "P03": {
+  "edad": 17,
+  "grado": "5",
+  "ciudad": "Trujillo",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "A": {
+    "puntaje": 4,
+    "evidencia": [
+     "dibujar",
+     "diseño",
+     "redes sociales"
+    ]
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 1,
+    "evidencia": [
+     "redes sociales"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "arte_diseno",
+   "comunicacion_medios"
+  ],
+  "fortalezas": [
+   "creatividad",
+   "comunicación visual"
+  ],
+  "notas": {
+   "Matemática": "C",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "A",
+   "Inglés": "B",
+   "Arte y Cultura": "AD",
+   "Educación para el Trabajo": "A"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 600,
+   "tipo_preferido": null,
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "que en casa piensen que el arte no da trabajo"
+  ]
+ },
+ "P04": {
+  "edad": 16,
+  "grado": "5",
+  "ciudad": "Cusco",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "A": {
+    "puntaje": 2,
+    "evidencia": [
+     "idiomas",
+     "viajar"
+    ]
+   },
+   "S": {
+    "puntaje": 4,
+    "evidencia": [
+     "idiomas",
+     "viajar",
+     "atender personas"
+    ]
+   },
+   "E": {
+    "puntaje": 2,
+    "evidencia": [
+     "viajar",
+     "atender personas"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "servicios_hospitalidad"
+  ],
+  "fortalezas": [
+   "sociabilidad",
+   "inglés"
+  ],
+  "notas": {
+   "Matemática": "B",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "AD",
+   "Inglés": "AD",
+   "Arte y Cultura": "A",
+   "Educación para el Trabajo": "B"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 500,
+   "tipo_preferido": null,
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": true
+  },
+  "preocupaciones": [
+   "el costo de mudarse"
+  ]
+ },
+ "P05": {
+  "edad": 16,
+  "grado": "5",
+  "ciudad": "Piura",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "A": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": [
+     "liderar"
+    ]
+   },
+   "E": {
+    "puntaje": 4,
+    "evidencia": [
+     "negocios",
+     "emprender",
+     "liderar"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": [
+     "negocios"
+    ]
+   }
+  },
+  "temas": [
+   "negocios_gestion"
+  ],
+  "fortalezas": [
+   "organización",
+   "iniciativa"
+  ],
+  "notas": {
+   "Matemática": "A",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "A",
+   "Inglés": "B",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "AD"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 1200,
+   "tipo_preferido": null,
+   "trabajar_y_estudiar": true,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "elegir mal y perder dinero"
+  ]
+ },
+ "P06": {
+  "edad": 15,
+  "grado": "4",
+  "ciudad": "Huancayo",
+  "riasec": {
+   "R": {
+    "puntaje": 4,
+    "evidencia": [
+     "máquinas",
+     "reparar equipos",
+     "autos"
+    ]
+   },
+   "I": {
+    "puntaje": 1,
+    "evidencia": [
+     "resolver problemas"
+    ]
+   },
+   "A": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "industria_energia",
+   "tecnologia"
+  ],
+  "fortalezas": [
+   "trabajo manual",
+   "resolver problemas"
+  ],
+  "notas": {
+   "Matemática": "B",
+   "Comunicación": "C",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "B",
+   "Inglés": "C",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "AD"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 400,
+   "tipo_preferido": "tecnica",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "que su rendimiento en letras no alcance"
+  ]
+ },
+ "P07": {
+  "edad": 17,
+  "grado": "5",
+  "ciudad": "Iquitos",
+  "riasec": {
+   "R": {
+    "puntaje": 2,
+    "evidencia": [
+     "medio ambiente",
+     "naturaleza"
+    ]
+   },
+   "I": {
+    "puntaje": 4,
+    "evidencia": [
+     "medio ambiente",
+     "naturaleza",
+     "investigar"
+    ]
+   },
+   "A": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "S": {
+    "puntaje": 1,
+    "evidencia": [
+     "medio ambiente"
+    ]
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "ambiente_naturaleza"
+  ],
+  "fortalezas": [
+   "curiosidad",
+   "observación"
+  ],
+  "notas": {
+   "Matemática": "A",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "AD",
+   "Ciencias Sociales": "A",
+   "Inglés": "B",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "B"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 900,
+   "tipo_preferido": "publica",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "que no haya la carrera en su ciudad"
+  ]
+ },
+ "P08": {
+  "edad": 16,
+  "grado": "5",
+  "ciudad": "Chiclayo",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 3,
+    "evidencia": [
+     "leer",
+     "sociedad"
+    ]
+   },
+   "A": {
+    "puntaje": 3,
+    "evidencia": [
+     "leer"
+    ]
+   },
+   "S": {
+    "puntaje": 4,
+    "evidencia": [
+     "debatir",
+     "sociedad"
+    ]
+   },
+   "E": {
+    "puntaje": 4,
+    "evidencia": [
+     "debatir"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "derecho_sociedad"
+  ],
+  "fortalezas": [
+   "argumentación",
+   "redacción"
+  ],
+  "notas": {
+   "Matemática": "B",
+   "Comunicación": "AD",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "AD",
+   "Inglés": "A",
+   "Arte y Cultura": "B",
+   "Educación para el Trabajo": "B"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 1800,
+   "tipo_preferido": "universidad",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "la presión familiar por estudiar medicina"
+  ]
+ },
+ "P09": {
+  "edad": 17,
+  "grado": "5",
+  "ciudad": "Puno",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 2,
+    "evidencia": [
+     "números",
+     "analizar"
+    ]
+   },
+   "A": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "C": {
+    "puntaje": 4,
+    "evidencia": [
+     "números",
+     "orden",
+     "analizar"
+    ]
+   }
+  },
+  "temas": [
+   "finanzas_numeros"
+  ],
+  "fortalezas": [
+   "cálculo",
+   "responsabilidad"
+  ],
+  "notas": {
+   "Matemática": "AD",
+   "Comunicación": "B",
+   "Ciencia y Tecnología": "A",
+   "Ciencias Sociales": "A",
+   "Inglés": "C",
+   "Arte y Cultura": "C",
+   "Educación para el Trabajo": "A"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 300,
+   "tipo_preferido": "publica",
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "no poder pagar pensión"
+  ]
+ },
+ "P10": {
+  "edad": 15,
+  "grado": "4",
+  "ciudad": "Lima",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "A": {
+    "puntaje": 4,
+    "evidencia": [
+     "música",
+     "videos",
+     "creatividad"
+    ]
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 0,
+    "evidencia": [
+     "videos"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "arte_diseno",
+   "comunicacion_medios"
+  ],
+  "fortalezas": [
+   "creatividad",
+   "curiosidad"
+  ],
+  "notas": {
+   "Matemática": "B",
+   "Comunicación": "B",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "B",
+   "Inglés": "B",
+   "Arte y Cultura": "A",
+   "Educación para el Trabajo": "B"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 1000,
+   "tipo_preferido": null,
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "sentir que todos ya decidieron menos él o ella"
+  ]
+ }
+}

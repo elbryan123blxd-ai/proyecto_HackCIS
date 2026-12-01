@@ -1,0 +1,264 @@
+{
+ "confianza": "baja",
+ "mensaje_inicial": "Con lo que me contaste, estas son ideas para que explores.",
+ "recomendaciones": [
+  {
+   "carrera_id": "C26",
+   "nombre": "Diseño Gráfico",
+   "tipo": "Carrera universitaria",
+   "area": "Arte y diseño",
+   "duracion_anios": 5,
+   "nivel_ajuste": "medio",
+   "puntaje": 1.141,
+   "pension": {
+    "min": 600,
+    "max": 2300
+   },
+   "presupuesto": {
+    "estado": "solo_economica_o_publica",
+    "mensaje": "Cabe solo en las opciones de menor costo (desde S/ 600 al mes); lo habitual llega hasta S/ 2,300."
+   },
+   "requisitos": "Secundaria completa; algunas instituciones piden prueba de aptitud",
+   "cursos_relacionados": [
+    "Arte y Cultura",
+    "Comunicación"
+   ],
+   "salidas_laborales": [
+    "Diseño de marca",
+    "Diseño digital",
+    "Ilustración"
+   ],
+   "por_que_te_encaja": [
+    {
+     "rasgo": "Te gusta crear, diseñar y expresarte",
+     "evidencia": "dibujar"
+    }
+   ],
+   "ten_en_cuenta": [
+    "Requisitos: Secundaria completa; algunas instituciones piden prueba de aptitud",
+    "Se apoya en cursos como Arte y Cultura y Comunicación."
+   ],
+   "responde_a_tu_preocupacion": null,
+   "como_explorarla": [
+    "Conversa con alguien que trabaje en diseño de marca y pregúntale cómo es su día a día.",
+    "Fíjate cuánto disfrutas hoy los cursos relacionados: Arte y Cultura, Comunicación."
+   ],
+   "resumen_familia": "Diseño Gráfico es un camino de 5 años. Cabe solo en las opciones de menor costo (desde S/ 600 al mes); lo habitual llega hasta S/ 2,300.",
+   "ruta_alterna": null,
+   "mercado": {
+    "ingreso_primer_anio": null,
+    "ingreso_egresados_2018_2022": null,
+    "demanda_2026": null,
+    "demanda_texto": "Los estudios consultados no tienen datos específicos de demanda para esta carrera.",
+    "familia_inei": null,
+    "calidad_dato": "sin_familia",
+    "nota": "El estudio no tiene una familia específica para diseño gráfico; no hay cifra de ingresos para esta carrera."
+   }
+  },
+  {
+   "carrera_id": "C22",
+   "nombre": "Ciencias de la Comunicación",
+   "tipo": "Carrera universitaria",
+   "area": "Sociales y comunicación",
+   "duracion_anios": 5,
+   "nivel_ajuste": "medio",
+   "puntaje": 1.085,
+   "pension": {
+    "min": 0,
+    "max": 2200
+   },
+   "presupuesto": {
+    "estado": "solo_economica_o_publica",
+    "mensaje": "Cabe si estudias en una universidad pública (el ingreso suele ser competitivo); en una privada puede costar hasta S/ 2,200 al mes."
+   },
+   "requisitos": "Secundaria completa; examen de admisión",
+   "cursos_relacionados": [
+    "Comunicación",
+    "Arte y Cultura"
+   ],
+   "salidas_laborales": [
+    "Periodismo",
+    "Comunicación corporativa",
+    "Producción audiovisual"
+   ],
+   "por_que_te_encaja": [
+    {
+     "rasgo": "Te gusta crear, diseñar y expresarte",
+     "evidencia": "dibujar"
+    }
+   ],
+   "ten_en_cuenta": [
+    "Requisitos: Secundaria completa; examen de admisión",
+    "Se apoya en cursos como Comunicación y Arte y Cultura."
+   ],
+   "responde_a_tu_preocupacion": null,
+   "como_explorarla": [
+    "Conversa con alguien que trabaje en periodismo y pregúntale cómo es su día a día.",
+    "Fíjate cuánto disfrutas hoy los cursos relacionados: Comunicación, Arte y Cultura."
+   ],
+   "resumen_familia": "Ciencias de la Comunicación es un camino de 5 años. Cabe si estudias en una universidad pública (el ingreso suele ser competitivo); en una privada puede costar hasta S/ 2,200 al mes.",
+   "ruta_alterna": null,
+   "mercado": {
+    "ingreso_primer_anio": {
+     "promedio": 1799,
+     "p10": 1025,
+     "p90": 2870
+    },
+    "ingreso_egresados_2018_2022": {
+     "promedio": 2222,
+     "p10": 1055,
+     "p90": 3831
+    },
+    "demanda_2026": null,
+    "demanda_texto": "No figura entre las 10 carreras más demandadas de su nivel en la encuesta de 2026; eso no significa que no haya demanda.",
+    "familia_inei": "Ciencias de la Comunicación",
+    "calidad_dato": "exacto",
+    "nota": null
+   }
+  },
+  {
+   "carrera_id": "C39",
+   "nombre": "Marketing Digital y Publicidad",
+   "tipo": "Programa técnico",
+   "area": "Arte y diseño",
+   "duracion_anios": 3,
+   "nivel_ajuste": "medio",
+   "puntaje": 1.064,
+   "pension": {
+    "min": 350,
+    "max": 1100
+   },
+   "presupuesto": {
+    "estado": "solo_economica_o_publica",
+    "mensaje": "Cabe solo en las opciones de menor costo (desde S/ 350 al mes); lo habitual llega hasta S/ 1,100."
+   },
+   "requisitos": "Secundaria completa",
+   "cursos_relacionados": [
+    "Comunicación",
+    "Arte y Cultura"
+   ],
+   "salidas_laborales": [
+    "Gestión de redes",
+    "Creación de contenido",
+    "Campañas digitales"
+   ],
+   "por_que_te_encaja": [
+    {
+     "rasgo": "Te gusta crear, diseñar y expresarte",
+     "evidencia": "dibujar"
+    }
+   ],
+   "ten_en_cuenta": [
+    "Requisitos: Secundaria completa",
+    "Se apoya en cursos como Comunicación y Arte y Cultura."
+   ],
+   "responde_a_tu_preocupacion": null,
+   "como_explorarla": [
+    "Conversa con alguien que trabaje en gestión de redes y pregúntale cómo es su día a día.",
+    "Fíjate cuánto disfrutas hoy los cursos relacionados: Comunicación, Arte y Cultura."
+   ],
+   "resumen_familia": "Marketing Digital y Publicidad es un camino de 3 años. Cabe solo en las opciones de menor costo (desde S/ 350 al mes); lo habitual llega hasta S/ 1,100.",
+   "ruta_alterna": {
+    "carrera_id": "C19",
+    "nombre": "Marketing",
+    "tipo": "Carrera universitaria",
+    "duracion_anios": 5,
+    "pension_min": 700,
+    "pension_max": 2400,
+    "presupuesto_estado": "fuera",
+    "presupuesto_mensaje": "Queda por encima de tu presupuesto: desde S/ 700 al mes."
+   },
+   "mercado": {
+    "ingreso_primer_anio": {
+     "promedio": 1735,
+     "p10": 1025,
+     "p90": 2703
+    },
+    "ingreso_egresados_2018_2022": {
+     "promedio": 1900,
+     "p10": 1025,
+     "p90": 3300
+    },
+    "demanda_2026": {
+     "ranking_top10": 6,
+     "puestos": 1314,
+     "nivel": "profesional técnico (3-4 años)"
+    },
+    "demanda_texto": "Está entre las 10 carreras más demandadas para el nivel profesional técnico (3-4 años) en 2026 (puesto 6, unos 1,314 puestos nuevos proyectados).",
+    "familia_inei": "Marketing y Publicidad",
+    "calidad_dato": "exacto",
+    "nota": null
+   }
+  }
+ ],
+ "mensaje_cierre": "La decisión es tuya y de tu familia. Explorar con calma también es avanzar.",
+ "aviso": "Esta orientación es un punto de partida para explorar, no una decisión. Las cifras de pensión, ingresos y demanda son referenciales.",
+ "fuentes": {
+  "ingresos": "Pronabec/Minedu, Estudio descriptivo n.° 004 \"Ingresos laborales esperados de egresados de la educación superior en el sector formal por familia de carrera\" (dic. 2024). Anexos 3 y 4 (egresados 2018-2022 en 2023) y 9 y 14 (egresados 2022 un año después, 2023). p10 y p90 son percentiles 10 y 90. Solo empleo formal; excluye ingresos menores a una RMV (S/ 1 025).",
+  "demanda": "MTPE, Encuesta de Demanda Ocupacional 2025, \"Demanda ocupacional en Perú\" (proyección de nuevos puestos para 2026). Gráficos 27 (universitarios) y 28 (profesionales técnicos, 3 a 4 años). Solo empresas privadas formales de 20 o más trabajadores; solo se publican las 10 carreras más demandadas por nivel: un campo vacío NO significa baja demanda."
+ },
+ "explicacion_origen": "plantilla",
+ "perfil": {
+  "edad": 17,
+  "grado": "5",
+  "ciudad": "Trujillo",
+  "riasec": {
+   "R": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "I": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "A": {
+    "puntaje": 4,
+    "evidencia": [
+     "dibujar",
+     "diseño",
+     "redes sociales"
+    ]
+   },
+   "S": {
+    "puntaje": 0,
+    "evidencia": []
+   },
+   "E": {
+    "puntaje": 1,
+    "evidencia": [
+     "redes sociales"
+    ]
+   },
+   "C": {
+    "puntaje": 0,
+    "evidencia": []
+   }
+  },
+  "temas": [
+   "arte_diseno",
+   "comunicacion_medios"
+  ],
+  "fortalezas": [
+   "creatividad",
+   "comunicación visual"
+  ],
+  "notas": {
+   "Matemática": "C",
+   "Comunicación": "A",
+   "Ciencia y Tecnología": "B",
+   "Ciencias Sociales": "A",
+   "Inglés": "B",
+   "Arte y Cultura": "AD",
+   "Educación para el Trabajo": "A"
+  },
+  "restricciones": {
+   "presupuesto_mensual": 600,
+   "tipo_preferido": null,
+   "trabajar_y_estudiar": null,
+   "cerca_de_casa": null
+  },
+  "preocupaciones": [
+   "que en casa piensen que el arte no da trabajo"
+  ]
+ }
+}

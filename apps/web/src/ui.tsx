@@ -98,7 +98,7 @@ export function Note({ tone = "sol", children }: { tone?: "sol" | "lago" | "mage
 }
 
 export function Screen({ children, pad = true }: { children: ReactNode; pad?: boolean }) {
-  return <main className={`page-screen contour ${pad ? "safe-top px-4 pb-32" : ""}`}>{children}</main>;
+  return <main className={`page-screen contour ${pad ? "safe-top px-4 pb-32" : ""}`}>{pad && <p className="app-tagline mb-3 text-[13px] font-semibold text-ink2"><b className="font-display text-base font-extrabold text-ink">rumbo<span className="text-magenta">.</span></b> · Orienta, no decide</p>}{children}</main>;
 }
 
 export function Progress({ step, total, label }: { step: number; total: number; label: string }) {

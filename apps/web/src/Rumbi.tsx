@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Send, X } from "lucide-react";
+import { Send, Volume2, X } from "lucide-react";
 import { CARRERA_BY_ID, QUICK, deterministicReply, intentOf, type QuickIntent } from "@rumbo/engine";
 import { useApp, type ChatMsg } from "./store";
 import { Mascot } from "./Mascot";
@@ -11,10 +11,25 @@ const RISK = /(suicid|matarme|hacerme daño|no quiero vivir|quitarme la vida|me 
 const CARE =
   "Gracias por contármelo. Lo que sientes importa. Habla hoy con un adulto de confianza o con el orientador de tu colegio. Si sientes que estás en peligro, llama gratis a la Línea 113, opción 5 (Minsa). Aquí sigo cuando quieras hablar de tus estudios.";
 
-async function callApi(body: unknown): Promise<{ reply: string; mode: "ai" | "determinista"; agents?: string[] } | null> {
+const BASE = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_ORIENTADOR_URL ?? "").replace(/\/$/, "");
+
+type ApiReply = { reply: string; mode: "ai" | "determinista"; agents?: string[] };
+
+async function callApi(body: { messages: { role: string; content: string }[]; profile: unknown; currentCareerId: string | null; iaPerfil: unknown }): Promise<ApiReply | null> {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 15000);
+  const t = setTimeout(() => ctrl.abort(), 20000);
   try {
+    if (BASE) {
+      // Publicado (GitHub Pages): el navegador habla directo con la API de AWS (Bedrock + Guardrails).
+      const ultimo = body.messages[body.messages.length - 1]?.content ?? "";
+      const r = await fetch(`${BASE}/preguntar`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({ pregunta: ultimo, historial: body.messages.slice(-6).map((m) => ({ rol: m.role, texto: m.content })), carrera_id: body.currentCareerId, perfil: body.iaPerfil }),
+      });
+      if (!r.ok) return null;
+      const j = (await r.json()) as { reply?: string; tipo?: string };
+      return j.reply ? { reply: j.reply, mode: "ai", agents: [j.tipo === "apoyo" ? "Cuidado y bienestar" : "Rumbi con IA"] } : null;
+    }
     const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl.signal });
     return r.ok ? await r.json() : null;
   } catch {
@@ -25,12 +40,12 @@ async function callApi(body: unknown): Promise<{ reply: string; mode: "ai" | "de
 }
 
 export function Rumbi() {
-  const { s, set, profile, hasProfile, badge, addXp } = useApp();
-  const speak = useVoice();
+  const { s, set, profile, badge, addXp } = useApp();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  const careerId = s.screen === "detail" ? s.sel : s.screen === "sim" ? (s.sim?.id ?? null) : null;
+  const hasEngine = s.demoId !== null || Object.keys(s.w).length > 0;
+  const careerId = s.screen === "detail" || s.screen === "explorar" ? s.sel : s.screen === "sim" ? (s.sim?.id ?? null) : null;
 
   const ask = useCallback(
     async (q: string, intent?: QuickIntent, ctxId?: string | null) => {
@@ -41,18 +56,18 @@ export function Rumbi() {
       setBusy(true);
       let reply: ChatMsg;
       if (RISK.test(q)) reply = { role: "assistant", content: CARE, mode: "determinista", agents: ["Cuidado y bienestar"] };
-      else if (!hasProfile) reply = { role: "assistant", content: "Primero respondamos mis preguntas (son 3 minutos) y así te explico tus rumbos con datos.", mode: "determinista" };
       else {
-        const api = await callApi({ messages: history.map(({ role, content }) => ({ role, content })), profile, currentCareerId: ctxId ?? careerId, ciudad: s.ciudad, gestion: s.gestion });
+        const api = await callApi({ messages: history.map(({ role, content }) => ({ role, content })), profile, currentCareerId: ctxId ?? careerId, iaPerfil: s.ia.perfil });
         reply = api?.reply
           ? { role: "assistant", content: api.reply, mode: api.mode, agents: api.agents }
-          : { role: "assistant", content: deterministicReply(intent ?? intentOf(q), profile, q), mode: "determinista", agents: ["Respuesta sin conexión"] };
+          : hasEngine
+            ? { role: "assistant", content: deterministicReply(intent ?? intentOf(q), profile, q), mode: "determinista", agents: ["Respuesta sin conexión"] }
+            : { role: "assistant", content: "Ahora no pude conectarme para responderte con detalle. Vuelve a intentarlo en un momento; mientras tanto puedes mirar el catálogo en «Carreras» y las becas en «Oportunidades».", mode: "determinista", agents: ["Sin conexión"] };
       }
       set({ chat: [...history, reply] });
       setBusy(false);
-      void speak(reply.content);
     },
-    [s.chat, s.ciudad, s.gestion, set, badge, addXp, hasProfile, profile, careerId, speak],
+    [s.chat, s.ia.perfil, set, badge, addXp, profile, careerId, hasEngine],
   );
 
   useEffect(() => {
@@ -74,9 +89,9 @@ export function Rumbi() {
     return () => window.removeEventListener("keydown", k);
   }, [s.chatOpen, set]);
 
-  if (s.screen === "welcome" || s.screen === "guide") return null;
+  if (s.screen === "welcome" || s.screen === "guide" || s.screen === "conversa") return null;
   const ctxName = careerId ? CARRERA_BY_ID[careerId]?.nombre : null;
-  const withNav = ["results", "carreras", "detail", "familia", "becas", "ruta"].includes(s.screen);
+  const withNav = ["results", "carreras", "detail", "familia", "becas"].includes(s.screen);
   const close = () => {
     stopVoice();
     set({ chatOpen: false, speaking: false });
@@ -119,7 +134,7 @@ export function Rumbi() {
               </header>
 
               <div className="flex-1 overflow-y-auto px-4 py-3" aria-live="polite">
-                <Bubble m={{ role: "assistant", content: `¡Hola${s.nick ? ` ${s.nick}` : ""}! Pregúntame si una carrera paga bien, cuánto cuesta, dónde estudiarla o qué becas hay. Yo te doy datos; tú decides.` }} />
+                <Bubble m={{ role: "assistant", content: "¡Hola! Soy Rumbi 👋 ¿Tienes dudas sobre tus carreras, costos u oportunidades?" }} />
                 {s.chat.map((m, i) => <Bubble key={i} m={m} />)}
                 <div ref={end} />
               </div>
@@ -145,12 +160,15 @@ export function Rumbi() {
 }
 
 function Bubble({ m }: { m: ChatMsg }) {
+  const { s } = useApp();
+  const speak = useVoice();
   const u = m.role === "user";
   return (
     <div className={`my-2 flex ${u ? "justify-end" : "justify-start"}`}>
       <div className={`max-w-[86%] whitespace-pre-wrap rounded-[20px] px-3.5 py-2.5 text-[15px] ${u ? "rounded-br-md bg-ink text-white" : "rounded-bl-md border border-line bg-white"}`}>
         {m.content === "…" ? <span className="animate-pulse">Pensando…</span> : m.content}
         {!u && m.agents?.length ? <span className="mt-1.5 block text-xs text-ink2">Respondió: {m.agents.filter((a) => a !== "Router").join(" → ")}</span> : null}
+        {!u && m.content !== "…" && <button className="message-listen" disabled={!s.voiceOn} onClick={() => void speak(m.content)}><Volume2 size={15} aria-hidden />Escuchar</button>}
       </div>
     </div>
   );

@@ -10,9 +10,16 @@ function rr(x: CanvasRenderingContext2D, l: number, t: number, w: number, h: num
   x.closePath();
 }
 
-function fit(x: CanvasRenderingContext2D, t: string, w: number) {
-  while (x.measureText(t).width > w && t.length > 4) t = t.slice(0, -2);
-  return t;
+function wrap(x: CanvasRenderingContext2D, text: string, width: number) {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && x.measureText(next).width > width) { lines.push(line); line = word; }
+    else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
 export async function shareCard(top: Scored[], nick: string) {
@@ -21,50 +28,75 @@ export async function shareCard(top: Scored[], nick: string) {
   cv.width = 1080;
   cv.height = 1350;
   const x = cv.getContext("2d")!;
-  x.fillStyle = "#F4F5FA";
+  x.fillStyle = "#F5F7FA";
   x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = "#E8F4F2";
+  rr(x, 48, 40, 984, 230, 36);
+  x.fill();
+  x.fillStyle = "#D1226B";
+  x.font = "800 34px 'Bricolage Grotesque Variable', sans-serif";
+  x.fillText("rumbo.", 84, 98);
+  x.fillStyle = "#17646A";
+  x.font = "600 22px 'Figtree Variable', sans-serif";
+  x.fillText("Orienta, no decide", 224, 96);
   x.fillStyle = "#181B45";
-  x.font = "800 84px 'Bricolage Grotesque Variable', sans-serif";
-  x.fillText("Mis 3 rumbos", 70, 160);
-  x.fillStyle = "#4A4F7A";
-  x.font = "500 40px 'Figtree Variable', sans-serif";
-  x.fillText(fit(x, nick || "Mi perfil", 900), 70, 225);
+  x.font = "800 68px 'Bricolage Grotesque Variable', sans-serif";
+  x.fillText("Mis 3 rumbos", 84, 182);
+  x.fillStyle = "#53627B";
+  x.font = "500 26px 'Figtree Variable', sans-serif";
+  x.fillText(nick && !/^Perfil\s/i.test(nick) ? `Opciones que quiero explorar · ${nick}` : "Opciones para seguir explorando", 84, 230);
   top.forEach((r, i) => {
-    const y = 300 + i * 290;
-    x.fillStyle = "#181B45";
-    rr(x, 76, y + 6, 940, 250, 34);
+    const y = 306 + i * 270;
+    x.fillStyle = i === 0 ? "#F6FBFA" : "#FFFFFF";
+    rr(x, 64, y, 952, 246, 30);
     x.fill();
-    x.fillStyle = i === 0 ? "#FFC533" : "#FFFFFF";
-    rr(x, 70, y, 940, 250, 34);
-    x.fill();
-    x.strokeStyle = "#181B45";
-    x.lineWidth = 4;
+    x.strokeStyle = i === 0 ? "#8AC5BC" : "#DDE4ED";
+    x.lineWidth = 2;
     x.stroke();
-    x.fillStyle = "#D1226B";
-    x.font = "800 72px 'Bricolage Grotesque Variable', sans-serif";
-    x.fillText(String(i + 1), 110, y + 110);
+    x.fillStyle = "#FFF1C2";
+    rr(x, 92, y + 28, 58, 58, 20);
+    x.fill();
+    x.fillStyle = "#725813";
+    x.font = "800 30px 'Bricolage Grotesque Variable', sans-serif";
+    x.fillText(String(i + 1), 112, y + 68);
+    x.fillStyle = "#17646A";
+    x.font = "600 22px 'Figtree Variable', sans-serif";
+    x.fillText(r.c.area, 178, y + 49);
     x.fillStyle = "#181B45";
-    x.font = "800 52px 'Bricolage Grotesque Variable', sans-serif";
-    x.fillText(fit(x, r.c.nombre, 800), 190, y + 105);
-    x.font = "500 36px 'Figtree Variable', sans-serif";
-    x.fillStyle = "#4A4F7A";
-    x.fillText(`${r.c.tipo === "U" ? "Universitaria" : "Técnica"} · ${r.c.dur} años`, 190, y + 165);
-    x.fillStyle = "#0E9AA7";
-    x.fillText(`Afinidad ${r.s} de 100`, 190, y + 215);
+    let size = 44;
+    x.font = `800 ${size}px 'Bricolage Grotesque Variable', sans-serif`;
+    while (wrap(x, r.c.nombre, 784).length > 2 && size > 28) {
+      size -= 2;
+      x.font = `800 ${size}px 'Bricolage Grotesque Variable', sans-serif`;
+    }
+    wrap(x, r.c.nombre, 784).forEach((line, j) => x.fillText(line, 178, y + 105 + j * 49));
+    x.font = "600 24px 'Figtree Variable', sans-serif";
+    const meta = `${r.c.tipo === "U" ? "Universidad" : "Instituto"}  ·  ${r.c.dur} años`;
+    x.fillStyle = "#EDF2F6";
+    rr(x, 178, y + 178, x.measureText(meta).width + 34, 42, 14);
+    x.fill();
+    x.fillStyle = "#53627B";
+    x.fillText(meta, 195, y + 207);
   });
-  x.fillStyle = "#4A4F7A";
-  x.font = "500 32px 'Figtree Variable', sans-serif";
-  x.fillText("Rumbo orienta, no decide. La decisión es mía y de mi familia.", 70, 1280);
+  x.fillStyle = "#181B45";
+  x.font = "700 30px 'Bricolage Grotesque Variable', sans-serif";
+  x.fillText("No necesito decidir hoy.", 84, 1198);
+  x.fillStyle = "#53627B";
+  x.font = "500 25px 'Figtree Variable', sans-serif";
+  x.fillText("Explorar y conversar también es avanzar.", 84, 1240);
+  x.font = "500 20px 'Figtree Variable', sans-serif";
+  x.fillText("Una orientación para conocer opciones, no una decisión definitiva.", 84, 1292);
 
   const blob: Blob | null = await new Promise((res) => cv.toBlob(res, "image/png"));
-  if (!blob) return;
+  if (!blob) throw new Error("No se pudo crear la imagen");
   const file = new File([blob], "mi-rumbo.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: "Mis 3 rumbos" });
-      return;
-    } catch {
-      /* el usuario canceló: se descarga como respaldo */
+      return true;
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return false;
+      /* Si compartir no está disponible, se descarga la imagen. */
     }
   }
   const a = document.createElement("a");
@@ -72,4 +104,5 @@ export async function shareCard(top: Scored[], nick: string) {
   a.download = "mi-rumbo.png";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  return true;
 }

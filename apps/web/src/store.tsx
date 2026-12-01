@@ -1,8 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { CARRERAS, CURSOS, PERFILES, buildProfile, profileFromDemo, recommend, type Concern, type Gestion, type Pref, type Profile, type Recommendation } from "@rumbo/engine";
+import { apodoSeguro, validarApodo } from "./nick";
+import { CARRERAS, CARRERA_BY_ID, CURSOS, PERFILES, buildProfile, profileFromDemo, recommend, type Concern, type Gestion, type Pref, type Profile, type Recommendation } from "@rumbo/engine";
 
-export type Screen = "welcome" | "guide" | "results" | "carreras" | "detail" | "sim" | "familia" | "becas" | "ruta";
-export type BadgeId = "explorer" | "detective" | "familia" | "pregunton" | "compartidor";
+import { NIVEL_PUNTAJE, type IaEstado, type IaMsg, type IaRec, type IaResultado } from "./orientador";
+
+export type Screen = "welcome" | "conversa" | "guide" | "results" | "carreras" | "detail" | "sim" | "familia" | "becas" | "explorar";
+export type BadgeId = "explorer" | "detective" | "familia" | "pregunton" | "compartidor" | "retador";
 export type Nota = "AD" | "A" | "B" | "C";
 export const NOTA_VAL: Record<Nota, number> = { AD: 4, A: 3, B: 2, C: 1 };
 
@@ -21,7 +24,20 @@ export interface SimState {
   done: boolean;
 }
 
+export interface IaState {
+  hist: IaMsg[];
+  perfil: unknown;
+  estado: IaEstado | null;
+  sugerencias: string[];
+  rec: IaResultado | null;
+  busy: boolean;
+  error: string | null;
+  apoyo?: boolean;
+}
+const IA0: IaState = { hist: [], perfil: null, estado: null, sugerencias: [], rec: null, busy: false, error: null };
+
 export interface State {
+  ia: IaState;
   screen: Screen;
   step: number;
   idx: number;
@@ -41,8 +57,10 @@ export interface State {
   badges: BadgeId[];
   sel: string | null;
   detailOrigin: "results" | "carreras";
+  videoOrigin: "results" | "carreras" | "detail";
+  videoView: "video" | "reto";
   routeTasks: string[];
-  catalog: { query: string; area: string; page: number };
+  catalog: { query: string; area: string; page: number; kind: "" | "U" | "T"; savedOnly: boolean };
   tab: "resumen" | "plata";
   sim: SimState | null;
   chat: ChatMsg[];
@@ -55,6 +73,7 @@ export interface State {
 
 const KEY = "rumbo-v2";
 const initial: State = {
+  ia: IA0,
   screen: "welcome",
   step: 0,
   idx: 0,
@@ -74,8 +93,10 @@ const initial: State = {
   badges: [],
   sel: null,
   detailOrigin: "results",
+  videoOrigin: "results",
+  videoView: "video",
   routeTasks: [],
-  catalog: { query: "", area: "", page: 1 },
+  catalog: { query: "", area: "", page: 1, kind: "", savedOnly: false },
   tab: "resumen",
   sim: null,
   chat: [],
@@ -89,7 +110,7 @@ const initial: State = {
 function loadSaved(): Partial<State> {
   try {
     const j = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return j ? { nick: j.nick ?? "", xp: j.xp ?? 0, badges: j.badges ?? [], fav: j.fav ?? [], voiceOn: j.voiceOn ?? true, routeTasks: Array.isArray(j.routeTasks) ? j.routeTasks.filter((x: unknown) => typeof x === "string") : [] } : {};
+    return j ? { nick: apodoSeguro(typeof j.nick === "string" ? j.nick : ""), xp: j.xp ?? 0, badges: j.badges ?? [], fav: j.fav ?? [], voiceOn: j.voiceOn ?? true, routeTasks: Array.isArray(j.routeTasks) ? j.routeTasks.filter((x: unknown) => typeof x === "string") : [] } : {};
   } catch {
     return {};
   }
@@ -107,6 +128,8 @@ interface Ctx {
   notify: (t: string) => void;
   restart: () => void;
   useDemo: (id: string) => void;
+  /** Recomendación del modelo orientador para una carrera (null si no viene de la IA). */
+  iaOf: (id: string | null | undefined) => IaRec | null;
 }
 
 const C = createContext<Ctx | null>(null);
@@ -149,16 +172,32 @@ export function Provider({ children }: { children: ReactNode }) {
   const profile = useMemo<Profile>(() => {
     const demo = s.demoId ? PERFILES.find((p) => p.id === s.demoId) : null;
     if (demo) return { ...profileFromDemo(demo), bonus: s.bonus };
+    const ip = s.ia.rec ? (s.ia.rec.perfil ?? s.ia.perfil) as { restricciones?: { presupuesto_mensual?: number | null }; notas?: Record<string, string | null> } | null : null;
+    if (ip) {
+      const g: Record<string, number> = {};
+      for (const [c, n] of Object.entries(ip.notas ?? {})) if (n && n in NOTA_VAL) g[c] = NOTA_VAL[n as Nota];
+      return buildProfile({ w: {}, strong: [], hard: [], grades: g, budget: ip.restricciones?.presupuesto_mensual ?? s.budget, pref: s.pref, concerns: [], bonus: {} });
+    }
     const grades: Record<string, number> = {};
     for (const [c, n] of Object.entries(s.notas)) if (n) grades[c] = NOTA_VAL[n];
     return buildProfile({ w: s.w, strong: [], hard: [], grades, budget: s.budget, pref: s.pref, concerns: s.concerns, bonus: s.bonus });
-  }, [s.demoId, s.w, s.notas, s.budget, s.pref, s.concerns, s.bonus]);
+  }, [s.demoId, s.w, s.notas, s.budget, s.pref, s.concerns, s.bonus, s.ia.rec, s.ia.perfil]);
 
-  const rec = useMemo(() => recommend(CARRERAS, profile), [profile]);
-  const hasProfile = s.demoId !== null || Object.keys(s.w).length > 0;
+  // Si el modelo orientador ya recomendó, sus 3 opciones mandan; el motor local solo es respaldo.
+  const rec = useMemo(() => {
+    if (!s.demoId && s.ia.rec) {
+      const top = s.ia.rec.recomendaciones
+        .map((r) => ({ c: CARRERA_BY_ID[r.carrera_id], s: NIVEL_PUNTAJE[r.nivel_ajuste] ?? 60 }))
+        .filter((x) => x.c);
+      if (top.length) return { top, planB: null, more: [], all: top };
+    }
+    return recommend(CARRERAS, profile);
+  }, [profile, s.demoId, s.ia.rec]);
+  const iaOf = useCallback((id: string | null | undefined) => (!s.demoId && id ? s.ia.rec?.recomendaciones.find((r) => r.carrera_id === id) ?? null : null), [s.demoId, s.ia.rec]);
+  const hasProfile = s.demoId !== null || Object.keys(s.w).length > 0 || s.ia.rec !== null;
 
   const restart = useCallback(() => {
-    set((o) => ({ ...initial, nick: o.nick, xp: o.xp, badges: o.badges, fav: o.fav, voiceOn: o.voiceOn, routeTasks: o.routeTasks, screen: "guide" }));
+    set((o) => ({ ...initial, nick: o.nick, xp: o.xp, badges: o.badges, fav: o.fav, voiceOn: o.voiceOn, routeTasks: o.routeTasks, screen: "conversa" }));
     window.scrollTo(0, 0);
   }, [set]);
 
@@ -166,13 +205,13 @@ export function Provider({ children }: { children: ReactNode }) {
     (id: string) => {
       const p = PERFILES.find((x) => x.id === id)!;
       const gestion: Gestion = /pública|beca/i.test(p.prefTexto) ? "publica" : "nose";
-      set({ demoId: id, w: {}, bonus: {}, nick: `Perfil ${id}`, ciudad: p.ciudad, gestion, budget: p.presupuesto, chat: [], screen: "results" });
+      set({ demoId: id, ia: IA0, w: {}, bonus: {}, nick: `Perfil ${id}`, ciudad: p.ciudad, gestion, budget: p.presupuesto, chat: [], screen: "results" });
       window.scrollTo(0, 0);
     },
     [set],
   );
 
-  const value = useMemo<Ctx>(() => ({ s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo }), [s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo]);
+  const value = useMemo<Ctx>(() => ({ s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf }), [s, set, go, profile, rec, hasProfile, addXp, badge, notify, restart, useDemo, iaOf]);
   return <C.Provider value={value}>{children}</C.Provider>;
 }
 

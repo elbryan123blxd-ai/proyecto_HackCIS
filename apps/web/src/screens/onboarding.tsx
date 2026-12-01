@@ -4,16 +4,18 @@ import { ArrowLeft, ArrowRight, ChartColumn, Clock3, Compass, Heart, HelpCircle,
 import { CARDS, CIUDADES, CONCERNS, CURSOS, PERFILES, type Concern, type Gestion, type Pref } from "@rumbo/engine";
 import { useApp, type Nota } from "../store";
 import { Mascot, Speech, type Mood } from "../Mascot";
-import { useVoice } from "../voice";
+import { useVoice, stopVoice } from "../voice";
 import { Btn, Icon } from "../ui";
+import { validarApodo } from "../nick";
 
 export function VoiceToggle() {
   const { s, set } = useApp();
   return (
     <button
-      onClick={() => set({ voiceOn: !s.voiceOn })}
+      onClick={() => { stopVoice(); set({ voiceOn: !s.voiceOn, speaking: false }); }}
       aria-pressed={s.voiceOn}
       aria-label={s.voiceOn ? "Silenciar a Rumbi" : "Activar la voz de Rumbi"}
+      title={s.voiceOn ? "Silenciar a Rumbi" : "Activar la voz de Rumbi"}
       className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-white"
     >
       {s.voiceOn ? <Volume2 size={20} aria-hidden /> : <VolumeX size={20} aria-hidden />}
@@ -24,9 +26,17 @@ export function VoiceToggle() {
 export function Welcome() {
   const { s, set, go, useDemo } = useApp();
   const demoDialog = useRef<HTMLDialogElement>(null);
+  const [errNick, setErrNick] = useState("");
   const start = () => {
-    set({ w: {}, idx: 0, step: 0, demoId: null, chat: [], bonus: {} });
-    go("guide");
+    const v = validarApodo(s.nick);
+    if (!v.ok) { setErrNick(v.motivo); return; }
+    setErrNick("");
+    if (v.valor !== s.nick) set({ nick: v.valor });
+    // Si cambió el apodo, la conversación anterior era de otra persona: se empieza una nueva.
+    const mismoApodo = s.ia.hist[0]?.texto.startsWith(`¡Hola${v.valor ? ` ${v.valor}` : ""}! Soy Rumbi`);
+    if (s.ia.hist.length > 0 && mismoApodo) { go("conversa"); return; }
+    set({ w: {}, idx: 0, step: 0, demoId: null, chat: [], bonus: {}, ia: { hist: [], perfil: null, estado: null, sugerencias: [], rec: null, busy: false, error: null } });
+    go("conversa");
   };
   return (
     <main className="welcome-screen contour safe-top">
@@ -60,12 +70,13 @@ export function Welcome() {
           </ol>
           <form className="welcome-start-form" onSubmit={(e) => { e.preventDefault(); start(); }}>
             <label htmlFor="nick">¿Cómo quieres que te llame Rumbi?</label>
-            <input id="nick" aria-describedby="nick-hint" maxLength={14} autoComplete="off" value={s.nick} onChange={(e) => set({ nick: e.target.value })} placeholder="Tu apodo" />
-            <p id="nick-hint">Puede ser inventado. También puedes dejarlo vacío.</p>
-            <Btn type="submit">Descubrir mis rumbos<ArrowRight size={20} aria-hidden /></Btn>
+            <input id="nick" aria-describedby="nick-hint" maxLength={14} autoComplete="off" value={s.nick} onChange={(e) => { setErrNick(""); set({ nick: e.target.value }); }} placeholder="Tu apodo" aria-invalid={errNick ? true : undefined} />
+            {errNick ? <p id="nick-hint" role="alert" className="font-semibold text-magenta">{errNick}</p> : <p id="nick-hint">Un nombre o apodo que puedas compartir en el colegio. También puedes dejarlo vacío.</p>}
+            <Btn type="submit">{s.ia.hist.length > 0 ? "Seguir mi conversación" : "Descubrir mis rumbos"}<ArrowRight size={20} aria-hidden /></Btn>
+            {s.ia.hist.length > 0 && <button type="button" className="mt-2 w-full text-center text-sm text-ink2 underline" onClick={() => { set({ w: {}, idx: 0, step: 0, demoId: null, chat: [], bonus: {}, ia: { hist: [], perfil: null, estado: null, sugerencias: [], rec: null, busy: false, error: null } }); go("conversa"); }}>Empezar de cero</button>}
           </form>
           <p className="welcome-time"><Clock3 size={15} aria-hidden />Unos 3 minutos<span aria-hidden>·</span>Sin crear una cuenta</p>
-          <div className="welcome-demo"><p>¿Solo quieres conocer cómo funciona?</p><button onClick={() => demoDialog.current?.showModal()}>Ver un ejemplo<ArrowRight size={16} aria-hidden /></button></div>
+          {import.meta.env.DEV && <div className="mt-4 border-t border-line pt-4"><Btn variant="secondary" small onClick={() => demoDialog.current?.showModal()}>Ver un ejemplo<ArrowRight size={18} aria-hidden /></Btn><p className="mt-2 text-center text-xs text-ink2">Acceso temporal de diseño · sin conexión al orientador</p></div>}
         </section>
       </div>
       <section className="welcome-benefits" aria-label="Qué encontrarás en Rumbo">
@@ -177,7 +188,6 @@ export function Guide() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (s.step !== 2 || !react) void speak(say);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.step]);
 

@@ -1,0 +1,53 @@
+etiqueta,R,I,A,S,E,C,tema
+tecnología,1,2,0,0,0,1,tecnologia
+resolver problemas,1,3,0,0,0,0,tecnologia
+datos,0,3,0,0,0,2,tecnologia
+investigar,0,3,0,0,0,0,
+programar,1,3,0,0,0,1,tecnologia
+crear aplicaciones,1,2,1,0,0,0,tecnologia
+seguridad digital,0,3,0,0,0,2,tecnologia
+circuitos,3,2,0,0,0,0,industria_energia
+robótica,3,2,0,0,0,0,industria_energia
+armar cosas,3,0,0,0,0,0,industria_energia
+organizar,0,0,0,0,1,3,negocios_gestion
+mejorar procesos,0,1,0,0,1,2,negocios_gestion
+negocios,0,0,0,0,3,1,negocios_gestion
+construcción,3,0,0,0,0,0,ingenieria_construccion
+diseño,0,0,3,0,0,0,arte_diseno
+trabajo de campo,3,1,0,0,0,0,
+máquinas,3,0,0,0,0,0,industria_energia
+medio ambiente,1,2,0,1,0,0,ambiente_naturaleza
+naturaleza,2,2,0,0,0,0,ambiente_naturaleza
+salud,0,1,0,3,0,0,salud
+ayudar a personas,0,0,0,3,0,0,
+escuchar,0,0,0,3,0,0,
+trabajo manual de precisión,3,0,0,0,0,0,
+deporte,2,0,0,1,0,0,salud
+alimentación,1,1,0,1,0,0,salud
+liderar,0,0,0,1,3,0,negocios_gestion
+orden,0,0,0,0,0,3,finanzas_numeros
+números,0,1,0,0,0,3,finanzas_numeros
+analizar,0,3,0,0,0,1,finanzas_numeros
+sociedad,0,1,0,2,0,0,derecho_sociedad
+creatividad,0,0,3,0,0,0,arte_diseno
+redes sociales,0,0,1,0,2,0,comunicacion_medios
+idiomas,0,0,2,1,0,0,servicios_hospitalidad
+viajar,0,0,1,1,1,0,servicios_hospitalidad
+debatir,0,0,0,1,3,0,derecho_sociedad
+leer,0,1,2,0,0,0,derecho_sociedad
+justicia,0,1,0,2,1,0,derecho_sociedad
+contar historias,0,0,3,0,0,0,comunicacion_medios
+medios,0,0,2,0,1,0,comunicacion_medios
+enseñar,0,0,0,3,0,0,educacion_comunidad
+comunidad,0,0,0,3,0,0,educacion_comunidad
+dibujar,0,0,3,0,0,0,arte_diseno
+redes,2,2,0,0,0,0,tecnologia
+reparar equipos,3,0,0,0,0,0,industria_energia
+autos,3,0,0,0,0,0,industria_energia
+instalaciones,3,0,0,0,0,1,industria_energia
+cocinar,2,0,1,0,0,0,servicios_hospitalidad
+emprender,0,0,0,0,3,0,negocios_gestion
+atender personas,0,0,0,3,1,0,servicios_hospitalidad
+videojuegos,0,2,1,0,0,0,tecnologia
+música,0,0,3,0,0,0,arte_diseno
+videos,0,0,2,0,1,0,comunicacion_medios

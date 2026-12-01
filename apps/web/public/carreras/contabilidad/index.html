@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contabilidad · video guía y reto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Pantalla «video guía y reto» de una carrera (la que abre el botón de la tarjeta en «Tus 3 rumbos»). */
+:root{
+  --paper:#F4F5FA; --ink:#181B45; --ink2:#4A4E7A; --mag:#D1226B; --lago:#0E9AA7; --lagoD:#0B7B85; --sol:#FFC533;
+  --night:#12143A; --line:#DDE0EE; --page:#F3F4FA; --ok:#DDF3EF; --soft:#FFF3D1;
+  --f-d:'Bricolage Grotesque','Figtree',system-ui,sans-serif; --f-b:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:400 16px/1.5 var(--f-b);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lago);outline-offset:2px}
+.page{max-width:1080px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.back{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;border-radius:12px;min-height:42px;padding:6px 14px;font:800 14px var(--f-b);color:var(--ink);text-decoration:none}
+.xhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:16px 0 6px}
+.xhead h1{font:800 clamp(28px,4vw,40px)/1 var(--f-d);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:700 12.5px var(--f-b);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:#fff}
+.tag.m{background:var(--mag);color:#fff}.tag.l{background:var(--lago);color:#fff}
+.xabout{margin:0 0 14px;color:var(--ink2);max-width:70ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.steps span{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font:600 14px var(--f-b)}
+.steps b{width:24px;height:24px;border-radius:50%;background:var(--sol);border:2px solid var(--ink);display:grid;place-items:center;font:800 12px var(--f-b);flex:none}
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.vcol{max-width:400px;width:100%;justify-self:center}}
+.colh{display:flex;align-items:center;gap:8px;font:800 17px var(--f-d);margin:0 0 10px}
+.colh i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+.rcol{max-width:560px;width:100%}
+.rcol .soc{min-height:600px}
+/* video */
+.vbox{position:relative;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);border:2px solid var(--ink)}
+.vbox #stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,20,58,.35);border:0;padding:0}
+.bigplay span{width:84px;height:84px;border-radius:50%;background:var(--mag);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctrl .pp{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--sol);display:grid;place-items:center;flex:none}
+.ctrl input{flex:1;min-width:0;accent-color:var(--mag);height:28px}
+.ctrl .tm{font:700 13px var(--f-b);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chaps{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chaps button{flex:none;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;font:700 13px var(--f-b);min-height:36px}
+.chaps button.on{background:var(--sol)}
+.yt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:800 15px var(--f-b);color:var(--ink);text-decoration:none}
+
+/* reto: piezas comunes, tono tranquilo (sin vidas ni reloj) */
+.soc{background:var(--night);color:var(--paper);border-radius:20px;border:2px solid var(--ink);padding:14px;min-height:560px;display:flex;flex-direction:column}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13px var(--f-b)}
+.hud .lv{display:flex;gap:5px;align-items:center}
+.hud .lv i{width:26px;height:8px;border-radius:4px;background:#3A3E6E}
+.hud .lv i.done{background:var(--lago)}.hud .lv i.now{background:var(--sol)}
+.stars{display:flex;align-items:center;gap:5px;background:var(--sol);color:var(--ink);border-radius:999px;padding:3px 10px 3px 7px;font-variant-numeric:tabular-nums}
+.lvl{font:700 12.5px var(--f-b);color:#B9BDD9;margin-top:12px}
+.soc h2{font:800 23px/1.12 var(--f-d);margin:2px 0 6px;letter-spacing:-.01em}
+.soc .lead{margin:0 0 12px;color:#D0D3EA;font-size:15px}
+.gbody{display:grid;gap:12px;align-content:start;flex:1}
+.gbtn{min-height:46px;border:2px solid var(--paper);border-radius:14px;background:transparent;color:var(--paper);font:800 15px var(--f-b);padding:8px 14px}
+.gbtn.p{background:var(--mag);border-color:var(--mag);color:#fff}
+.gbtn.y{background:var(--sol);border-color:var(--sol);color:var(--ink)}
+.gbtn.l{background:var(--lago);border-color:var(--lago);color:#fff}
+.gbtn:disabled{opacity:.4;cursor:not-allowed}
+.gbtn:active:not(:disabled){transform:translateY(2px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.howto{background:#1E2152;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4;color:#E4E6F5}
+.howto b{color:var(--sol)}
+.hint{display:grid;gap:8px}
+.hint .hbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:40px;border:2px dashed #8A8EC4;border-radius:999px;background:transparent;color:#E4E6F5;font:700 14px var(--f-b);padding:6px 14px}
+.hint .hbtn:disabled{opacity:.5}
+.hint p{margin:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.4}
+.hint p b{font-weight:800}
+.verdict{border-radius:14px;padding:12px 14px;color:var(--ink)}
+.verdict.ok{background:var(--ok)}.verdict.try{background:var(--soft)}
+.verdict b{font:800 16px var(--f-b)}
+.verdict ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.verdict p{margin:6px 0 0;font-size:14.5px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;border-radius:14px;border:2px solid #5B5F95;background:#1E2152;color:#fff;padding:10px 14px;font:600 15px var(--f-b)}
+.opt.right{background:var(--lago);border-color:var(--lago)}
+.opt.no{opacity:.45;text-decoration:line-through}
+.done-card{background:var(--sol);color:var(--ink);border-radius:18px;padding:16px;text-align:center}
+.done-card small{font:700 13px var(--f-b)}
+.done-card b{display:block;font:800 28px/1.05 var(--f-d);margin-top:2px}
+.map{display:grid;gap:8px}
+.map button{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;width:100%;background:#1E2152;border:2px solid #1E2152;border-radius:14px;padding:10px 12px;font-size:14.5px;color:#fff;min-height:56px}
+.map button b{display:block;color:var(--sol)}
+.map button.sel{border-color:var(--sol)}
+.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.rm-arte{width:104px;height:104px;border-radius:30px;background:#1E2152;border:3px solid #FFC533;display:grid;place-items:center}
+.mdots{display:flex;gap:6px;margin:8px 0 2px}
+.mdots i{width:10px;height:10px;border-radius:50%;background:#3A3E6E}
+.mdots i.ok{background:var(--lago)}.mdots i.now{background:var(--sol)}
+.rm-q{margin:0;font:700 16px/1.4 var(--f-b);color:#fff}
+.rm-sub{margin:0;font:700 13px var(--f-b);color:#B9BDD9}
+.rm-sit{display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.rm-sit p{margin:0;font:600 15.5px/1.45 var(--f-b)}
+.rm-sit-ic{width:46px;height:46px;border-radius:14px;background:var(--sol);display:grid;place-items:center;flex:none}
+.rm-item{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 16px;font:800 19px/1.25 var(--f-d);box-shadow:0 5px 0 rgba(0,0,0,.35);min-height:76px}
+.rm-cats{display:grid;gap:8px}
+.rm-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;border-radius:14px;border:2px solid #5B5F95;background:#1E2152;color:#fff;font:700 14px/1.2 var(--f-b);padding:8px;text-align:center}
+.rm-cat.right{background:var(--lago);border-color:var(--lago)}
+.rm-cat.no,.opt.no{opacity:.45;text-decoration:line-through}
+.rm-orden{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rm-orden li{display:flex;gap:10px;align-items:center;border:2px dashed #5B5F95;border-radius:12px;padding:7px 10px;font-size:14.5px;color:#8A8EC4;min-height:40px}
+.rm-orden li.on{border-style:solid;border-color:var(--lago);background:rgba(14,154,167,.18);color:#fff}
+.rm-orden b{width:24px;height:24px;border-radius:50%;background:#3A3E6E;display:grid;place-items:center;font:800 12px var(--f-b);color:#fff;flex:none}
+.rm-orden li.on b{background:var(--lago)}
+.shake-soft{animation:shk .3s}
+@keyframes shk{30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+.rm-cnt{display:inline-block;margin-left:6px;background:var(--sol);color:var(--ink);border-radius:999px;padding:0 9px;font:800 13px var(--f-b)}
+.rm-doc{background:#fff;color:var(--ink);border-radius:16px;padding:8px;display:grid;gap:4px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.rm-doc-h{display:flex;align-items:center;gap:8px;font:800 14px var(--f-b);padding:6px 8px 8px;border-bottom:2px solid var(--line)}
+.rm-linea{display:grid;text-align:left;border:0;border-radius:10px;background:transparent;padding:9px 10px;font:500 14.5px/1.4 var(--f-b);color:var(--ink);min-height:40px}
+.rm-linea:hover:not(:disabled){background:var(--paper)}
+.rm-linea.bien{background:#E9F6F1;color:#2D6B57}
+.rm-linea.mal{background:#FFD2E2;box-shadow:inset 3px 0 0 var(--mag);text-decoration:line-through;text-decoration-color:var(--mag)}
+.rm-linea small{display:block;margin-top:4px;font:700 13px/1.35 var(--f-b);color:#9B1650;text-decoration:none}
+.rm-piezas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rm-pieza{display:flex;align-items:center;gap:8px;min-height:56px;text-align:left;border-radius:14px;border:2px solid #5B5F95;background:#1E2152;color:#fff;font:600 14px/1.25 var(--f-b);padding:8px 10px}
+.rm-pieza[aria-pressed="true"]{border-color:var(--sol);background:#3A3463;box-shadow:inset 0 0 0 2px var(--sol)}
+.rm-pieza.right{background:var(--lago);border-color:var(--lago);box-shadow:none}
+.rm-val{text-align:center;font:800 44px/1 var(--f-d);color:var(--sol)}
+.rm-val span{font:700 18px var(--f-b);color:#D0D3EA}
+.rm-range{width:100%;accent-color:var(--sol);height:32px}
+.rm-ends{display:flex;justify-content:space-between;font-size:12.5px;color:#B9BDD9;margin-top:-6px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas las carreras</a>
+  <div class="xhead"><h1 id="xh" tabindex="-1">Contabilidad</h1><div class="tags"><span class="tag m">Universidad</span><span class="tag">Negocios</span></div></div>
+  <p class="xabout">Llevas y revisas las cuentas de una empresa, preparas sus reportes e impuestos y dices si sus números son confiables.</p>
+  <div class="steps"><span><b>1</b>Mira el video guía de un minuto</span><span><b>2</b>Prueba el reto: 3 niveles, sin reloj, con pistas</span></div>
+  <div class="duo">
+    <section class="vcol" aria-labelledby="hv">
+      <p class="colh" id="hv"><i style="background:var(--mag)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#fff"/></svg></i>Video guía</p>
+      <div class="vbox" id="vbox">
+<div id="stage" data-composition-id="contabilidad" data-start="0" data-width="1080" data-height="1920">
+<style>
+/* Base compartida de los videos de carrera (1080x1920). Todo va con #stage para no chocar con la app. */
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#12143A;color:#F4F5FA;font-family:'Figtree',system-ui,sans-serif}
+#stage *{box-sizing:border-box}
+#stage .v-grid{position:absolute;inset:-300px;background-image:linear-gradient(rgba(14,154,167,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(14,154,167,.14) 2px,transparent 2px);background-size:90px 90px}
+#stage .v-glow{position:absolute;width:1300px;height:1300px;left:-110px;top:240px;border-radius:50%;background:radial-gradient(circle,rgba(209,34,107,.30),transparent 62%)}
+#stage .v-top{position:absolute;left:60px;right:60px;top:64px}
+#stage .v-segs{display:flex;gap:10px}
+#stage .v-seg{flex:1;height:10px;border-radius:5px;background:rgba(244,245,250,.22);overflow:hidden}
+#stage .v-seg i{display:block;height:100%;background:#F4F5FA;transform-origin:left center;transform:scaleX(0)}
+#stage .v-brand{display:flex;align-items:center;gap:18px;margin-top:34px;font:800 42px 'Bricolage Grotesque',sans-serif}
+#stage .v-brand .d{width:62px;height:62px;border-radius:50%;background:#FFC533;border:4px solid #F4F5FA;display:grid;place-items:center}
+#stage .v-brand small{font:600 34px 'Figtree',sans-serif;color:#B9BDD9}
+#stage .scene{position:absolute;left:0;right:0;top:250px;height:1150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#stage .cap{position:absolute;left:70px;right:70px;top:1450px;font:800 80px/1.08 'Bricolage Grotesque',sans-serif;text-align:center;text-wrap:balance;letter-spacing:-.01em;text-shadow:0 6px 0 rgba(0,0,0,.4)}
+#stage .cap em{font-style:normal;color:#FFC533}
+#stage .kick{font:800 112px/1 'Bricolage Grotesque',sans-serif;color:#FFC533;letter-spacing:-.02em;text-align:center}
+#stage .v-panel{width:920px;background:rgba(244,245,250,.07);border:4px solid rgba(244,245,250,.25);border-radius:36px;padding:30px 36px}
+#stage .ptitle{font:800 56px 'Bricolage Grotesque',sans-serif;color:#FFC533;margin-bottom:10px}
+#stage .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;width:960px}
+#stage .chips span{background:#0E9AA7;border:5px solid #F4F5FA;border-radius:22px;padding:18px 34px;font:800 54px 'Bricolage Grotesque',sans-serif}
+#stage .cards{display:grid;gap:26px;width:900px}
+#stage .card{display:flex;align-items:center;gap:30px;background:#F4F5FA;color:#181B45;border-radius:32px;padding:30px 36px;box-shadow:10px 10px 0 #D1226B}
+#stage .card .ic{width:120px;height:120px;border-radius:26px;background:#181B45;display:grid;place-items:center;flex:none}
+#stage .card b{font:800 56px/1.05 'Bricolage Grotesque',sans-serif}
+#stage .where{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:900px}
+#stage .where div{position:relative;background:rgba(244,245,250,.08);border:4px solid rgba(244,245,250,.28);border-radius:34px;padding:34px 20px 28px;display:grid;justify-items:center;gap:16px;font:800 48px/1.05 'Bricolage Grotesque',sans-serif;text-align:center}
+#stage .where .ok{position:absolute;right:-14px;top:-14px;width:76px;height:76px;border-radius:50%;background:#0E9AA7;border:5px solid #F4F5FA;display:grid;place-items:center}
+#stage .banner{background:#FFC533;color:#181B45;border:6px solid #F4F5FA;border-radius:999px;padding:22px 56px;font:800 64px 'Bricolage Grotesque',sans-serif;box-shadow:0 14px 0 rgba(0,0,0,.35);text-align:center}
+#stage .cta{background:#D1226B;color:#fff;border:6px solid #F4F5FA;border-radius:40px;padding:34px 70px;font:800 74px 'Bricolage Grotesque',sans-serif;box-shadow:0 16px 0 rgba(0,0,0,.4)}
+#stage .v-tagline{font:600 40px 'Figtree',sans-serif;color:#B9BDD9}
+/* ---- plantilla de carreras ---- */
+#stage .persona{display:block;overflow:visible}
+#stage .t-gancho{position:relative;width:1000px;height:1120px}
+#stage .t-p1{position:absolute;left:150px;top:330px;width:560px}
+#stage .t-p1 .persona{width:560px;height:756px}
+#stage .t-burbuja{position:absolute;right:20px;top:40px;max-width:640px;background:#F4F5FA;color:#181B45;border:6px solid #181B45;border-radius:48px;padding:30px 44px;font:800 66px/1.05 'Bricolage Grotesque',sans-serif;box-shadow:10px 10px 0 #D1226B;text-wrap:balance}
+#stage .t-burbuja::after{content:'';position:absolute;left:90px;bottom:-46px;width:56px;height:56px;background:#F4F5FA;border-right:6px solid #181B45;border-bottom:6px solid #181B45;transform:rotate(45deg) skew(12deg,12deg)}
+#stage .t-flot{position:absolute;width:180px;height:180px;border-radius:50%;border:6px solid #F4F5FA;display:grid;place-items:center;box-shadow:0 14px 0 rgba(0,0,0,.3)}
+#stage .t-f0{left:10px;top:120px}
+#stage .t-f1{right:20px;top:470px}
+#stage .t-f2{right:60px;top:780px}
+#stage .t-big{position:relative;width:440px;height:440px;display:grid;place-items:center}
+#stage .t-big .t-ring{position:absolute;inset:0}
+#stage .t-big>span{position:relative;display:grid;place-items:center}
+#stage .t-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;width:980px}
+#stage .t-pills span{border:5px solid #F4F5FA;border-radius:999px;padding:16px 38px;font:700 50px 'Figtree',sans-serif}
+#stage .t-acc{display:flex;align-items:center;gap:30px;width:920px;background:rgba(244,245,250,.08);border:4px solid rgba(244,245,250,.28);border-radius:36px;padding:28px 34px;font:800 58px/1.05 'Bricolage Grotesque',sans-serif}
+#stage .t-tile{width:140px;height:140px;border-radius:32px;display:grid;place-items:center;flex:none;border:5px solid #F4F5FA}
+#stage .t-p3 .persona{width:330px;height:446px}
+#stage .t-dato{display:flex;flex-direction:column;align-items:center;gap:26px;width:900px;background:#F4F5FA;color:#181B45;border-radius:44px;padding:44px 50px;box-shadow:12px 12px 0 #7B4FD0;transform:rotate(-2deg)}
+#stage .t-dato p{margin:0;font:800 62px/1.1 'Bricolage Grotesque',sans-serif;text-align:center;text-wrap:balance}
+#stage .t-p4{position:relative}
+#stage .t-p4 .persona{width:330px;height:446px}
+#stage .t-bang{position:absolute;right:-70px;top:10px;width:110px;height:110px;border-radius:50%;background:#FFC533;color:#181B45;border:6px solid #F4F5FA;display:grid;place-items:center;font:800 80px/1 'Bricolage Grotesque',sans-serif}
+#stage .t-chips{display:flex;flex-direction:column;align-items:center;gap:30px}
+#stage .t-chips span{display:flex;align-items:center;gap:26px;background:#0E9AA7;border:5px solid #F4F5FA;border-radius:30px;padding:22px 44px 22px 30px;font:800 62px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+#stage .t-chips span:nth-child(2){background:#D1226B}
+#stage .t-chips span:nth-child(3){background:#7B4FD0}
+#stage .t-cole{font:600 44px 'Figtree',sans-serif;color:#B9BDD9;text-align:center;max-width:960px}
+#stage .t-cole b{color:#F4F5FA}
+#stage .v-brand.largo{font-size:36px;white-space:nowrap}#stage .v-brand.largo small{display:none}
+</style>
+<div class="v-grid" id="v-grid"></div>
+<div class="v-glow"></div>
+<div class="v-top">
+  <div class="v-segs"><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span></div>
+  <div class="v-brand"><span class="d"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#181B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></g></svg></span>Contabilidad <small>· Rumbo en 1 minuto</small></div>
+</div>
+<style>#stage .v-glow{background:radial-gradient(circle,rgba(255,197,51,.32),transparent 62%)}</style>
+
+<div class="scene clip" id="sc-s1" data-start="0" data-duration="10.3" data-track-index="1"><div class="t-gancho">
+  <div class="t-burbuja" id="v1-b">¿Ganó o perdió?</div>
+  <div class="t-p1"><svg class="persona" id="v1-p" viewBox="0 0 200 270" aria-hidden="true">
+  
+  <path d="M40 262 V204 Q40 166 100 162 Q160 166 160 204 V262Z" fill="#2E7D32" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="88" y="130" width="24" height="36" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  
+  <g class="p-brazo"><path d="M150 186 Q178 210 176 238" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M150 186 Q178 210 176 238" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/><circle cx="176" cy="242" r="13" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/></g>
+  <path d="M50 186 Q34 196 34 206" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M50 186 Q34 196 34 206" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="56" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/><circle cx="144" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="46" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M55 96 Q52 44 100 42 Q148 44 145 96 Q138 70 118 64 Q100 74 80 64 Q62 70 55 96Z" fill="#6B4226" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <g class="p-ojos"><ellipse cx="84" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><ellipse cx="116" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><circle cx="86" cy="96" r="1.8" fill="#fff"/><circle cx="118" cy="96" r="1.8" fill="#fff"/></g>
+  <path d="M76 84 Q84 79 92 83 M108 83 Q116 79 124 84" fill="none" stroke="#181B45" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/><ellipse cx="128" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/>
+  <path class="p-boca" d="M87 116 Q100 128 113 116" fill="none" stroke="#181B45" stroke-width="4" stroke-linecap="round"/>
+  <ellipse class="p-wow" cx="100" cy="121" rx="7" ry="9" fill="#181B45" opacity="0"/>
+  <g fill="rgba(255,255,255,.35)" stroke="#181B45" stroke-width="4"><rect x="70" y="86" width="26" height="20" rx="8"/><rect x="104" y="86" width="26" height="20" rx="8"/></g><path d="M96 94 H104" stroke="#181B45" stroke-width="4"/>
+  <g class="p-obj"><circle cx="34" cy="206" r="30" fill="#FFC533" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/><g transform="translate(16 188) scale(1.5)"><g fill="none" stroke="#181B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></g></g></g>
+</svg></div>
+  <span class="t-flot t-f0" id="v1-i0" style="background:#D1226B"><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /><path d="M2 7h20" /><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></g></svg></span><span class="t-flot t-f1" id="v1-i1" style="background:#0E9AA7"><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /><path d="M12 17.5v-11" /></g></svg></span><span class="t-flot t-f2" id="v1-i2" style="background:#FFC533"><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#181B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></g></svg></span>
+</div></div>
+
+<div class="scene clip" id="sc-s2" data-start="10.3" data-duration="6.9" data-track-index="1">
+  <div class="kick" id="v2-k">¿Qué es?</div>
+  <div class="t-big"><svg class="t-ring" width="440" height="440" viewBox="0 0 440 440"><circle id="v2-r" cx="220" cy="220" r="200" fill="rgba(244,245,250,.06)" stroke="#FFC533" stroke-width="12" stroke-dasharray="1257" stroke-dashoffset="1257" transform="rotate(-90 220 220)"/></svg><span id="v2-i"><svg width="230" height="230" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></g></svg></span></div>
+  <div class="t-pills"><span id="v2-p0">Registrar</span><span id="v2-p1">Revisar</span><span id="v2-p2">Reportar</span></div>
+</div>
+
+<div class="scene clip" id="sc-s3" data-start="17.2" data-duration="6.5" data-track-index="1">
+  <div class="kick" id="v3-k">¿Qué harás?</div>
+  <div class="t-acc" id="v3-a0"><span class="t-tile" style="background:#D1226B"><svg width="84" height="84" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></g></svg></span><b>Llevar las cuentas de empresas</b></div><div class="t-acc" id="v3-a1"><span class="t-tile" style="background:#0E9AA7"><svg width="84" height="84" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></g></svg></span><b>Preparar impuestos y reportes</b></div>
+  <div class="t-p3"><svg class="persona" id="v3-p" viewBox="0 0 200 270" aria-hidden="true">
+  
+  <path d="M40 262 V204 Q40 166 100 162 Q160 166 160 204 V262Z" fill="#2E7D32" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="88" y="130" width="24" height="36" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  
+  <g class="p-brazo"><path d="M150 186 Q178 210 176 238" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M150 186 Q178 210 176 238" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/><circle cx="176" cy="242" r="13" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/></g>
+  <path d="M50 186 Q34 196 34 206" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M50 186 Q34 196 34 206" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="56" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/><circle cx="144" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="46" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M55 96 Q52 44 100 42 Q148 44 145 96 Q138 70 118 64 Q100 74 80 64 Q62 70 55 96Z" fill="#6B4226" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <g class="p-ojos"><ellipse cx="84" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><ellipse cx="116" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><circle cx="86" cy="96" r="1.8" fill="#fff"/><circle cx="118" cy="96" r="1.8" fill="#fff"/></g>
+  <path d="M76 84 Q84 79 92 83 M108 83 Q116 79 124 84" fill="none" stroke="#181B45" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/><ellipse cx="128" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/>
+  <path class="p-boca" d="M87 116 Q100 128 113 116" fill="none" stroke="#181B45" stroke-width="4" stroke-linecap="round"/>
+  <ellipse class="p-wow" cx="100" cy="121" rx="7" ry="9" fill="#181B45" opacity="0"/>
+  <g fill="rgba(255,255,255,.35)" stroke="#181B45" stroke-width="4"><rect x="70" y="86" width="26" height="20" rx="8"/><rect x="104" y="86" width="26" height="20" rx="8"/></g><path d="M96 94 H104" stroke="#181B45" stroke-width="4"/>
+  <g class="p-obj"><circle cx="34" cy="206" r="30" fill="#FFC533" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/><g transform="translate(16 188) scale(1.5)"><g fill="none" stroke="#181B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></g></g></g>
+</svg></div>
+</div>
+
+<div class="scene clip" id="sc-s4" data-start="23.7" data-duration="10.7" data-track-index="1">
+  <div class="kick" id="v4-k">¿Sabías que…?</div>
+  <div class="t-dato" id="v4-c"><span class="t-tile" style="background:#7B4FD0"><svg width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></g></svg></span><p>La partida doble la explicó en un libro un amigo de Leonardo da Vinci.</p></div>
+  <div class="t-p4"><span class="t-bang" id="v4-x">!</span><svg class="persona" id="v4-p" viewBox="0 0 200 270" aria-hidden="true">
+  
+  <path d="M40 262 V204 Q40 166 100 162 Q160 166 160 204 V262Z" fill="#2E7D32" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="88" y="130" width="24" height="36" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  
+  <g class="p-brazo"><path d="M150 186 Q178 210 176 238" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M150 186 Q178 210 176 238" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/><circle cx="176" cy="242" r="13" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/></g>
+  <path d="M50 186 Q34 196 34 206" fill="none" stroke="#181B45" stroke-width="26" stroke-linecap="round"/><path d="M50 186 Q34 196 34 206" fill="none" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="56" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/><circle cx="144" cy="100" r="10" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="100" cy="96" r="46" fill="#F2C9A0" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M55 96 Q52 44 100 42 Q148 44 145 96 Q138 70 118 64 Q100 74 80 64 Q62 70 55 96Z" fill="#6B4226" stroke="#181B45" stroke-width="4" stroke-linejoin="round"/>
+  <g class="p-ojos"><ellipse cx="84" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><ellipse cx="116" cy="98" rx="5.5" ry="6.5" fill="#181B45"/><circle cx="86" cy="96" r="1.8" fill="#fff"/><circle cx="118" cy="96" r="1.8" fill="#fff"/></g>
+  <path d="M76 84 Q84 79 92 83 M108 83 Q116 79 124 84" fill="none" stroke="#181B45" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/><ellipse cx="128" cy="114" rx="7" ry="4.5" fill="#D1226B" opacity=".3"/>
+  <path class="p-boca" d="M87 116 Q100 128 113 116" fill="none" stroke="#181B45" stroke-width="4" stroke-linecap="round"/>
+  <ellipse class="p-wow" cx="100" cy="121" rx="7" ry="9" fill="#181B45" opacity="0"/>
+  <g fill="rgba(255,255,255,.35)" stroke="#181B45" stroke-width="4"><rect x="70" y="86" width="26" height="20" rx="8"/><rect x="104" y="86" width="26" height="20" rx="8"/></g><path d="M96 94 H104" stroke="#181B45" stroke-width="4"/>
+  
+</svg></div>
+</div>
+
+<div class="scene clip" id="sc-s5" data-start="34.4" data-duration="7.1" data-track-index="1">
+  <div class="kick" id="v5-k">Manejarás</div>
+  <div class="t-chips"><span id="v5-c0"><svg width="70" height="70" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></g></svg>Excel</span><span id="v5-c1"><svg width="70" height="70" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></g></svg>Sistemas contables</span><span id="v5-c2"><svg width="70" height="70" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></g></svg>Impuestos</span></div>
+  <div class="t-cole" id="v5-cole">En el cole te ayudan: <b>Matemática</b></div>
+</div>
+
+<div class="scene clip" id="sc-s6" data-start="41.5" data-duration="6.9" data-track-index="1">
+  <div class="kick" id="v6-k">Te especializas en</div>
+  <div class="cards"><div class="card" id="v6-d0"><span class="ic"><svg width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFC533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></g></svg></span><b>Contabilidad</b></div><div class="card" id="v6-d1"><span class="ic"><svg width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#5FD3DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></g></svg></span><b>Auditoría</b></div><div class="card" id="v6-d2"><span class="ic"><svg width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FF7FAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></g></svg></span><b>Tributación</b></div></div>
+</div>
+
+<div class="scene clip" id="sc-s7" data-start="48.4" data-duration="9" data-track-index="1">
+  <div class="kick" id="v7-k">¿Dónde trabajarías?</div>
+  <div class="where"><div id="v7-w0"><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FFC533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" /></g></svg>Empresas<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="v7-w1"><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F4F5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></g></svg>Auditoras<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="v7-w2"><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#5FD3DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></g></svg>Bancos<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="v7-w3"><svg width="110" height="110" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#FF7FAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></g></svg>Tu estudio<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+  <div class="banner" id="v7-ban">Toda empresa lleva cuentas</div>
+</div>
+
+<div class="scene clip" id="sc-s8" data-start="57.4" data-duration="6" data-track-index="1">
+  <svg id="v-rumbi" width="380" height="380" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 10c4-8 12-8 14-4-6 1-10 4-14 8z" fill="#0E9AA7" stroke="#F4F5FA" stroke-width="2"/>
+    <circle cx="50" cy="56" r="38" fill="#FFC533" stroke="#F4F5FA" stroke-width="4"/>
+    <circle cx="37" cy="50" r="6" fill="#181B45"/><circle cx="63" cy="50" r="6" fill="#181B45"/>
+    <circle cx="39" cy="48" r="2" fill="#fff"/><circle cx="65" cy="48" r="2" fill="#fff"/>
+    <ellipse cx="28" cy="64" rx="6" ry="4" fill="#D1226B" opacity=".6"/><ellipse cx="72" cy="64" rx="6" ry="4" fill="#D1226B" opacity=".6"/>
+    <path d="M40 68q10 9 20 0" fill="none" stroke="#181B45" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="cta" id="v-cta">Prueba el reto</div>
+  <div class="v-tagline" id="v-tag">Rumbo orienta, no decide.</div>
+</div>
+
+<!-- subtítulos -->
+<div class="cap clip" data-start="0.1" data-duration="5" data-track-index="2">La caja está llena. ¿Eso quiere decir que <em>ganó</em>?</div>
+<div class="cap clip" data-start="5.1" data-duration="5.2" data-track-index="2">No siempre. Faltan <em>deudas</em>, gastos e impuestos.</div>
+<div class="cap clip" data-start="10.4" data-duration="1.33" data-track-index="2">Eso es <em>Contabilidad</em>:</div>
+<div class="cap clip" data-start="11.73" data-duration="5.47" data-track-index="2">registrar y explicar el dinero para saber <em>cómo le va</em>.</div>
+<div class="cap clip" data-start="17.3" data-duration="1.81" data-track-index="2">Vas a llevar las <em>cuentas</em> de empresas,</div>
+<div class="cap clip" data-start="19.11" data-duration="4.59" data-track-index="2">preparar <em>impuestos</em> y reportes para los dueños.</div>
+<div class="cap clip" data-start="23.8" data-duration="4.84" data-track-index="2">Lo explicó un amigo de <em>Leonardo da Vinci</em>.</div>
+<div class="cap clip" data-start="28.64" data-duration="5.76" data-track-index="2"><em>Partida doble</em>: todo se anota dos veces.</div>
+<div class="cap clip" data-start="34.5" data-duration="3.45" data-track-index="2">Manejarás <em>Excel</em>, sistemas contables e impuestos,</div>
+<div class="cap clip" data-start="37.95" data-duration="3.55" data-track-index="2">y firmarás reportes que dan <em>confianza</em>.</div>
+<div class="cap clip" data-start="41.6" data-duration="1.5" data-track-index="2">Te puedes <em>especializar</em> en:</div>
+<div class="cap clip" data-start="43.1" data-duration="5.3" data-track-index="2">contabilidad, <em>auditoría</em> o tributación.</div>
+<div class="cap clip" data-start="48.5" data-duration="4.87" data-track-index="2">Empresas, <em>auditoras</em>, bancos o tu estudio…</div>
+<div class="cap clip" data-start="53.37" data-duration="4.03" data-track-index="2">…toda empresa necesita orden en sus <em>números</em>.</div>
+<div class="cap clip" data-start="57.5" data-duration="1.36" data-track-index="2">¿Te late?</div>
+<div class="cap clip" data-start="58.86" data-duration="4.54" data-track-index="2">Prueba el reto en <em>Rumbo</em>.</div>
+
+</div>
+        <button class="bigplay" id="bigplay" aria-label="Reproducir el video"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button>
+      </div>
+      <div class="ctrl">
+        <button class="pp" id="pp" aria-label="Reproducir"><svg id="ppi" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#181B45"/></svg></button>
+        <input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Avance del video">
+        <span class="tm" id="tm">0:00 / 1:03</span>
+      </div>
+      <a class="yt" href="https://www.youtube.com/results?search_query=qu%C3%A9%20hace%20un%20contador%20p%C3%BAblico%20auditor%C3%ADa%20tributaci%C3%B3n" target="_blank" rel="noopener noreferrer"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#D1226B"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>Ver más videos en YouTube</a>
+      <audio id="narr" src="narracion.mp3" preload="auto"></audio>
+    </section>
+    <section class="rcol" id="rcol" aria-labelledby="hr">
+      <p class="colh" id="hr"><i style="background:var(--lagoD)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/></svg></i>Reto</p>
+      <div class="soc" id="soc"></div>
+    </section>
+  </div>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+// Línea de tiempo del video (GSAP), formato HyperFrames: timeline pausada en window.__timelines[id].
+// T trae el inicio de cada escena en segundos (sale de tiempos.json, que arma voz.mjs según lo que dura la voz).
+(function () {
+  var T = {"DUR":63.4,"cierre":57.4,"seg":[[0,10.3],[10.3,6.9],[17.2,6.5],[23.7,10.7],[34.4,7.1],[41.5,6.9],[48.4,9],[57.4,6]],"s1":0,"s2":10.3,"s3":17.2,"s4":23.7,"s5":34.4,"s6":41.5,"s7":48.4,"s8":57.4};
+  var ID = "contabilidad";
+  var DUR = T.DUR;
+  var q = function (s) { return document.querySelector('#stage ' + s); };
+  var qa = function (s) { return document.querySelectorAll('#stage ' + s); };
+  var tl = gsap.timeline({ paused: true });
+
+  // visibilidad de clips según data-start / data-duration (sirve en la app y en el render)
+  qa('.clip').forEach(function (el) {
+    var a = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+    gsap.set(el, { autoAlpha: a === 0 ? 1 : 0 });
+    if (a > 0) tl.set(el, { autoAlpha: 1 }, a);
+    if (a + d < DUR - 0.01) tl.set(el, { autoAlpha: 0 }, a + d);
+  });
+  // subtítulos con rebote
+  qa('.cap').forEach(function (el) {
+    tl.from(el, { y: 40, scale: .94, duration: .28, ease: 'back.out(2)' }, parseFloat(el.dataset.start));
+  });
+  // barra de progreso tipo historias
+  qa('.v-seg i').forEach(function (el, i) {
+    tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: T.seg[i][1], ease: 'none' }, T.seg[i][0]);
+  });
+  tl.fromTo('#v-grid', { y: 0 }, { y: 270, duration: DUR, ease: 'none' }, 0);
+
+  var a;
+  
+  function entraPersona(id, a, saluda) {
+    tl.from('#' + id, { y: 420, autoAlpha: 0, duration: .6, ease: 'back.out(1.5)' }, a);
+    if (saluda) {
+      tl.to('#' + id + ' .p-brazo', { rotation: -112, svgOrigin: '150 186', duration: .35, ease: 'power2.out' }, a + .55);
+      tl.to('#' + id + ' .p-brazo', { rotation: -80, svgOrigin: '150 186', duration: .2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, a + .9);
+      tl.to('#' + id + ' .p-brazo', { rotation: 0, svgOrigin: '150 186', duration: .35 }, a + 1.75);
+    }
+    tl.to('#' + id + ' .p-ojos', { scaleY: .12, svgOrigin: '100 98', duration: .07, repeat: 1, yoyo: true }, a + 2.3);
+    tl.to('#' + id + ' .p-ojos', { scaleY: .12, svgOrigin: '100 98', duration: .07, repeat: 1, yoyo: true }, a + 4.8);
+    tl.to('#' + id + ' .p-boca', { scaleY: 1.5, svgOrigin: '100 118', duration: .14, repeat: 9, yoyo: true, ease: 'none' }, a + .6);
+  }
+  // 1 · gancho
+  a = T.s1;
+  entraPersona('v1-p', a + .1, true);
+  tl.from('#v1-b', { scale: 0, transformOrigin: '20% 100%', duration: .45, ease: 'back.out(2.2)' }, a + .5);
+  tl.from(['#v1-i0', '#v1-i1', '#v1-i2'], { scale: 0, rotation: -25, duration: .45, stagger: .35, ease: 'back.out(2.6)' }, a + 1.2);
+  tl.to(['#v1-i0', '#v1-i1', '#v1-i2'], { y: -18, duration: .6, repeat: 5, yoyo: true, stagger: .2, ease: 'sine.inOut' }, a + 2.4);
+  tl.to('#v1-p .p-obj', { rotation: 14, svgOrigin: '34 206', duration: .3, repeat: 5, yoyo: true, ease: 'sine.inOut' }, a + 2.2);
+
+  // 2 · qué es
+  a = T.s2;
+  tl.from('#v2-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.to('#v2-r', { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, a + .3);
+  tl.from('#v2-i', { scale: 0, rotation: -30, duration: .6, ease: 'back.out(2)' }, a + .9);
+  tl.from(['#v2-p0', '#v2-p1', '#v2-p2'], { y: 50, autoAlpha: 0, duration: .35, stagger: .3, ease: 'back.out(2)' }, a + 1.9);
+  tl.to('#v2-i', { scale: 1.06, duration: .5, repeat: 3, yoyo: true, ease: 'sine.inOut' }, a + 3.2);
+
+  // 3 · qué harás
+  a = T.s3;
+  tl.from('#v3-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from('#v3-a0', { x: -1000, duration: .5, ease: 'power3.out' }, a + .4);
+  tl.from('#v3-a1', { x: 1000, duration: .5, ease: 'power3.out' }, a + 2.2);
+  entraPersona('v3-p', a + .9, false);
+  tl.from('#v3-p .p-obj', { scale: 0, svgOrigin: '34 206', duration: .45, ease: 'back.out(3)' }, a + 1.6);
+  tl.to('#v3-p .p-obj', { y: -10, duration: .35, repeat: 7, yoyo: true, ease: 'sine.inOut' }, a + 2.2);
+
+  // 4 · dato curioso
+  a = T.s4;
+  tl.from('#v4-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from('#v4-c', { scale: .3, rotation: -12, autoAlpha: 0, duration: .55, ease: 'back.out(1.8)' }, a + .5);
+  entraPersona('v4-p', a + 1.1, false);
+  tl.set('#v4-p .p-boca', { opacity: 0 }, a + 2.0);
+  tl.set('#v4-p .p-wow', { opacity: 1 }, a + 2.0);
+  tl.from('#v4-x', { scale: 0, rotation: 30, duration: .4, ease: 'back.out(3)' }, a + 2.0);
+  tl.to('#v4-x', { rotation: -10, duration: .2, repeat: 7, yoyo: true }, a + 2.4);
+  tl.set('#v4-p .p-boca', { opacity: 1 }, a + 4.4);
+  tl.set('#v4-p .p-wow', { opacity: 0 }, a + 4.4);
+
+  // 5 · qué manejarás
+  a = T.s5;
+  tl.from('#v5-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from(['#v5-c0', '#v5-c1', '#v5-c2'], { y: -500, rotation: function (i) { return [-12, 9, -6][i]; }, autoAlpha: 0, duration: .7, stagger: .4, ease: 'bounce.out' }, a + .6);
+  if (q('#v5-cole')) tl.from('#v5-cole', { y: 40, autoAlpha: 0, duration: .4 }, a + 3.4);
+
+  // 6 · especialidades
+  a = T.s6;
+  tl.from('#v6-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from(['#v6-d0', '#v6-d1', '#v6-d2'], { x: 900, duration: .5, stagger: .55, ease: 'back.out(1.4)' }, a + 1.3);
+
+  // 7 · dónde trabajarías
+  a = T.s7;
+  tl.from('#v7-k', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from(['#v7-w0', '#v7-w1', '#v7-w2', '#v7-w3'], { scale: .4, autoAlpha: 0, duration: .45, stagger: .45, ease: 'back.out(2)' }, a + .5);
+  tl.from(qa('#sc-s7 .ok'), { scale: 0, duration: .35, stagger: .25, ease: 'back.out(3)' }, a + 3.0);
+  tl.from('#v7-ban', { y: 120, autoAlpha: 0, duration: .5, ease: 'back.out(1.8)' }, a + 4.4);
+
+
+  // cierre (igual en todas las carreras)
+  a = T.cierre;
+  tl.from('#v-rumbi', { y: 300, autoAlpha: 0, duration: .6, ease: 'back.out(1.6)' }, a + .1);
+  tl.to('#v-rumbi', { y: -24, duration: .35, repeat: 7, yoyo: true, ease: 'sine.inOut' }, a + .8);
+  tl.from('#v-cta', { scale: 0, duration: .45, ease: 'back.out(2.4)' }, a + 1.3);
+  tl.to('#v-cta', { scale: 1.06, duration: .4, repeat: 5, yoyo: true, ease: 'sine.inOut' }, a + 2.0);
+  tl.from('#v-tag', { autoAlpha: 0, duration: .4 }, a + 2.2);
+
+  tl.set({}, {}, DUR);
+  window.__timelines = window.__timelines || {};
+  window.__timelines[ID] = tl;
+})();
+
+</script>
+<script>
+window.RUMBO_CFG = {"id":"contabilidad","codigo":"C17","dur":63.4,"poster":4.3};
+window.RUMBO_RETO_DATA = {"titulo":"Una semana en el estudio contable","lead":"Lucía es contadora y revisa las cuentas de «Muebles Roble», una fábrica de muebles. Ayúdala con tres encargos.","icono":"calculator","niveles":[{"tipo":"clasifica","titulo":"Lo que tiene y lo que debe","resumen":"Separa lo que la fábrica tiene de lo que debe.","especialidad":"Contabilidad","hiciste":"armaste la base de un balance.","icono":"scale","comoSeJuega":"en un balance, lo que la empresa <b>tiene</b> (activos) va a un lado y lo que <b>debe</b> (pasivos) al otro. Toca el grupo correcto.","pregunta":"¿La fábrica lo tiene o lo debe?","categorias":[{"nombre":"Activo: lo tiene","icono":"package-check"},{"nombre":"Pasivo: lo debe","icono":"hand-coins"}],"items":[{"texto":"Las máquinas para cortar madera","icono":"cog","cat":0,"pista":"Son de la fábrica y la ayudan a producir.","porque":"Las máquinas son de la empresa: son un activo."},{"texto":"Un préstamo que pidió al banco","icono":"landmark","cat":1,"pista":"Algún día hay que devolverlo.","porque":"Es dinero que la empresa tiene que pagar: es un pasivo."},{"texto":"Madera guardada en el almacén","icono":"warehouse","cat":0,"pista":"Está en su almacén, lista para usarse.","porque":"La madera es de la fábrica y vale dinero: es un activo."},{"texto":"Una factura del proveedor de barniz por pagar","icono":"receipt","cat":1,"pista":"Fíjate en «por pagar».","porque":"Todavía no la paga: es una deuda, un pasivo."},{"texto":"Lo que un cliente le debe por una mesa","icono":"user-round","cat":0,"pista":"¿Quién le debe a quién aquí?","porque":"El cliente le debe a la fábrica: es un derecho de cobro, un activo."}]},{"tipo":"encuentra","titulo":"Audita los gastos","resumen":"Encuentra los gastos que no deberían estar en el reporte.","especialidad":"Auditoría","hiciste":"detectaste gastos mal registrados.","icono":"file-search","comoSeJuega":"lee cada línea del reporte y toca las que tienen un problema.","contexto":"Reporte de gastos de marzo · Muebles Roble","pregunta":"Encuentra los 3 errores","lineas":[{"texto":"02/03 · Barniz y lijas · Factura 0451 · 300"},{"texto":"05/03 · Luz de la fábrica · Recibo de luz · 450"},{"texto":"09/03 · Barniz y lijas · Factura 0451 · 300","error":true,"porque":"Es la misma factura 0451 registrada dos veces: el gasto se duplicó."},{"texto":"12/03 · Almuerzo de cumpleaños del dueño · sin comprobante · 200","error":true,"porque":"No tiene comprobante y no es un gasto del negocio."},{"texto":"18/03 · Transporte de muebles · Factura 0782 · 250"},{"texto":"21/04 · Clavos y tornillos · Factura 0815 · 120","error":true,"porque":"La fecha es de abril, pero el reporte es de marzo."},{"texto":"28/03 · Mantenimiento de máquinas · Factura 0833 · 380"}],"pistas":["Revisa que cada gasto sea <b>del mes</b>, tenga <b>comprobante</b> y no esté <b>repetido</b>.","Compara los números de factura: ¿alguno aparece dos veces?"],"porque":"Un auditor revisa que cada gasto sea real, del periodo correcto, con comprobante y anotado una sola vez."},{"tipo":"elige","titulo":"Al día con los impuestos","resumen":"Decide qué hacer para que la fábrica cumpla con sus impuestos.","especialidad":"Tributación","hiciste":"dejaste los impuestos en orden y a tiempo.","icono":"landmark","comoSeJuega":"lee la situación y elige la mejor respuesta. Si no es esa, prueba otra.","preguntas":[{"icono":"calendar-clock","texto":"La declaración de impuestos del mes vence el viernes y falta revisar unas facturas. ¿Qué haces?","opciones":["Esperar al próximo mes y declarar todo junto","Inventar los montos que faltan para terminar rápido","Revisar las facturas esta semana y declarar antes del viernes"],"correcta":2,"pistas":["Las fechas de vencimiento <b>no se mueven</b>. Si te pasas, suele haber multas.","Los números de una declaración tienen que ser <b>reales</b>."],"porque":"Se declara a tiempo y con datos reales. Pasarse de la fecha o inventar montos trae multas y problemas."},{"icono":"receipt","texto":"El dueño compró herramientas para la fábrica, pero no pidió comprobante. ¿Qué le recomiendas para la próxima vez?","opciones":["Pedir siempre comprobante a nombre de la empresa","No comprar más herramientas","Anotar la compra en una servilleta"],"correcta":0,"pistas":["Para que un gasto <b>cuente</b> en las cuentas de la empresa, hay que poder <b>demostrarlo</b>."],"porque":"Sin comprobante a nombre de la empresa, ese gasto no se puede sustentar en la contabilidad ni en los impuestos."}]}],"final":{"titulo":"¡Las cuentas de Muebles Roble cuadran!","cerca":"Contabilidad (técnica), Economía o Administración"}};
+window.RUMBO_ICONOS = {"calculator":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /><path d=\"M16 10h.01\" /><path d=\"M12 10h.01\" /><path d=\"M8 10h.01\" /><path d=\"M12 14h.01\" /><path d=\"M8 14h.01\" /><path d=\"M12 18h.01\" /><path d=\"M8 18h.01\" /></g></svg>","scale":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /><path d=\"M7 21h10\" /><path d=\"M12 3v18\" /><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" /></g></svg>","package-check":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 16 2 2 4-4\" /><path d=\"M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14\" /><path d=\"m7.5 4.27 9 5.15\" /><polyline points=\"3.29 7 12 12 20.71 7\" /><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"12\" /></g></svg>","hand-coins":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /><path d=\"m2 16 6 6\" /><circle cx=\"16\" cy=\"9\" r=\"2.9\" /><circle cx=\"6\" cy=\"5\" r=\"3\" /></g></svg>","cog":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z\" /><path d=\"M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z\" /><path d=\"M12 2v2\" /><path d=\"M12 22v-2\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"M11 10.27 7 3.34\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><path d=\"M14 12h8\" /><path d=\"M2 12h2\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"m11 13.73-4 6.93\" /></g></svg>","landmark":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /><polygon points=\"12 2 20 7 4 7\" /></g></svg>","warehouse":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z\" /><path d=\"M6 18h12\" /><path d=\"M6 14h12\" /><rect width=\"12\" height=\"12\" x=\"6\" y=\"10\" /></g></svg>","receipt":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /><path d=\"M12 17.5v-11\" /></g></svg>","user-round":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"5\" /><path d=\"M20 21a8 8 0 0 0-16 0\" /></g></svg>","file-search":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3\" /><path d=\"m9 18-1.5-1.5\" /><circle cx=\"5\" cy=\"14\" r=\"3\" /></g></svg>","calendar-clock":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" /><path d=\"M16 2v4\" /><path d=\"M8 2v4\" /><path d=\"M3 10h5\" /><path d=\"M17.5 17.5 16 16.3V14\" /><circle cx=\"16\" cy=\"16\" r=\"6\" /></g></svg>"};
+</script>
+<script>
+// Motor de retos: lee window.RUMBO_RETO_DATA (bloque "reto" de carrera.json) y arma 3 niveles.
+// Tipos de nivel: elige · clasifica · ordena · encuentra · arma · ajusta. Sin reloj ni vidas: si fallas, ves una pista y reintentas.
+window.RUMBO_RETO = (() => {
+const D = window.RUMBO_RETO_DATA;
+const I = window.RUMBO_ICONOS || {};
+const ico = (n, s = 22, color = 'currentColor') => (n && I[n] ? I[n].replace('<svg ', `<svg width="${s}" height="${s}" style="color:${color};flex:none" `) : '');
+const ultimo = n => (n < 2 ? `Ir al nivel ${n + 2}` : 'Terminar el reto');
+const como = (L, i) => (i === 0 && L.comoSeJuega ? `<div class="howto"><b>Cómo se juega:</b> ${L.comoSeJuega}</div>` : '');
+const puntos = (tot, i) => (tot > 1 ? `<div class="mdots" aria-label="${i + 1} de ${tot}">${Array.from({ length: tot }, (_, j) => `<i class="${j < i ? 'ok' : j === i ? 'now' : ''}"></i>`).join('')}</div>` : '');
+const sigBtn = (R, txt, fn) => { const o = R.$('#out'); o.insertAdjacentHTML('beforeend', `<button class="gbtn y" id="nx" style="width:100%;margin-top:10px">${txt}</button>`); R.$('#nx').addEventListener('click', fn); R.$('#nx').focus({ preventScroll: true }); };
+const okMsg = (t, p) => `<div class="verdict ok"><b>${t}</b>${p ? `<p>${p}</p>` : ''}</div>`;
+const tryMsg = (t, p) => `<div class="verdict try"><b>${t}</b>${p ? `<p>${p}</p>` : ''}</div>`;
+// barajar fijo (siempre igual para la misma lista) y nunca en el orden correcto
+function barajar(n, semilla) {
+  const a = Array.from({ length: n }, (_, i) => i); let s = semilla || 7;
+  for (let i = n - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  if (a.every((v, i) => v === i)) a.push(a.shift());
+  return a;
+}
+
+function intro(R) {
+  R.intro({ arte: `<span class="rm-arte">${ico(D.icono, 60, '#FFC533')}</span>`, titulo: D.titulo, lead: D.lead, niveles: D.niveles.map(L => L.resumen) });
+}
+const start = R => nivel(R, 0);
+function nivel(R, n) {
+  R.level = n + 1;
+  const L = D.niveles[n];
+  const next = () => (n < 2 ? nivel(R, n + 1) : fin(R));
+  MEC[L.tipo](R, L, n, next, 0);
+}
+const cab = (R, L, n) => R.hud(`Nivel ${n + 1} de 3 · ${L.titulo}`);
+
+const MEC = {
+  /* elegir la mejor opción en una situación */
+  elige(R, L, n, next, i) {
+    const Q = L.preguntas[i], tot = L.preguntas.length;
+    R.soc.innerHTML = `${cab(R, L, n)}${puntos(tot, i)}
+      <div class="gbody">${como(L, i)}
+        <div class="rm-sit">${Q.icono ? `<span class="rm-sit-ic">${ico(Q.icono, 30, '#181B45')}</span>` : ''}<p>${Q.texto}</p></div>
+        <div class="opts">${Q.opciones.map((t, k) => `<button class="opt" data-k="${k}">${t}</button>`).join('')}</div>
+        <div id="hint"></div><div id="out" aria-live="polite"></div></div>`;
+    R.pistas(R.$('#hint'), Q.pistas);
+    R.soc.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k !== Q.correcta) { R.soft(); b.disabled = true; b.classList.add('no'); R.$('#out').innerHTML = tryMsg('Esa no es la mejor opción.', Q.casi || 'Prueba con otra. La pista te puede ayudar.'); return; }
+      R.good(); R.star(); R.soc.querySelectorAll('.opt').forEach(x => { x.disabled = true; }); b.classList.add('right');
+      R.$('#out').innerHTML = okMsg('¡Eso es!', Q.porque);
+      sigBtn(R, i < tot - 1 ? 'Siguiente' : ultimo(n), () => (i < tot - 1 ? MEC.elige(R, L, n, next, i + 1) : next()));
+    }));
+    R.focusFirst();
+  },
+
+  /* clasificar cada tarjeta en su grupo */
+  clasifica(R, L, n, next, i) {
+    const it = L.items[i], tot = L.items.length;
+    R.soc.innerHTML = `${cab(R, L, n)}${puntos(tot, i)}
+      <div class="gbody">${como(L, i)}
+        ${L.pregunta ? `<p class="rm-q">${L.pregunta}</p>` : ''}
+        <div class="rm-item pop">${it.icono ? ico(it.icono, 34, '#0E9AA7') : ''}<span>${it.texto}</span></div>
+        <div class="rm-cats" style="grid-template-columns:repeat(${L.categorias.length},1fr)">${L.categorias.map((c, k) => `<button class="rm-cat" data-k="${k}">${ico(c.icono, 26)}<span>${c.nombre}</span></button>`).join('')}</div>
+        <div id="hint"></div><div id="out" aria-live="polite"></div></div>`;
+    R.pistas(R.$('#hint'), [it.pista, ...(L.pistas || [])].filter(Boolean));
+    R.soc.querySelectorAll('.rm-cat').forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k !== it.cat) { R.soft(); b.disabled = true; b.classList.add('no'); R.$('#out').innerHTML = tryMsg('Mmm, ahí no va.', 'Prueba con otro grupo.'); return; }
+      R.good(); R.star(); R.soc.querySelectorAll('.rm-cat').forEach(x => { x.disabled = true; }); b.classList.add('right');
+      R.$('#out').innerHTML = okMsg('¡Bien!', it.porque || `Va en «${L.categorias[it.cat].nombre}».`);
+      sigBtn(R, i < tot - 1 ? 'Siguiente' : ultimo(n), () => (i < tot - 1 ? MEC.clasifica(R, L, n, next, i + 1) : next()));
+    }));
+    R.focusFirst();
+  },
+
+  /* tocar los pasos en el orden correcto */
+  ordena(R, L, n, next) {
+    const orden = barajar(L.pasos.length, L.pasos.join('').length), hechos = [];
+    const pinta = msg => {
+      R.soc.innerHTML = `${cab(R, L, n)}
+        <div class="gbody">${como(L, 0)}
+          <p class="rm-q">${L.instruccion}</p>
+          <ol class="rm-orden">${L.pasos.map((p, k) => `<li class="${k < hechos.length ? 'on' : ''}"><b>${k + 1}</b><span>${k < hechos.length ? p : '…'}</span></li>`).join('')}</ol>
+          ${hechos.length < L.pasos.length ? `<p class="rm-sub">Toca el paso que sigue:</p><div class="opts">${orden.filter(k => !hechos.includes(k)).map(k => `<button class="opt" data-k="${k}">${L.pasos[k]}</button>`).join('')}</div>` : ''}
+          <div id="hint"></div><div id="out" aria-live="polite">${msg || ''}</div></div>`;
+      R.pistas(R.$('#hint'), L.pistas);
+      R.soc.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+        const k = +b.dataset.k;
+        if (k !== hechos.length) { R.soft(); b.classList.add('shake-soft'); R.$('#out').innerHTML = tryMsg('Ese paso va más adelante.', '¿Qué tiene que pasar antes? La pista te ayuda.'); return; }
+        hechos.push(k); R.beep(760 + hechos.length * 60, .07, 'triangle');
+        if (hechos.length === L.pasos.length) { R.good(); R.star(2); pinta(okMsg('¡Orden perfecto!', L.porque)); sigBtn(R, ultimo(n), next); return; }
+        pinta(); R.focusFirst();
+      }));
+    };
+    pinta(); R.focusFirst();
+  },
+
+  /* encontrar los errores en un documento */
+  encuentra(R, L, n, next) {
+    const total = L.lineas.filter(x => x.error).length; let hallados = 0;
+    R.soc.innerHTML = `${cab(R, L, n)}
+      <div class="gbody">${como(L, 0)}
+        <p class="rm-q">${L.pregunta} <span class="rm-cnt" id="cnt">0 de ${total}</span></p>
+        <div class="rm-doc"><div class="rm-doc-h">${ico(L.icono || 'file-text', 18)}<span>${L.contexto}</span></div>
+          ${L.lineas.map((x, k) => `<button class="rm-linea" data-k="${k}">${x.texto}</button>`).join('')}</div>
+        <div id="hint"></div><div id="out" aria-live="polite"></div></div>`;
+    R.pistas(R.$('#hint'), L.pistas);
+    R.soc.querySelectorAll('.rm-linea').forEach(b => b.addEventListener('click', () => {
+      const x = L.lineas[+b.dataset.k];
+      if (!x.error) { R.soft(); b.disabled = true; b.classList.add('bien'); R.$('#out').innerHTML = tryMsg('Esa línea está bien.', 'Sigue buscando. Lee con calma cada línea.'); return; }
+      hallados++; b.disabled = true; b.classList.add('mal'); if (x.porque) b.insertAdjacentHTML('beforeend', `<small>${x.porque}</small>`);
+      R.$('#cnt').textContent = `${hallados} de ${total}`;
+      if (hallados < total) { R.good(); R.$('#out').innerHTML = okMsg('¡Encontraste uno!', `Te falta${total - hallados > 1 ? 'n' : ''} ${total - hallados}.`); return; }
+      R.good(); R.star(2); R.soc.querySelectorAll('.rm-linea').forEach(y => { y.disabled = true; });
+      R.$('#out').innerHTML = okMsg('¡Los encontraste todos!', L.porque); sigBtn(R, ultimo(n), next);
+    }));
+    R.focusFirst();
+  },
+
+  /* elegir las piezas justas para un objetivo */
+  arma(R, L, n, next) {
+    const sel = new Set();
+    R.soc.innerHTML = `${cab(R, L, n)}
+      <div class="gbody">${como(L, 0)}
+        <p class="rm-q">${L.objetivo}</p>
+        <div class="rm-piezas">${L.piezas.map((p, k) => `<button class="rm-pieza" data-k="${k}" aria-pressed="false">${ico(p.icono, 30)}<span>${p.texto}</span></button>`).join('')}</div>
+        <button class="gbtn y" id="rev">Revisar</button>
+        <div id="hint"></div><div id="out" aria-live="polite"></div></div>`;
+    R.pistas(R.$('#hint'), L.pistas);
+    R.soc.querySelectorAll('.rm-pieza').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k);
+      b.setAttribute('aria-pressed', String(sel.has(k))); R.beep(sel.has(k) ? 900 : 600, .04);
+    }));
+    R.$('#rev').addEventListener('click', () => {
+      const sobra = [...sel].map(k => L.piezas[k]).find(p => !p.correcta);
+      const faltan = L.piezas.filter((p, k) => p.correcta && !sel.has(k)).length;
+      if (sobra) { R.soft(); R.$('#out').innerHTML = tryMsg(`Sobra «${sobra.texto}».`, sobra.porque || 'Esa pieza no hace falta para este objetivo.'); return; }
+      if (faltan) { R.soft(); R.$('#out').innerHTML = tryMsg(`Te falta${faltan > 1 ? 'n' : ''} ${faltan} pieza${faltan > 1 ? 's' : ''}.`, 'Mira otra vez la lista. La pista te puede ayudar.'); return; }
+      R.good(); R.star(2); R.soc.querySelectorAll('.rm-pieza').forEach(b => { b.disabled = true; if (L.piezas[+b.dataset.k].correcta) b.classList.add('right'); });
+      R.$('#rev').hidden = true; R.$('#out').innerHTML = okMsg('¡Listo, está completo!', L.porque); sigBtn(R, ultimo(n), next);
+    });
+    R.focusFirst();
+  },
+
+  /* mover un control hasta el valor correcto */
+  ajusta(R, L, n, next) {
+    const ini = L.inicial ?? L.min;
+    R.soc.innerHTML = `${cab(R, L, n)}
+      <div class="gbody">${como(L, 0)}
+        <p class="rm-q">${L.pregunta}</p>
+        <div class="rm-val"><b id="val">${ini}</b> <span>${L.unidad || ''}</span></div>
+        <input type="range" class="rm-range" id="rng" min="${L.min}" max="${L.max}" step="${L.paso || 1}" value="${ini}" aria-label="${L.unidad || 'valor'}">
+        <div class="rm-ends"><span>${L.min} ${L.unidad || ''}</span><span>${L.max} ${L.unidad || ''}</span></div>
+        <button class="gbtn y" id="rev">Revisar</button>
+        <div id="hint"></div><div id="out" aria-live="polite"></div></div>`;
+    R.pistas(R.$('#hint'), L.pistas);
+    R.$('#rng').addEventListener('input', e => { R.$('#val').textContent = e.target.value; });
+    R.$('#rev').addEventListener('click', () => {
+      const v = +R.$('#rng').value;
+      if (v < L.rango[0]) { R.soft(); R.$('#out').innerHTML = tryMsg('Te quedaste corto.', L.bajo || 'Sube un poco el valor.'); return; }
+      if (v > L.rango[1]) { R.soft(); R.$('#out').innerHTML = tryMsg('Te pasaste.', L.alto || 'Baja un poco el valor.'); return; }
+      R.good(); R.star(2); R.$('#rng').disabled = true; R.$('#rev').hidden = true;
+      R.$('#out').innerHTML = okMsg('¡Justo!', L.porque); sigBtn(R, ultimo(n), next);
+    });
+    R.focusFirst();
+  },
+};
+
+function fin(R) {
+  R.final({
+    titulo: D.final.titulo,
+    cerca: D.final.cerca,
+    mapa: D.niveles.map((L, i) => ({ nombre: L.especialidad, hiciste: `Nivel ${i + 1}: ${L.hiciste}`, icono: ico(L.icono || D.icono, 26, '#FFC533') })),
+  });
+}
+return { intro, start };
+})();
+
+</script>
+<script>
+// Reproductor del video en vivo (el audio manda el reloj) + piezas comunes del reto (R).
+(() => {
+const $ = s => document.querySelector(s);
+const C = window.RUMBO_CFG;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- reproductor ---------- */
+const D = C.dur, stage = document.getElementById('stage'), vbox = $('#vbox'), audio = $('#narr');
+const tl = window.__timelines[C.id];
+const fit = () => { if (vbox.clientWidth) stage.style.transform = `scale(${vbox.clientWidth / 1080})`; };
+new ResizeObserver(fit).observe(vbox); fit();
+$('#seek').max = D;
+let cur = 0, playing = false, clock = null;
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const total = fmt(D);
+const PLAY = '<path d="M8 5v14l11-7z" fill="#181B45"/>', PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1" fill="#181B45"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#181B45"/>';
+function ui() {
+  $('#ppi').innerHTML = playing ? PAUSE : PLAY; $('#pp').setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  $('#seek').value = cur; $('#tm').textContent = `${fmt(cur)} / ${total}`;
+}
+function play() {
+  if (cur >= D - .05) seek(0);
+  $('#bigplay').hidden = true; playing = true;
+  try { audio.currentTime = cur; } catch (e) {}
+  const p = audio.play(); clock = null;
+  if (p && p.catch) p.catch(() => { clock = performance.now() - cur * 1000; });
+  ui();
+}
+function pause() { if (!playing) return; playing = false; audio.pause(); clock = null; ui(); }
+function seek(t) { cur = Math.max(0, Math.min(D, t)); tl.time(cur); try { audio.currentTime = cur; } catch (e) {} if (clock !== null) clock = performance.now() - cur * 1000; $('#bigplay').hidden = true; ui(); }
+$('#bigplay').addEventListener('click', play);
+$('#pp').addEventListener('click', () => playing ? pause() : play());
+$('#seek').addEventListener('input', e => seek(+e.target.value));
+audio.addEventListener('ended', () => { cur = D; tl.time(D); playing = false; ui(); });
+(function loop() {
+  if (playing) {
+    cur = clock !== null ? (performance.now() - clock) / 1000 : audio.currentTime;
+    if (cur >= D) { cur = D; playing = false; audio.pause(); }
+    tl.time(cur); ui();
+  }
+  requestAnimationFrame(loop);
+})();
+tl.time(C.poster); ui(); $('#tm').textContent = `0:00 / ${total}`; $('#seek').value = 0;
+
+/* ---------- sonidos suaves ---------- */
+let AC = null;
+const beep = (f, d = .08, type = 'sine', v = .04, dl = 0) => {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  const t = AC.currentTime + dl, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+};
+
+/* ---------- piezas del reto (sin reloj ni vidas) ---------- */
+const soc = $('#soc');
+const STAR = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.8 6.5 20.4l1-6.3L3 9.7l6.2-.9z" fill="#181B45"/></svg>';
+const R = {
+  soc, $, RM, beep, stars: 0, level: 0,
+  good() { beep(660, .08, 'triangle'); beep(990, .12, 'triangle', .04, .08); },
+  soft() { beep(392, .14, 'sine', .035); beep(330, .18, 'sine', .03, .12); },
+  hud(label) {
+    return `<div class="hud"><div class="lv" aria-label="Nivel ${R.level} de 3">${[1, 2, 3].map(n => `<i class="${n < R.level ? 'done' : n === R.level ? 'now' : ''}"></i>`).join('')}</div><span class="stars" id="stars" aria-label="${R.stars} estrellas">${STAR}<span>${R.stars}</span></span></div>${label ? `<div class="lvl">${label}</div>` : ''}`;
+  },
+  star(n = 1) { R.stars += n; const s = $('#stars'); if (s) { s.lastChild.textContent = R.stars; s.setAttribute('aria-label', R.stars + ' estrellas'); s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); } },
+  focusFirst() { setTimeout(() => { const b = soc.querySelector('.gbody button:not(:disabled), .gbody input'); b && b.focus({ preventScroll: true }); }, 20); },
+  pistas(el, list) {
+    let k = 0;
+    el.className = 'hint';
+    if (!list || !list.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<button class="hbtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Ver pista</span></button>`;
+    const b = el.firstChild;
+    b.addEventListener('click', () => {
+      if (k >= list.length) return;
+      const p = document.createElement('p'); p.innerHTML = list[k++]; el.appendChild(p); p.classList.add('pop');
+      beep(1100, .05, 'sine', .03);
+      b.lastChild.textContent = k < list.length ? 'Otra pista' : 'No hay más pistas';
+      b.disabled = k >= list.length;
+    });
+  },
+  intro({ arte, titulo, lead, niveles }) {
+    R.level = 0;
+    soc.innerHTML = `${R.hud('')}
+      <div class="gbody" style="margin-top:18px;text-align:center;justify-items:center">
+        ${arte}
+        <h2>${titulo}</h2>
+        <p class="lead">${lead}</p>
+        <div class="howto" style="text-align:left;width:100%">${niveles.map((n, i) => `<div><b>Nivel ${i + 1}.</b> ${n}</div>`).join('')}</div>
+        <p class="lead" style="margin:0;font-size:13.5px">Sin reloj y sin vidas. Puedes pedir pistas cuando quieras.</p>
+        <button class="gbtn p" id="start" style="width:100%">Empezar</button>
+      </div>`;
+    $('#start').addEventListener('click', () => { beep(880, .06); window.RUMBO_RETO.start(R); });
+  },
+  final({ titulo, mapa, cerca }) {
+    R.level = 4;
+    beep(523, .1, 'triangle'); beep(659, .1, 'triangle', .04, .1); beep(784, .1, 'triangle', .04, .2); beep(1046, .18, 'triangle', .04, .3);
+    soc.innerHTML = `${R.hud('Reto terminado')}
+      <div class="gbody" style="margin-top:10px">
+        <div class="done-card pop"><small>Completaste los 3 niveles</small><b>${titulo}</b><small>${R.stars} estrellas</small></div>
+        <p class="lead" style="margin:4px 0 0;color:#fff;font-weight:700" id="rq">¿Qué nivel disfrutaste más?</p>
+        <div class="map" role="group" aria-labelledby="rq">${mapa.map((m, k) => `<button data-k="${k}">${m.icono}<span><b>${m.nombre}</b>${m.hiciste}</span></button>`).join('')}
+          <button data-k="-1"><span style="width:26px"></span><span><b>Ninguno mucho</b>También sirve saberlo.</span></button></div>
+        <div id="rout" aria-live="polite"></div>
+        <button class="gbtn" id="again">Jugar otra vez</button>
+      </div>`;
+    soc.querySelectorAll('.map button').forEach(b => b.addEventListener('click', () => {
+      soc.querySelectorAll('.map button').forEach(x => x.classList.toggle('sel', x === b));
+      const k = +b.dataset.k;
+      $('#rout').innerHTML = `<div class="verdict ok"><p>${k >= 0 ? `Anotado. Eso es lo que hace quien se especializa en <b>${mapa[k].nombre}</b>.` : `Anotado, y ya sabes algo valioso: qué descartar. Puedes mirar ${cerca}.`} Rumbo orienta, no decide.</p></div>`;
+      // la app puede escuchar este evento para guardar el interés del estudiante
+      window.dispatchEvent(new CustomEvent('rumbo-reto-reaccion', { detail: { carrera: C.codigo, nivel: k, especialidad: k >= 0 ? mapa[k].nombre : null, estrellas: R.stars } }));
+    }));
+    $('#again').addEventListener('click', () => { R.stars = 0; window.RUMBO_RETO.intro(R); R.focusFirst(); });
+    window.dispatchEvent(new CustomEvent('rumbo-reto-terminado', { detail: { carrera: C.codigo, estrellas: R.stars } }));
+    R.focusFirst();
+  },
+};
+window.RUMBO_RETO.intro(R);
+window.RUMBO_PLAYER = { play, pause, seek };
+})();
+
+</script>
+<script>
+// ?ver=video arranca el video; ?ver=reto lleva directo al reto (así lo abre el botón de la tarjeta)
+// ?embed=1 oculta «Todas las carreras» (la app pone su propio botón volver) y avisa a la app con postMessage.
+(() => {
+  const qs = new URLSearchParams(location.search), ver = qs.get('ver');
+  if (qs.get('embed') === '1') {
+    document.querySelector('.back').hidden = true;
+    ['rumbo-reto-terminado', 'rumbo-reto-reaccion'].forEach(tipo => window.addEventListener(tipo, e => { if (window.parent !== window) window.parent.postMessage({ tipo, ...e.detail }, '*'); }));
+  }
+  if (ver === 'reto') { document.getElementById('rcol').scrollIntoView({ block: 'start' }); const s = document.getElementById('start'); s && s.focus({ preventScroll: true }); }
+})();
+</script>
+<!--rumbo-extra-->
+<style id="rumbo-extra-css">
+.colh{justify-content:center;text-align:center}
+.rcol{justify-self:center;margin-inline:auto}
+.xabout{margin-inline:auto;text-align:center}
+.xhead{display:flex;flex-direction:column;align-items:center;text-align:center}
+.xhead .tags{justify-content:center}
+.steps{justify-content:center}
+.rv-listen{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:800 14px var(--f-b);cursor:pointer}
+.rv-listen[aria-pressed="true"]{background:var(--ink);color:#fff}
+.rv-listen:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+</style>
+<script id="rumbo-extra-js">
+// Lectura en voz alta de la descripción de la carrera (voz del navegador). Se detiene al empezar el video.
+(function () {
+  var p = document.querySelector('.xabout');
+  if (!p || !('speechSynthesis' in window)) return;
+  var ss = window.speechSynthesis, hablando = false;
+  var wrap = document.createElement('div');
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'rv-listen'; btn.setAttribute('aria-pressed', 'false');
+  var ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  function etiqueta() { btn.innerHTML = ICON + (hablando ? 'Detener' : 'Escuchar la descripción'); btn.setAttribute('aria-pressed', hablando ? 'true' : 'false'); }
+  function voz() {
+    var v = ss.getVoices(), pref = ['es-PE', 'es-MX', 'es-US', 'es-CO', 'es-AR', 'es-ES'];
+    for (var i = 0; i < pref.length; i++) for (var j = 0; j < v.length; j++) if (v[j].lang.replace('_', '-') === pref[i]) return v[j];
+    for (var k = 0; k < v.length; k++) if (/^es/i.test(v[k].lang)) return v[k];
+    return null;
+  }
+  function parar() { ss.cancel(); hablando = false; etiqueta(); }
+  function decir() {
+    ss.cancel();
+    var u = new SpeechSynthesisUtterance(p.textContent.trim());
+    u.lang = 'es-PE'; u.rate = 1;
+    var v = voz(); if (v) u.voice = v;
+    u.onstart = function () { hablando = true; etiqueta(); };
+    u.onend = u.onerror = function () { hablando = false; etiqueta(); };
+    ss.speak(u);
+  }
+  btn.addEventListener('click', function () { if (hablando) parar(); else decir(); });
+  wrap.appendChild(btn); p.insertAdjacentElement('afterend', wrap); etiqueta();
+  var narr = document.getElementById('narr');
+  if (narr) narr.addEventListener('play', parar);
+  window.addEventListener('pagehide', function () { ss.cancel(); });
+  // Lee la descripción al entrar, salvo que la app tenga la voz de Rumbi silenciada (?voz=0). Si el navegador lo bloquea, queda el botón.
+  if (new URLSearchParams(location.search).get('voz') !== '0') {
+    var intentar = function () { try { decir(); } catch (e) {} };
+    if (ss.getVoices().length) intentar(); else ss.addEventListener('voiceschanged', function once() { ss.removeEventListener('voiceschanged', once); intentar(); });
+  }
+})();
+</script>
+</body>
+</html>

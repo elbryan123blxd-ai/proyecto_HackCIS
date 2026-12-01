@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciberseguridad · video guía y reto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Pantalla «video guía y reto» de una carrera (la que abre el botón de la tarjeta en «Tus 3 rumbos»). */
+:root{
+  --paper:#F4F5FA; --ink:#181B45; --ink2:#4A4E7A; --mag:#D1226B; --lago:#0E9AA7; --lagoD:#0B7B85; --sol:#FFC533;
+  --night:#12143A; --line:#DDE0EE; --page:#F3F4FA; --ok:#DDF3EF; --soft:#FFF3D1;
+  --f-d:'Bricolage Grotesque','Figtree',system-ui,sans-serif; --f-b:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:400 16px/1.5 var(--f-b);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lago);outline-offset:2px}
+.page{max-width:1080px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.back{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;border-radius:12px;min-height:42px;padding:6px 14px;font:800 14px var(--f-b);color:var(--ink);text-decoration:none}
+.xhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:16px 0 6px}
+.xhead h1{font:800 clamp(28px,4vw,40px)/1 var(--f-d);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:700 12.5px var(--f-b);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:#fff}
+.tag.m{background:var(--mag);color:#fff}.tag.l{background:var(--lago);color:#fff}
+.xabout{margin:0 0 14px;color:var(--ink2);max-width:70ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.steps span{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font:600 14px var(--f-b)}
+.steps b{width:24px;height:24px;border-radius:50%;background:var(--sol);border:2px solid var(--ink);display:grid;place-items:center;font:800 12px var(--f-b);flex:none}
+.duo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.vcol{max-width:400px;width:100%;justify-self:center}}
+.colh{display:flex;align-items:center;gap:8px;font:800 17px var(--f-d);margin:0 0 10px}
+.colh i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+.rcol{max-width:560px;width:100%}
+.rcol .soc{min-height:600px}
+/* video */
+.vbox{position:relative;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);border:2px solid var(--ink)}
+.vbox #stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,20,58,.35);border:0;padding:0}
+.bigplay span{width:84px;height:84px;border-radius:50%;background:var(--mag);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctrl .pp{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--sol);display:grid;place-items:center;flex:none}
+.ctrl input{flex:1;min-width:0;accent-color:var(--mag);height:28px}
+.ctrl .tm{font:700 13px var(--f-b);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chaps{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chaps button{flex:none;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;font:700 13px var(--f-b);min-height:36px}
+.chaps button.on{background:var(--sol)}
+.yt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink);font:800 15px var(--f-b);color:var(--ink);text-decoration:none}
+
+/* reto: piezas comunes, tono tranquilo (sin vidas ni reloj) */
+.soc{background:var(--night);color:var(--paper);border-radius:20px;border:2px solid var(--ink);padding:14px;min-height:560px;display:flex;flex-direction:column}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 13px var(--f-b)}
+.hud .lv{display:flex;gap:5px;align-items:center}
+.hud .lv i{width:26px;height:8px;border-radius:4px;background:#3A3E6E}
+.hud .lv i.done{background:var(--lago)}.hud .lv i.now{background:var(--sol)}
+.stars{display:flex;align-items:center;gap:5px;background:var(--sol);color:var(--ink);border-radius:999px;padding:3px 10px 3px 7px;font-variant-numeric:tabular-nums}
+.lvl{font:700 12.5px var(--f-b);color:#B9BDD9;margin-top:12px}
+.soc h2{font:800 23px/1.12 var(--f-d);margin:2px 0 6px;letter-spacing:-.01em}
+.soc .lead{margin:0 0 12px;color:#D0D3EA;font-size:15px}
+.gbody{display:grid;gap:12px;align-content:start;flex:1}
+.gbtn{min-height:46px;border:2px solid var(--paper);border-radius:14px;background:transparent;color:var(--paper);font:800 15px var(--f-b);padding:8px 14px}
+.gbtn.p{background:var(--mag);border-color:var(--mag);color:#fff}
+.gbtn.y{background:var(--sol);border-color:var(--sol);color:var(--ink)}
+.gbtn.l{background:var(--lago);border-color:var(--lago);color:#fff}
+.gbtn:disabled{opacity:.4;cursor:not-allowed}
+.gbtn:active:not(:disabled){transform:translateY(2px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.howto{background:#1E2152;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4;color:#E4E6F5}
+.howto b{color:var(--sol)}
+.hint{display:grid;gap:8px}
+.hint .hbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:40px;border:2px dashed #8A8EC4;border-radius:999px;background:transparent;color:#E4E6F5;font:700 14px var(--f-b);padding:6px 14px}
+.hint .hbtn:disabled{opacity:.5}
+.hint p{margin:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.4}
+.hint p b{font-weight:800}
+.verdict{border-radius:14px;padding:12px 14px;color:var(--ink)}
+.verdict.ok{background:var(--ok)}.verdict.try{background:var(--soft)}
+.verdict b{font:800 16px var(--f-b)}
+.verdict ol{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.verdict p{margin:6px 0 0;font-size:14.5px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;border-radius:14px;border:2px solid #5B5F95;background:#1E2152;color:#fff;padding:10px 14px;font:600 15px var(--f-b)}
+.opt.right{background:var(--lago);border-color:var(--lago)}
+.opt.no{opacity:.45;text-decoration:line-through}
+.done-card{background:var(--sol);color:var(--ink);border-radius:18px;padding:16px;text-align:center}
+.done-card small{font:700 13px var(--f-b)}
+.done-card b{display:block;font:800 28px/1.05 var(--f-d);margin-top:2px}
+.map{display:grid;gap:8px}
+.map button{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;width:100%;background:#1E2152;border:2px solid #1E2152;border-radius:14px;padding:10px 12px;font-size:14.5px;color:#fff;min-height:56px}
+.map button b{display:block;color:var(--sol)}
+.map button.sel{border-color:var(--sol)}
+.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.msg{background:#fff;color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.mh{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.chan{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 11px var(--f-b)}
+.mh b{font:800 16px var(--f-b);line-height:1.1}
+.mh small{font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere;line-height:1.2}
+.msg p{margin:10px 0 0;font-size:15.5px;line-height:1.45}
+.clue{background:none;color:inherit;border-radius:4px;transition:background .25s}
+.clue.on{background:#FFD2E2;box-shadow:inset 0 -2px 0 var(--mag)}
+.clue.on::after{content:attr(data-n);display:inline-grid;place-items:center;width:18px;height:18px;margin-left:3px;border-radius:50%;background:var(--mag);color:#fff;font:800 11px var(--f-b);vertical-align:2px}
+.fake{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:40px;border-radius:10px;background:#E9F6F7;color:#0A6F78;font:800 14px var(--f-b);text-decoration:underline}
+.real{margin-top:8px;font-size:13.5px;background:var(--paper);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.real code{font:700 13.5px ui-monospace,Consolas,monospace;color:var(--mag)}
+.inspect{display:flex;align-items:center;justify-content:center;gap:8px}
+.mdots{display:flex;gap:6px;margin:8px 0 2px}
+.mdots i{width:10px;height:10px;border-radius:50%;background:#3A3E6E}
+.mdots i.ok{background:var(--lago)}.mdots i.now{background:var(--sol)}
+.pw{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--paper);background:#0A0C26;color:#fff;font:700 18px ui-monospace,Consolas,monospace;padding:10px 14px}
+.meter{height:12px;border-radius:6px;background:#2C3066;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.mlabel{display:flex;justify-content:space-between;font:800 14px var(--f-b)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.checks li{display:flex;gap:8px;align-items:center;color:#B9BDD9}
+.checks li i{width:20px;height:20px;border-radius:50%;border:2px solid #5B5F95;flex:none;display:grid;place-items:center;font:800 12px var(--f-b);font-style:normal}
+.checks li.ok{color:#fff}.checks li.ok i{background:var(--lago);border-color:var(--lago)}
+.hint code{font:700 13.5px ui-monospace,Consolas,monospace;background:#fff;padding:1px 5px;border-radius:5px}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas las carreras</a>
+  <div class="xhead"><h1 id="xh" tabindex="-1">Ciberseguridad</h1><div class="tags"><span class="tag m">Universidad</span><span class="tag">Tecnología</span></div></div>
+  <p class="xabout">Proteges cuentas, datos y sistemas de ataques, e investigas qué pasó cuando alguien logra entrar.</p>
+  <div class="steps"><span><b>1</b>Mira el video guía de un minuto</span><span><b>2</b>Prueba el reto: 3 niveles, sin reloj, con pistas</span></div>
+  <div class="duo">
+    <section class="vcol" aria-labelledby="hv">
+      <p class="colh" id="hv"><i style="background:var(--mag)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#fff"/></svg></i>Video guía</p>
+      <div class="vbox" id="vbox">
+<div id="stage" data-composition-id="ciberseguridad" data-start="0" data-width="1080" data-height="1920">
+<style>
+/* Base compartida de los videos de carrera (1080x1920). Todo va con #stage para no chocar con la app. */
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#12143A;color:#F4F5FA;font-family:'Figtree',system-ui,sans-serif}
+#stage *{box-sizing:border-box}
+#stage .v-grid{position:absolute;inset:-300px;background-image:linear-gradient(rgba(14,154,167,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(14,154,167,.14) 2px,transparent 2px);background-size:90px 90px}
+#stage .v-glow{position:absolute;width:1300px;height:1300px;left:-110px;top:240px;border-radius:50%;background:radial-gradient(circle,rgba(209,34,107,.30),transparent 62%)}
+#stage .v-top{position:absolute;left:60px;right:60px;top:64px}
+#stage .v-segs{display:flex;gap:10px}
+#stage .v-seg{flex:1;height:10px;border-radius:5px;background:rgba(244,245,250,.22);overflow:hidden}
+#stage .v-seg i{display:block;height:100%;background:#F4F5FA;transform-origin:left center;transform:scaleX(0)}
+#stage .v-brand{display:flex;align-items:center;gap:18px;margin-top:34px;font:800 42px 'Bricolage Grotesque',sans-serif}
+#stage .v-brand .d{width:62px;height:62px;border-radius:50%;background:#FFC533;border:4px solid #F4F5FA;display:grid;place-items:center}
+#stage .v-brand small{font:600 34px 'Figtree',sans-serif;color:#B9BDD9}
+#stage .scene{position:absolute;left:0;right:0;top:250px;height:1150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#stage .cap{position:absolute;left:70px;right:70px;top:1450px;font:800 80px/1.08 'Bricolage Grotesque',sans-serif;text-align:center;text-wrap:balance;letter-spacing:-.01em;text-shadow:0 6px 0 rgba(0,0,0,.4)}
+#stage .cap em{font-style:normal;color:#FFC533}
+#stage .kick{font:800 112px/1 'Bricolage Grotesque',sans-serif;color:#FFC533;letter-spacing:-.02em;text-align:center}
+#stage .v-panel{width:920px;background:rgba(244,245,250,.07);border:4px solid rgba(244,245,250,.25);border-radius:36px;padding:30px 36px}
+#stage .ptitle{font:800 56px 'Bricolage Grotesque',sans-serif;color:#FFC533;margin-bottom:10px}
+#stage .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;width:960px}
+#stage .chips span{background:#0E9AA7;border:5px solid #F4F5FA;border-radius:22px;padding:18px 34px;font:800 54px 'Bricolage Grotesque',sans-serif}
+#stage .cards{display:grid;gap:26px;width:900px}
+#stage .card{display:flex;align-items:center;gap:30px;background:#F4F5FA;color:#181B45;border-radius:32px;padding:30px 36px;box-shadow:10px 10px 0 #D1226B}
+#stage .card .ic{width:120px;height:120px;border-radius:26px;background:#181B45;display:grid;place-items:center;flex:none}
+#stage .card b{font:800 56px/1.05 'Bricolage Grotesque',sans-serif}
+#stage .where{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:900px}
+#stage .where div{position:relative;background:rgba(244,245,250,.08);border:4px solid rgba(244,245,250,.28);border-radius:34px;padding:34px 20px 28px;display:grid;justify-items:center;gap:16px;font:800 48px/1.05 'Bricolage Grotesque',sans-serif;text-align:center}
+#stage .where .ok{position:absolute;right:-14px;top:-14px;width:76px;height:76px;border-radius:50%;background:#0E9AA7;border:5px solid #F4F5FA;display:grid;place-items:center}
+#stage .banner{background:#FFC533;color:#181B45;border:6px solid #F4F5FA;border-radius:999px;padding:22px 56px;font:800 64px 'Bricolage Grotesque',sans-serif;box-shadow:0 14px 0 rgba(0,0,0,.35);text-align:center}
+#stage .cta{background:#D1226B;color:#fff;border:6px solid #F4F5FA;border-radius:40px;padding:34px 70px;font:800 74px 'Bricolage Grotesque',sans-serif;box-shadow:0 16px 0 rgba(0,0,0,.4)}
+#stage .v-tagline{font:600 40px 'Figtree',sans-serif;color:#B9BDD9}
+/* ---- plantilla de carreras ---- */
+#stage .persona{display:block;overflow:visible}
+#stage .t-gancho{position:relative;width:1000px;height:1120px}
+#stage .t-p1{position:absolute;left:150px;top:330px;width:560px}
+#stage .t-p1 .persona{width:560px;height:756px}
+#stage .t-burbuja{position:absolute;right:20px;top:40px;max-width:640px;background:#F4F5FA;color:#181B45;border:6px solid #181B45;border-radius:48px;padding:30px 44px;font:800 66px/1.05 'Bricolage Grotesque',sans-serif;box-shadow:10px 10px 0 #D1226B;text-wrap:balance}
+#stage .t-burbuja::after{content:'';position:absolute;left:90px;bottom:-46px;width:56px;height:56px;background:#F4F5FA;border-right:6px solid #181B45;border-bottom:6px solid #181B45;transform:rotate(45deg) skew(12deg,12deg)}
+#stage .t-flot{position:absolute;width:180px;height:180px;border-radius:50%;border:6px solid #F4F5FA;display:grid;place-items:center;box-shadow:0 14px 0 rgba(0,0,0,.3)}
+#stage .t-f0{left:10px;top:120px}
+#stage .t-f1{right:20px;top:470px}
+#stage .t-f2{right:60px;top:780px}
+#stage .t-big{position:relative;width:440px;height:440px;display:grid;place-items:center}
+#stage .t-big .t-ring{position:absolute;inset:0}
+#stage .t-big>span{position:relative;display:grid;place-items:center}
+#stage .t-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;width:980px}
+#stage .t-pills span{border:5px solid #F4F5FA;border-radius:999px;padding:16px 38px;font:700 50px 'Figtree',sans-serif}
+#stage .t-acc{display:flex;align-items:center;gap:30px;width:920px;background:rgba(244,245,250,.08);border:4px solid rgba(244,245,250,.28);border-radius:36px;padding:28px 34px;font:800 58px/1.05 'Bricolage Grotesque',sans-serif}
+#stage .t-tile{width:140px;height:140px;border-radius:32px;display:grid;place-items:center;flex:none;border:5px solid #F4F5FA}
+#stage .t-p3 .persona{width:330px;height:446px}
+#stage .t-dato{display:flex;flex-direction:column;align-items:center;gap:26px;width:900px;background:#F4F5FA;color:#181B45;border-radius:44px;padding:44px 50px;box-shadow:12px 12px 0 #7B4FD0;transform:rotate(-2deg)}
+#stage .t-dato p{margin:0;font:800 62px/1.1 'Bricolage Grotesque',sans-serif;text-align:center;text-wrap:balance}
+#stage .t-p4{position:relative}
+#stage .t-p4 .persona{width:330px;height:446px}
+#stage .t-bang{position:absolute;right:-70px;top:10px;width:110px;height:110px;border-radius:50%;background:#FFC533;color:#181B45;border:6px solid #F4F5FA;display:grid;place-items:center;font:800 80px/1 'Bricolage Grotesque',sans-serif}
+#stage .t-chips{display:flex;flex-direction:column;align-items:center;gap:30px}
+#stage .t-chips span{display:flex;align-items:center;gap:26px;background:#0E9AA7;border:5px solid #F4F5FA;border-radius:30px;padding:22px 44px 22px 30px;font:800 62px 'Bricolage Grotesque',sans-serif;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+#stage .t-chips span:nth-child(2){background:#D1226B}
+#stage .t-chips span:nth-child(3){background:#7B4FD0}
+#stage .t-cole{font:600 44px 'Figtree',sans-serif;color:#B9BDD9;text-align:center;max-width:960px}
+#stage .t-cole b{color:#F4F5FA}
+#stage .v-brand.largo{font-size:36px;white-space:nowrap}#stage .v-brand.largo small{display:none}
+</style>
+<div class="v-grid" id="v-grid"></div>
+<div class="v-glow"></div>
+<div class="v-top">
+  <div class="v-segs"><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span><span class="v-seg"><i></i></span></div>
+  <div class="v-brand"><span class="d"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#181B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></g></svg></span>Ciberseguridad <small>· Rumbo en 1 minuto</small></div>
+</div>
+<style>
+#stage .notif{width:880px;background:#fff;color:#181B45;border-radius:44px;padding:44px 48px;box-shadow:0 26px 0 rgba(0,0,0,.35)}
+#stage .nh{display:flex;align-items:center;gap:18px;font:700 34px 'Figtree',sans-serif;color:#4A4E7A}
+#stage .nh .app{background:#D1226B;color:#fff;border-radius:16px;padding:8px 16px;font-size:28px}
+#stage .nh .now{margin-left:auto;font-weight:600}
+#stage .nt{font:800 70px/1.05 'Bricolage Grotesque',sans-serif;margin-top:22px}
+#stage .nb{font:500 42px/1.3 'Figtree',sans-serif;margin-top:14px}
+#stage .nl{font:700 42px 'Figtree',sans-serif;color:#0E9AA7;text-decoration:underline;margin-top:18px}
+#stage .stampT{position:absolute;top:640px;border:14px solid #D1226B;color:#D1226B;background:rgba(255,255,255,.94);font:800 150px/1 'Bricolage Grotesque',sans-serif;padding:16px 44px;border-radius:28px;transform:rotate(-11deg)}
+#stage .orbit{display:flex;gap:24px}
+#stage .orbit span{border:5px solid #F4F5FA;border-radius:999px;padding:16px 38px;font:700 48px 'Figtree',sans-serif}
+#stage .log{font:600 34px/1.75 ui-monospace,'Cascadia Mono',Consolas,monospace;color:#B9BDD9;white-space:nowrap}
+#stage .log div{padding:0 14px;border-radius:10px}
+#stage .log .bad{color:#fff}
+#stage .perm{display:flex;align-items:center;gap:22px;background:#F4F5FA;color:#181B45;border-radius:30px;padding:24px 40px;font:800 58px 'Bricolage Grotesque',sans-serif;box-shadow:10px 10px 0 #0E9AA7;transform:rotate(-3deg)}
+#stage .perm i{width:78px;height:78px;border-radius:50%;background:#0E9AA7;display:grid;place-items:center;flex:none}
+#stage .term{width:900px;background:#0A0C26;border:4px solid rgba(244,245,250,.3);border-radius:28px;padding:26px 34px 34px;font:600 40px/1.6 ui-monospace,'Cascadia Mono',Consolas,monospace}
+#stage .term .tb{display:flex;gap:12px;margin-bottom:14px}
+#stage .term .tb i{width:22px;height:22px;border-radius:50%;background:#4A4E7A}
+#stage .term .tl{white-space:nowrap;overflow:hidden}
+#stage .term .ok{color:#FFC533}
+#stage .trophy{display:flex;align-items:center;gap:22px;background:#FFC533;color:#181B45;border:6px solid #F4F5FA;border-radius:999px;padding:16px 46px 16px 22px;font:800 58px 'Bricolage Grotesque',sans-serif;box-shadow:0 14px 0 rgba(0,0,0,.35)}
+</style>
+
+<div class="scene clip" id="sc-s1" data-start="0" data-duration="7.5" data-track-index="1">
+  <div class="notif" id="v-n1">
+    <div class="nh"><span class="app">SMS</span>PREMIOS<span class="now">ahora</span></div>
+    <div class="nt">¡FELICIDADES!</div>
+    <div class="nb">Ganaste un celular nuevo. Reclámalo antes de las 6 p. m.:</div>
+    <div class="nl">premios-gratis.xyz/reclamar</div>
+  </div>
+  <div class="stampT" id="v-st1">TRAMPA</div>
+</div>
+
+<div class="scene clip" id="sc-s2" data-start="7.5" data-duration="5.8" data-track-index="1">
+  <div class="kick" id="v-k2">¿Qué es?</div>
+  <svg width="460" height="530" viewBox="0 0 260 300" aria-hidden="true">
+    <path id="v-shp" d="M130 12 L240 52 V140 C240 210 190 262 130 288 C70 262 20 210 20 140 V52 Z" fill="rgba(14,154,167,.18)" stroke="#0E9AA7" stroke-width="10" stroke-linejoin="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <g id="v-lock"><path d="M106 137 v-18 a24 24 0 0 1 48 0 v18" fill="none" stroke="#F4F5FA" stroke-width="10"/><rect x="92" y="135" width="76" height="62" rx="10" fill="#FFC533" stroke="#F4F5FA" stroke-width="6"/><circle cx="130" cy="162" r="8" fill="#12143A"/><rect x="126" y="164" width="8" height="18" rx="3" fill="#12143A"/></g>
+  </svg>
+  <div class="orbit"><span id="v-o1">Cuentas</span><span id="v-o2">Datos</span><span id="v-o3">Sistemas</span></div>
+</div>
+
+<div class="scene clip" id="sc-s3" data-start="13.3" data-duration="6.2" data-track-index="1">
+  <div class="v-panel" id="v-p3a">
+    <div class="ptitle">Proteger</div>
+    <svg width="848" height="230" viewBox="0 0 848 230" aria-hidden="true">
+      <g fill="#F4F5FA" stroke="#12143A" stroke-width="4">
+        <rect x="560" y="10" width="70" height="40" rx="4"/><rect x="630" y="10" width="70" height="40" rx="4"/>
+        <rect x="525" y="50" width="70" height="40" rx="4"/><rect x="595" y="50" width="70" height="40" rx="4"/><rect x="665" y="50" width="35" height="40" rx="4"/>
+        <rect x="560" y="90" width="70" height="40" rx="4"/><rect x="630" y="90" width="70" height="40" rx="4"/>
+        <rect x="525" y="130" width="70" height="40" rx="4"/><rect x="595" y="130" width="70" height="40" rx="4"/><rect x="665" y="130" width="35" height="40" rx="4"/>
+        <rect x="560" y="170" width="70" height="40" rx="4"/><rect x="630" y="170" width="70" height="40" rx="4"/>
+      </g>
+      <circle id="v-a0" cx="50" cy="50" r="24" fill="#D1226B"/><circle id="v-a1" cx="50" cy="115" r="24" fill="#D1226B"/><circle id="v-a2" cx="50" cy="180" r="24" fill="#D1226B"/>
+      <g id="v-srv"><rect x="740" y="60" width="90" height="120" rx="12" fill="#0E9AA7" stroke="#F4F5FA" stroke-width="5"/><rect x="758" y="84" width="54" height="10" rx="4" fill="#F4F5FA"/><rect x="758" y="110" width="54" height="10" rx="4" fill="#F4F5FA"/><circle cx="785" cy="150" r="8" fill="#FFC533"/></g>
+    </svg>
+  </div>
+  <div class="v-panel" id="v-p3b">
+    <div class="ptitle">Investigar</div>
+    <div class="log">
+      <div>02:58  sofia  inicio de sesión</div>
+      <div>03:01  sofia  cambió su foto</div>
+      <div class="bad" id="v-bad">03:12  ???  inicio desde otro país</div>
+      <div>03:13  ???  cambió la contraseña</div>
+    </div>
+  </div>
+</div>
+
+<div class="scene clip" id="sc-s4" data-start="19.5" data-duration="9.1" data-track-index="1">
+  <div class="kick" id="v-k4">Hacker ético</div>
+  <div class="perm" id="v-perm"><i><svg width="48" height="48" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Con permiso</div>
+  <svg width="860" height="300" viewBox="0 0 860 300" aria-hidden="true">
+    <g fill="#F4F5FA" stroke="#12143A" stroke-width="4">
+      <rect x="224" y="40" width="70" height="40" rx="4"/><rect x="294" y="40" width="70" height="40" rx="4"/><rect x="364" y="40" width="70" height="40" rx="4"/><rect x="434" y="40" width="70" height="40" rx="4"/><rect x="504" y="40" width="70" height="40" rx="4"/><rect x="574" y="40" width="70" height="40" rx="4"/>
+      <rect x="224" y="80" width="35" height="40" rx="4"/><rect x="259" y="80" width="70" height="40" rx="4"/><rect x="329" y="80" width="70" height="40" rx="4"/><rect x="399" y="80" width="70" height="40" rx="4"/><rect x="469" y="80" width="70" height="40" rx="4"/><rect x="539" y="80" width="70" height="40" rx="4"/><rect x="609" y="80" width="35" height="40" rx="4"/>
+      <rect x="224" y="120" width="70" height="40" rx="4"/><rect x="294" y="120" width="70" height="40" rx="4"/><rect x="434" y="120" width="70" height="40" rx="4"/><rect x="504" y="120" width="70" height="40" rx="4"/><rect x="574" y="120" width="70" height="40" rx="4"/>
+      <rect x="224" y="160" width="35" height="40" rx="4"/><rect x="259" y="160" width="70" height="40" rx="4"/><rect x="329" y="160" width="70" height="40" rx="4"/><rect x="399" y="160" width="70" height="40" rx="4"/><rect x="469" y="160" width="70" height="40" rx="4"/><rect x="539" y="160" width="70" height="40" rx="4"/><rect x="609" y="160" width="35" height="40" rx="4"/>
+      <rect x="224" y="200" width="70" height="40" rx="4"/><rect x="294" y="200" width="70" height="40" rx="4"/><rect x="364" y="200" width="70" height="40" rx="4"/><rect x="434" y="200" width="70" height="40" rx="4"/><rect x="504" y="200" width="70" height="40" rx="4"/><rect x="574" y="200" width="70" height="40" rx="4"/>
+    </g>
+    <rect id="v-gap" x="366" y="122" width="66" height="36" rx="4" fill="#D1226B"/>
+    <rect id="v-patch" x="364" y="120" width="70" height="40" rx="4" fill="#FFC533" stroke="#12143A" stroke-width="4"/>
+    <g id="v-mag"><circle cx="399" cy="140" r="58" fill="rgba(255,197,51,.12)" stroke="#FFC533" stroke-width="10"/><path d="M440 181 l60 60" stroke="#FFC533" stroke-width="18" stroke-linecap="round"/></g>
+  </svg>
+</div>
+
+<div class="scene clip" id="sc-s5" data-start="28.6" data-duration="8.1" data-track-index="1">
+  <div class="term" id="v-term">
+    <div class="tb"><i></i><i></i><i></i></div>
+    <div class="tl" id="v-t1">$ revisar_red --alertas</div>
+    <div class="tl" id="v-t2">Revisando 24 equipos...</div>
+    <div class="tl ok" id="v-t3">3 alertas encontradas</div>
+  </div>
+  <div class="chips"><span id="v-c1">Redes</span><span id="v-c2">Linux</span><span id="v-c3">Herramientas de seguridad</span></div>
+  <div class="trophy" id="v-tro"><svg width="86" height="86" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#181B45"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" fill="none" stroke="#181B45" stroke-width="2"/><rect x="10.5" y="13.5" width="3" height="4" fill="#181B45"/><rect x="7.5" y="17.5" width="9" height="3" rx="1" fill="#181B45"/></svg>Torneos de hackeo</div>
+</div>
+
+<div class="scene clip" id="sc-s6" data-start="36.7" data-duration="6.6" data-track-index="1">
+  <div class="kick" id="v-k6">Te especializas en</div>
+  <div class="cards">
+    <div class="card" id="v-d1"><span class="ic"><svg width="70" height="70" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="#FFC533"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#0E9AA7"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#D1226B"/></svg></span><b>Análisis de seguridad</b></div>
+    <div class="card" id="v-d2"><span class="ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#F4F5FA" stroke-width="2.4" stroke-linecap="round"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M4 20l2 2 3-3"/><path d="M13 7h8M13 14h8M13 21h8" stroke="#FFC533"/></svg></span><b>Auditoría de sistemas</b></div>
+    <div class="card" id="v-d3"><span class="ic"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M6 18v-6a6 6 0 0 1 12 0v6z" fill="#D1226B"/><rect x="4" y="18" width="16" height="3" rx="1" fill="#F4F5FA"/><path d="M12 2v2M3.5 6l1.5 1.4M20.5 6L19 7.4" stroke="#FFC533" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Respuesta a incidentes</b></div>
+  </div>
+</div>
+
+<div class="scene clip" id="sc-s7" data-start="43.3" data-duration="10.1" data-track-index="1">
+  <div class="kick" id="v-k7">¿Dónde trabajarías?</div>
+  <div class="where">
+    <div id="v-w1"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M2.5 9L12 3.8 21.5 9z" fill="#FFC533"/><rect x="5" y="10.5" width="2.4" height="7.5" fill="#F4F5FA"/><rect x="10.8" y="10.5" width="2.4" height="7.5" fill="#F4F5FA"/><rect x="16.6" y="10.5" width="2.4" height="7.5" fill="#F4F5FA"/><rect x="3" y="18.8" width="18" height="2.4" rx="1" fill="#0E9AA7"/></svg>Bancos<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div id="v-w2"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M2.5 4h3l2.4 10h10.2l2-7H7" fill="none" stroke="#F4F5FA" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="19" r="1.9" fill="#FFC533"/><circle cx="17" cy="19" r="1.9" fill="#FFC533"/></svg>Tiendas en línea<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div id="v-w3"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M12 10.5V21M8 21h8" stroke="#F4F5FA" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="9" r="2.2" fill="#FFC533"/><path d="M7.6 4.6a6.2 6.2 0 0 0 0 8.8M16.4 4.6a6.2 6.2 0 0 1 0 8.8" fill="none" stroke="#0E9AA7" stroke-width="2.2" stroke-linecap="round"/></svg>Telecom<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div id="v-w4"><svg width="110" height="110" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#F4F5FA"/><path d="M12 7v10M7 12h10" stroke="#D1226B" stroke-width="3.2" stroke-linecap="round"/></svg>Hospitales<span class="ok"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <div class="banner" id="v-ban">Buscan gente que sepa esto</div>
+</div>
+
+<div class="scene clip" id="sc-s8" data-start="53.4" data-duration="6" data-track-index="1">
+  <svg id="v-rumbi" width="380" height="380" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 10c4-8 12-8 14-4-6 1-10 4-14 8z" fill="#0E9AA7" stroke="#F4F5FA" stroke-width="2"/>
+    <circle cx="50" cy="56" r="38" fill="#FFC533" stroke="#F4F5FA" stroke-width="4"/>
+    <circle cx="37" cy="50" r="6" fill="#181B45"/><circle cx="63" cy="50" r="6" fill="#181B45"/>
+    <circle cx="39" cy="48" r="2" fill="#fff"/><circle cx="65" cy="48" r="2" fill="#fff"/>
+    <ellipse cx="28" cy="64" rx="6" ry="4" fill="#D1226B" opacity=".6"/><ellipse cx="72" cy="64" rx="6" ry="4" fill="#D1226B" opacity=".6"/>
+    <path d="M40 68q10 9 20 0" fill="none" stroke="#181B45" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="cta" id="v-cta">Prueba el reto</div>
+  <div class="v-tagline" id="v-tag">Rumbo orienta, no decide.</div>
+</div>
+
+
+<!-- subtítulos -->
+<div class="cap clip" data-start="0.1" data-duration="3" data-track-index="2">¿Te llegó un mensaje diciendo que <em>ganaste un premio</em>?</div>
+<div class="cap clip" data-start="3.1" data-duration="4.4" data-track-index="2">Es una <em>trampa</em>. Alguien trabaja para que no caigas.</div>
+<div class="cap clip" data-start="7.6" data-duration="1.6" data-track-index="2">Eso es <em>Ciberseguridad</em>:</div>
+<div class="cap clip" data-start="9.2" data-duration="4.1" data-track-index="2">proteger cuentas, datos y sistemas de los <em>ataques</em>.</div>
+<div class="cap clip" data-start="13.4" data-duration="2.18" data-track-index="2"><em>Proteger</em> empresas de ataques,</div>
+<div class="cap clip" data-start="15.58" data-duration="3.92" data-track-index="2">e <em>investigar</em> qué pasó cuando alguien logra entrar.</div>
+<div class="cap clip" data-start="19.6" data-duration="3.44" data-track-index="2">Hay empresas que te contratan para que las <em>hackees</em>.</div>
+<div class="cap clip" data-start="23.04" data-duration="5.56" data-track-index="2">Con <em>permiso</em>: encuentras el hueco y ayudas a cerrarlo.</div>
+<div class="cap clip" data-start="28.7" data-duration="3.73" data-track-index="2">Manejarás <em>redes, Linux</em> y herramientas de seguridad.</div>
+<div class="cap clip" data-start="32.43" data-duration="4.27" data-track-index="2">Hay <em>torneos de hackeo</em> donde resuelves acertijos en equipo.</div>
+<div class="cap clip" data-start="36.8" data-duration="1.53" data-track-index="2">Te puedes <em>especializar</em> en:</div>
+<div class="cap clip" data-start="38.33" data-duration="4.97" data-track-index="2">análisis, auditoría o <em>respuesta a incidentes</em>.</div>
+<div class="cap clip" data-start="43.4" data-duration="5.66" data-track-index="2"><em>Bancos</em>, tiendas en línea, telecom y hospitales…</div>
+<div class="cap clip" data-start="49.06" data-duration="4.34" data-track-index="2">…buscan gente que sepa <em>proteger sus datos</em>.</div>
+<div class="cap clip" data-start="53.5" data-duration="1.36" data-track-index="2">¿Te late?</div>
+<div class="cap clip" data-start="54.86" data-duration="4.54" data-track-index="2">Prueba el reto en <em>Rumbo</em>.</div>
+
+</div>
+        <button class="bigplay" id="bigplay" aria-label="Reproducir el video"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button>
+      </div>
+      <div class="ctrl">
+        <button class="pp" id="pp" aria-label="Reproducir"><svg id="ppi" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#181B45"/></svg></button>
+        <input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Avance del video">
+        <span class="tm" id="tm">0:00 / 0:59</span>
+      </div>
+      <a class="yt" href="https://www.youtube.com/results?search_query=qu%C3%A9%20hace%20un%20analista%20de%20ciberseguridad%20hacker%20%C3%A9tico" target="_blank" rel="noopener noreferrer"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#D1226B"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>Ver más videos en YouTube</a>
+      <audio id="narr" src="narracion.mp3" preload="auto"></audio>
+    </section>
+    <section class="rcol" id="rcol" aria-labelledby="hr">
+      <p class="colh" id="hr"><i style="background:var(--lagoD)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/></svg></i>Reto</p>
+      <div class="soc" id="soc"></div>
+    </section>
+  </div>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+// Línea de tiempo del video (GSAP), formato HyperFrames: timeline pausada en window.__timelines[id].
+// T trae el inicio de cada escena en segundos (sale de tiempos.json, que arma voz.mjs según lo que dura la voz).
+(function () {
+  var T = {"DUR":59.4,"cierre":53.4,"seg":[[0,7.5],[7.5,5.8],[13.3,6.2],[19.5,9.1],[28.6,8.1],[36.7,6.6],[43.3,10.1],[53.4,6]],"s1":0,"s2":7.5,"s3":13.3,"s4":19.5,"s5":28.6,"s6":36.7,"s7":43.3,"s8":53.4};
+  var ID = "ciberseguridad";
+  var DUR = T.DUR;
+  var q = function (s) { return document.querySelector('#stage ' + s); };
+  var qa = function (s) { return document.querySelectorAll('#stage ' + s); };
+  var tl = gsap.timeline({ paused: true });
+
+  // visibilidad de clips según data-start / data-duration (sirve en la app y en el render)
+  qa('.clip').forEach(function (el) {
+    var a = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+    gsap.set(el, { autoAlpha: a === 0 ? 1 : 0 });
+    if (a > 0) tl.set(el, { autoAlpha: 1 }, a);
+    if (a + d < DUR - 0.01) tl.set(el, { autoAlpha: 0 }, a + d);
+  });
+  // subtítulos con rebote
+  qa('.cap').forEach(function (el) {
+    tl.from(el, { y: 40, scale: .94, duration: .28, ease: 'back.out(2)' }, parseFloat(el.dataset.start));
+  });
+  // barra de progreso tipo historias
+  qa('.v-seg i').forEach(function (el, i) {
+    tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: T.seg[i][1], ease: 'none' }, T.seg[i][0]);
+  });
+  tl.fromTo('#v-grid', { y: 0 }, { y: 270, duration: DUR, ease: 'none' }, 0);
+
+  var a;
+    // 1 · gancho
+  a = T.s1;
+  tl.from('#v-n1', { y: -760, duration: .7, ease: 'back.out(1.3)' }, a + .15);
+  tl.to('#v-n1', { x: 16, duration: .06, repeat: 7, yoyo: true, ease: 'none' }, a + 2.6);
+  tl.from('#v-st1', { scale: 2.8, autoAlpha: 0, duration: .32, ease: 'power3.in' }, a + 3.4);
+  tl.to('#v-n1', { scale: .94, opacity: .55, duration: .3 }, a + 3.7);
+
+  // 2 · qué es
+  a = T.s2;
+  tl.from('#v-k2', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.to('#v-shp', { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, a + .3);
+  tl.from('#v-lock', { scale: 0, svgOrigin: '130 165', duration: .5, ease: 'back.out(2.2)' }, a + 1.4);
+  tl.from(['#v-o1', '#v-o2', '#v-o3'], { y: 50, autoAlpha: 0, duration: .35, stagger: .3, ease: 'back.out(2)' }, a + 2.1);
+
+  // 3 · qué harás
+  a = T.s3;
+  tl.from('#v-p3a', { x: -1000, duration: .5, ease: 'power3.out' }, a + .1);
+  [0, 1, 2].forEach(function (i) {
+    tl.fromTo('#v-a' + i, { x: 0, autoAlpha: 1 }, { x: 450, duration: .5, ease: 'power2.in' }, a + .7 + i * .3);
+    tl.to('#v-a' + i, { x: 300, autoAlpha: 0, duration: .35, ease: 'power2.out' }, a + 1.2 + i * .3);
+  });
+  tl.fromTo('#v-srv', { y: 0 }, { y: -8, duration: .12, repeat: 5, yoyo: true }, a + 1.2);
+  tl.from('#v-p3b', { x: 1000, duration: .5, ease: 'power3.out' }, a + 2.3);
+  tl.fromTo('#v-bad', { backgroundColor: 'rgba(209,34,107,0)' }, { backgroundColor: 'rgba(209,34,107,1)', duration: .3, repeat: 3, yoyo: true }, a + 3.4);
+  tl.set('#v-bad', { backgroundColor: 'rgba(209,34,107,1)' }, a + 4.6);
+
+  // 4 · hacker ético: con permiso, encuentra el hueco y lo cierra
+  a = T.s4;
+  tl.from('#v-k4', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from('#v-perm', { scale: 0, rotation: -20, duration: .5, ease: 'back.out(2.2)' }, a + .6);
+  tl.set('#v-patch', { y: -420, autoAlpha: 0 }, a);
+  tl.fromTo('#v-mag', { x: -300 }, { x: 160, duration: .9, ease: 'sine.inOut' }, a + 1.4);
+  tl.to('#v-mag', { x: 0, duration: .8, ease: 'back.out(1.4)' }, a + 2.3);
+  tl.fromTo('#v-gap', { opacity: 1 }, { opacity: .35, duration: .25, repeat: 5, yoyo: true }, a + 3.1);
+  tl.to('#v-mag', { autoAlpha: 0, scale: .6, svgOrigin: '399 140', duration: .3 }, a + 4.4);
+  tl.to('#v-patch', { y: 0, autoAlpha: 1, duration: .55, ease: 'bounce.out' }, a + 4.6);
+
+  // 5 · qué manejarás
+  a = T.s5;
+  tl.from('#v-term', { y: 80, autoAlpha: 0, duration: .4 }, a + .1);
+  ['#v-t1', '#v-t2', '#v-t3'].forEach(function (s, i) {
+    tl.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .6, ease: 'steps(18)' }, a + .5 + i * .7);
+  });
+  tl.from(['#v-c1', '#v-c2', '#v-c3'], { y: -500, rotation: function (i) { return [-14, 10, -6][i]; }, autoAlpha: 0, duration: .7, stagger: .35, ease: 'bounce.out' }, a + 1.6);
+  tl.from('#v-tro', { scale: 0, rotation: 12, duration: .5, ease: 'back.out(2.4)' }, a + 3.9);
+  tl.to('#v-tro', { rotation: -3, duration: .25, repeat: 5, yoyo: true, ease: 'sine.inOut' }, a + 4.5);
+
+  // 6 · especialidades
+  a = T.s6;
+  tl.from('#v-k6', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from(['#v-d1', '#v-d2', '#v-d3'], { x: 900, duration: .5, stagger: .55, ease: 'back.out(1.4)' }, a + 1.4);
+
+  // 7 · dónde trabajarías
+  a = T.s7;
+  tl.from('#v-k7', { y: 60, autoAlpha: 0, duration: .4 }, a + .1);
+  tl.from(['#v-w1', '#v-w2', '#v-w3', '#v-w4'], { scale: .4, autoAlpha: 0, duration: .45, stagger: .45, ease: 'back.out(2)' }, a + .5);
+  tl.from(qa('.where .ok'), { scale: 0, duration: .35, stagger: .25, ease: 'back.out(3)' }, a + 3.0);
+  tl.from('#v-ban', { y: 120, autoAlpha: 0, duration: .5, ease: 'back.out(1.8)' }, a + 4.4);
+
+
+  // cierre (igual en todas las carreras)
+  a = T.cierre;
+  tl.from('#v-rumbi', { y: 300, autoAlpha: 0, duration: .6, ease: 'back.out(1.6)' }, a + .1);
+  tl.to('#v-rumbi', { y: -24, duration: .35, repeat: 7, yoyo: true, ease: 'sine.inOut' }, a + .8);
+  tl.from('#v-cta', { scale: 0, duration: .45, ease: 'back.out(2.4)' }, a + 1.3);
+  tl.to('#v-cta', { scale: 1.06, duration: .4, repeat: 5, yoyo: true, ease: 'sine.inOut' }, a + 2.0);
+  tl.from('#v-tag', { autoAlpha: 0, duration: .4 }, a + 2.2);
+
+  tl.set({}, {}, DUR);
+  window.__timelines = window.__timelines || {};
+  window.__timelines[ID] = tl;
+})();
+
+</script>
+<script>
+window.RUMBO_CFG = {"id":"ciberseguridad","codigo":"C04","dur":59.4,"poster":4.4};
+
+</script>
+<script>
+// Reto de Ciberseguridad: turno tranquilo en el centro de seguridad.
+// Sin reloj ni vidas: si te equivocas, ves una pista y vuelves a intentar.
+window.RUMBO_RETO = (() => {
+const ESCUDO = '<svg width="110" height="127" viewBox="0 0 260 300" aria-hidden="true"><path d="M130 12 L240 52 V140 C240 210 190 262 130 288 C70 262 20 210 20 140 V52 Z" fill="rgba(14,154,167,.2)" stroke="#0E9AA7" stroke-width="12" stroke-linejoin="round"/><path d="M106 137 v-18 a24 24 0 0 1 48 0 v18" fill="none" stroke="#F4F5FA" stroke-width="10"/><rect x="92" y="135" width="76" height="62" rx="10" fill="#FFC533" stroke="#F4F5FA" stroke-width="6"/></svg>';
+const LUPA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>';
+
+function intro(R) {
+  R.intro({
+    arte: ESCUDO,
+    titulo: 'Un turno en el centro de seguridad',
+    lead: 'Ayuda a Sofía, estudiante de 5.º, a cuidar su cuenta. Así trabaja un analista de ciberseguridad.',
+    niveles: ['Revisa 5 mensajes: ¿real o trampa?', 'Arma una contraseña fuerte.', 'Recupera una cuenta robada en 3 pasos.'],
+  });
+}
+const start = R => level1(R, 0);
+
+/* ---------- nivel 1: bandeja ---------- */
+const MSG = [
+  { ch: 'SMS', c: '#D1226B', from: 'BANCO-INKA', addr: 'SMS de un número corto', body: 'Tu cuenta fue [[BLOQUEADA]]. [[Ingresa YA]] para evitar el cierre definitivo.', link: 'Desbloquear cuenta', url: 'bancoinka-seguridad.co/validar', trap: true,
+    hints: ['Fíjate en <b>cómo te habla</b>: ¿te asusta o te apura?', 'Toca «Revisar enlace». ¿Es la página del banco o una parecida con otro final?'],
+    clues: ['Te asusta con un bloqueo para que actúes sin pensar.', 'Te apura. Un banco no te da minutos para salvar tu cuenta.', 'El enlace no es del banco: tiene un guion de más y termina en .co.'] },
+  { ch: 'Correo', c: '#0E9AA7', from: 'Colegio San Martín', addr: 'avisos@colegiosanmartin.edu.pe', body: 'Les recordamos que la reunión de padres es el viernes a las 6 p. m. en el aula de 5.º B.', link: 'Ver agenda del aula', url: 'colegiosanmartin.edu.pe/agenda', trap: false,
+    hints: ['¿Te pide contraseña, plata o datos personales?', 'Compara el correo y el enlace: los dos terminan en <b>colegiosanmartin.edu.pe</b>.'],
+    why: 'Viene del colegio, el enlace va al mismo sitio, no pide datos ni plata y habla de una reunión que ya esperabas.' },
+  { ch: 'Correo', c: '#7B4FD0', from: 'Juegos Nube', addr: 'premios@juegos-nube-gratis.xyz', body: '¡Ganaste [[5,000 gemas gratis]]! Solo [[inicia sesión con tu correo y contraseña]] para recibirlas.', link: 'Reclamar gemas', url: 'juegos-nube-gratis.xyz/login', trap: true,
+    hints: ['¿Participaste en algún sorteo? Un premio que no pediste es sospechoso.', 'Ningún premio de verdad necesita tu <b>contraseña</b>.'],
+    clues: ['Un premio que no pediste.', 'Te pide tu contraseña. Ningún premio real la necesita.', 'La dirección es rara y termina en .xyz.'] },
+  { ch: 'Correo', c: '#E0661C', from: 'Tienda Andes', addr: 'pedidos@tiendaandes.pe', body: 'Tu pedido #48213 ya llegó a la agencia. Puedes ver el seguimiento en la app de la tienda.', link: null, trap: false,
+    hints: ['¿Hay algún enlace para tocar o te pide algún dato?', 'Te manda a la app de la tienda que ya usas, con un pedido que reconoces.'],
+    why: 'No trae enlace ni pide datos. Te manda a la app oficial y el número de pedido es el tuyo.' },
+  { ch: 'Correo', c: '#D1226B', from: 'Banco Inka', addr: 'notificaciones@bancoinka.pe', body: 'Actualizamos nuestros términos. Revisa tu estado de cuenta del mes.', link: 'Ver estado de cuenta', url: 'bancoinka.pe.validar-datos.ru/login', trap: true,
+    hints: ['El remitente se ve real. Esta vez la pista está en el <b>enlace</b>: revísalo.', 'En una dirección web manda <b>lo que va justo antes de la primera barra /</b>. Aquí eso es validar-datos.ru, no bancoinka.pe.'],
+    clues: ['El remitente parece real, pero el enlace no: lo que manda es el final, validar-datos.ru.'] },
+];
+
+function level1(R, i) {
+  R.level = 1;
+  const m = MSG[i], $ = R.$; let k = 0, solved = false;
+  const body = m.body.replace(/\[\[(.+?)\]\]/g, (_, t) => `<mark class="clue" data-n="${++k}">${t}</mark>`);
+  const linkN = m.trap && m.link ? k + 1 : null;
+  R.soc.innerHTML = `${R.hud('Nivel 1 de 3 · ¿Real o trampa?')}
+    <div class="mdots" aria-label="Mensaje ${i + 1} de ${MSG.length}">${MSG.map((_, j) => `<i class="${j < i ? 'ok' : j === i ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="gbody">
+      ${i === 0 ? '<div class="howto"><b>Cómo se juega:</b> lee el mensaje con calma. Si trae un botón, toca «Revisar enlace» para ver a dónde lleva de verdad. Luego elige.</div>' : ''}
+      <div class="msg pop">
+        <div class="mh"><span class="chan" style="background:${m.c}">${m.ch}</span><b>${m.from}</b><small>${m.addr}</small></div>
+        <p>${body}</p>
+        ${m.link ? `<div class="fake" aria-hidden="true">${m.link}</div><div class="real" id="real" hidden>Ese botón lleva a: <code${linkN ? ` class="clue" data-n="${linkN}"` : ''}>${m.url}</code></div>` : ''}
+      </div>
+      ${m.link ? `<button class="gbtn inspect" id="insp">${LUPA}<span>Revisar enlace</span></button>` : ''}
+      <div id="hint"></div>
+      <div class="two" id="dec"><button class="gbtn l" data-t="0">Es real</button><button class="gbtn p" data-t="1">Es trampa</button></div>
+      <div id="out" aria-live="polite"></div>
+    </div>`;
+  R.pistas($('#hint'), m.hints);
+  const reveal = () => { const r = $('#real'); if (!r || !r.hidden) return; r.hidden = false; const b = $('#insp'); b.disabled = true; b.lastChild.textContent = 'Enlace revisado'; R.beep(1200, .05); };
+  $('#insp') && $('#insp').addEventListener('click', reveal);
+  R.soc.querySelectorAll('#dec button').forEach(b => b.addEventListener('click', () => {
+    if (solved) return;
+    const ok = (b.dataset.t === '1') === m.trap;
+    if (!ok) {
+      R.soft(); b.disabled = true;
+      $('#out').innerHTML = `<div class="verdict try"><b>Mmm, mira otra vez.</b><p>${m.trap ? 'Hay algo raro en este mensaje.' : 'Este mensaje tiene buenas señales.'} Toca «Ver pista» si quieres ayuda.</p></div>`;
+      return;
+    }
+    solved = true; R.good(); R.star();
+    reveal();
+    R.soc.querySelectorAll('.clue').forEach((c, j) => setTimeout(() => c.classList.add('on'), R.RM ? 0 : 180 * j));
+    $('#dec').innerHTML = `<button class="gbtn y" id="nx" style="grid-column:span 2">${i < MSG.length - 1 ? 'Siguiente mensaje' : 'Ir al nivel 2'}</button>`;
+    $('#out').innerHTML = `<div class="verdict ok"><b>¡Bien visto! ${m.trap ? 'Era una trampa.' : 'Era real.'}</b>${m.trap ? `<ol>${m.clues.map(c => `<li>${c}</li>`).join('')}</ol>` : `<p>${m.why}</p>`}</div>`;
+    $('#nx').addEventListener('click', () => i < MSG.length - 1 ? level1(R, i + 1) : level2(R));
+    $('#nx').focus({ preventScroll: true });
+  }));
+  R.focusFirst();
+}
+
+/* ---------- nivel 2: contraseña ---------- */
+function level2(R) {
+  R.level = 2;
+  const $ = R.$;
+  R.soc.innerHTML = `${R.hud('Nivel 2 de 3 · Contraseña fuerte')}
+    <h2>Arma una contraseña fuerte para Sofía</h2>
+    <div class="gbody">
+      <div class="howto"><b>Cómo se juega:</b> escribe una contraseña de práctica. Las casillas se marcan solas. Cuando la barra diga «Fuerte», guárdala. No escribas una que uses de verdad: no se guarda nada.</div>
+      <input class="pw" id="pw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sofia123" aria-label="Contraseña de práctica">
+      <div><div class="mlabel"><span>Fuerza</span><span id="pl">Escribe algo</span></div><div class="meter" style="margin-top:6px"><i id="pm"></i></div></div>
+      <ul class="checks" id="ck"></ul>
+      <div id="hint"></div>
+      <button class="gbtn y" id="save" disabled>Guardar contraseña</button>
+    </div>`;
+  R.pistas($('#hint'), [
+    'Un truco fácil: junta <b>tres palabras</b> que no tengan nada que ver entre sí.',
+    'Sepáralas con un guion, pon mayúscula al inicio de cada una y agrega un número. Por ejemplo: <code>Llama-Azul-Tacna-27</code>',
+    'Ahora inventa la tuya con el mismo truco. Larga, fácil de recordar y difícil de adivinar.',
+  ]);
+  const COMMON = ['123', 'abc', 'qwerty', 'password', 'contrase', 'sofia', '111', '000', 'clave'];
+  const rules = [
+    ['12 caracteres o más', p => p.length >= 12],
+    ['Mayúsculas y minúsculas', p => /[a-zñ]/.test(p) && /[A-ZÑ]/.test(p)],
+    ['Al menos un número', p => /\d/.test(p)],
+    ['Algún símbolo, como - ! # .', p => /[^A-Za-z0-9ñÑ\s]/.test(p)],
+    ['Sin cosas obvias: tu nombre, 123, qwerty…', p => p.length > 0 && !COMMON.some(c => p.toLowerCase().includes(c))],
+  ];
+  const LV = [['Muy débil', '#D1226B'], ['Muy débil', '#D1226B'], ['Débil', '#E0661C'], ['Regular', '#FFC533'], ['Fuerte', '#0E9AA7'], ['Muy fuerte', '#3FBF7F']];
+  let reached = false;
+  const upd = () => {
+    const p = $('#pw').value, res = rules.map(([, f]) => f(p)); let s = res.filter(Boolean).length;
+    if (!res[0] && s > 3) s = 3; // sin largo no pasa de regular
+    $('#ck').innerHTML = rules.map(([t], k) => `<li class="${res[k] ? 'ok' : ''}"><i>${res[k] ? '✓' : ''}</i>${t}</li>`).join('');
+    const [lab, col] = p ? LV[s] : ['Escribe algo', '#2C3066'];
+    $('#pl').textContent = lab; $('#pm').style.width = (p ? Math.max(8, s / 5 * 100) : 0) + '%'; $('#pm').style.background = col;
+    const okNow = s >= 4; $('#save').disabled = !okNow;
+    if (okNow && !reached) { reached = true; R.good(); }
+  };
+  $('#pw').addEventListener('input', upd); upd();
+  $('#save').addEventListener('click', () => { R.star(); $('#pw').value = ''; level3(R, 0); });
+  R.focusFirst();
+}
+
+/* ---------- nivel 3: cuenta robada ---------- */
+const INC = [
+  { q: 'A Sofía le robaron su cuenta de la red social. ¿Qué hace primero?', o: ['Recuperar la cuenta, cambiar la contraseña y cerrar las sesiones abiertas', 'Borrar la cuenta para siempre', 'Publicar que la hackearon y esperar'], a: 0,
+    hints: ['Piensa en el ladrón: ¿qué lo deja <b>afuera</b> lo antes posible?'], w: 'Primero se corta el acceso del atacante: contraseña nueva y cerrar las sesiones en otros equipos.' },
+  { q: 'Ya recuperó la cuenta. ¿Qué evita que vuelva a pasar?', o: ['Usar la misma contraseña en todo, para no olvidarla', 'Activar la verificación en dos pasos', 'Desinstalar la app del celular'], a: 1,
+    hints: ['Busca la opción que pide <b>algo más</b> que la contraseña para entrar.'], w: 'Con la verificación en dos pasos, aunque alguien sepa la contraseña, también necesita un código que llega a su celular.' },
+  { q: 'El atacante escribió a sus amigos pidiendo plata. ¿Qué hace?', o: ['Responderle al atacante para asustarlo', 'No contarle a nadie', 'Avisar a sus contactos que ignoren esos mensajes'], a: 2,
+    hints: ['¿Quiénes podrían caer ahora? Piensa en cómo <b>ayudarlos</b>.'], w: 'Avisar a tiempo evita que otros caigan. Eso también es responder a un incidente.' },
+];
+function level3(R, i) {
+  R.level = 3;
+  const s = INC[i], $ = R.$;
+  R.soc.innerHTML = `${R.hud('Nivel 3 de 3 · Cuenta robada')}
+    <div class="mdots" aria-label="Paso ${i + 1} de 3">${INC.map((_, j) => `<i class="${j < i ? 'ok' : j === i ? 'now' : ''}"></i>`).join('')}</div>
+    <div class="gbody">
+      ${i === 0 ? '<div class="howto"><b>Cómo se juega:</b> eres quien responde al ataque. Elige el mejor paso. Si no es ese, prueba otro.</div>' : ''}
+      <p class="lead" style="margin:0;font-size:16px;color:#fff;font-weight:600">${s.q}</p>
+      <div class="opts">${s.o.map((t, k) => `<button class="opt" data-k="${k}">${t}</button>`).join('')}</div>
+      <div id="hint"></div>
+      <div id="out" aria-live="polite"></div>
+    </div>`;
+  R.pistas($('#hint'), s.hints);
+  R.soc.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k;
+    if (k !== s.a) {
+      R.soft(); b.disabled = true; b.classList.add('no');
+      $('#out').innerHTML = '<div class="verdict try"><b>Ese no es el mejor paso.</b><p>Prueba con otra opción. La pista te puede ayudar.</p></div>';
+      return;
+    }
+    R.good(); R.star();
+    R.soc.querySelectorAll('.opt').forEach(x => { x.disabled = true; });
+    b.classList.add('right');
+    $('#out').innerHTML = `<div class="verdict ok"><b>¡Eso es!</b><p>${s.w}</p></div><button class="gbtn y" id="nx" style="width:100%;margin-top:10px">${i < 2 ? 'Siguiente paso' : 'Terminar el turno'}</button>`;
+    $('#nx').addEventListener('click', () => i < 2 ? level3(R, i + 1) : fin(R));
+    $('#nx').focus({ preventScroll: true });
+  }));
+  R.focusFirst();
+}
+
+function fin(R) {
+  R.final({
+    titulo: '¡Buen turno, analista!',
+    cerca: 'Ingeniería de Software o Redes y Computación en la Nube',
+    mapa: [
+      { nombre: 'Análisis de seguridad', hiciste: 'Nivel 1: revisaste mensajes y enlaces.', icono: '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="#FFC533"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#0E9AA7"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#D1226B"/></svg>' },
+      { nombre: 'Auditoría de sistemas', hiciste: 'Nivel 2: revisaste si una contraseña cumple las reglas.', icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4F5FA" stroke-width="2.4" stroke-linecap="round"><path d="M4 6l2 2 3-3M4 13l2 2 3-3"/><path d="M13 7h8M13 14h8" stroke="#FFC533"/></svg>' },
+      { nombre: 'Respuesta a incidentes', hiciste: 'Nivel 3: recuperaste una cuenta paso a paso.', icono: '<svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 18v-6a6 6 0 0 1 12 0v6z" fill="#D1226B"/><rect x="4" y="18" width="16" height="3" rx="1" fill="#F4F5FA"/></svg>' },
+    ],
+  });
+}
+return { intro, start };
+})();
+
+</script>
+<script>
+// Reproductor del video en vivo (el audio manda el reloj) + piezas comunes del reto (R).
+(() => {
+const $ = s => document.querySelector(s);
+const C = window.RUMBO_CFG;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- reproductor ---------- */
+const D = C.dur, stage = document.getElementById('stage'), vbox = $('#vbox'), audio = $('#narr');
+const tl = window.__timelines[C.id];
+const fit = () => { if (vbox.clientWidth) stage.style.transform = `scale(${vbox.clientWidth / 1080})`; };
+new ResizeObserver(fit).observe(vbox); fit();
+$('#seek').max = D;
+let cur = 0, playing = false, clock = null;
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const total = fmt(D);
+const PLAY = '<path d="M8 5v14l11-7z" fill="#181B45"/>', PAUSE = '<rect x="6" y="5" width="4" height="14" rx="1" fill="#181B45"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#181B45"/>';
+function ui() {
+  $('#ppi').innerHTML = playing ? PAUSE : PLAY; $('#pp').setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  $('#seek').value = cur; $('#tm').textContent = `${fmt(cur)} / ${total}`;
+}
+function play() {
+  if (cur >= D - .05) seek(0);
+  $('#bigplay').hidden = true; playing = true;
+  try { audio.currentTime = cur; } catch (e) {}
+  const p = audio.play(); clock = null;
+  if (p && p.catch) p.catch(() => { clock = performance.now() - cur * 1000; });
+  ui();
+}
+function pause() { if (!playing) return; playing = false; audio.pause(); clock = null; ui(); }
+function seek(t) { cur = Math.max(0, Math.min(D, t)); tl.time(cur); try { audio.currentTime = cur; } catch (e) {} if (clock !== null) clock = performance.now() - cur * 1000; $('#bigplay').hidden = true; ui(); }
+$('#bigplay').addEventListener('click', play);
+$('#pp').addEventListener('click', () => playing ? pause() : play());
+$('#seek').addEventListener('input', e => seek(+e.target.value));
+audio.addEventListener('ended', () => { cur = D; tl.time(D); playing = false; ui(); });
+(function loop() {
+  if (playing) {
+    cur = clock !== null ? (performance.now() - clock) / 1000 : audio.currentTime;
+    if (cur >= D) { cur = D; playing = false; audio.pause(); }
+    tl.time(cur); ui();
+  }
+  requestAnimationFrame(loop);
+})();
+tl.time(C.poster); ui(); $('#tm').textContent = `0:00 / ${total}`; $('#seek').value = 0;
+
+/* ---------- sonidos suaves ---------- */
+let AC = null;
+const beep = (f, d = .08, type = 'sine', v = .04, dl = 0) => {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  const t = AC.currentTime + dl, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+};
+
+/* ---------- piezas del reto (sin reloj ni vidas) ---------- */
+const soc = $('#soc');
+const STAR = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.8 6.5 20.4l1-6.3L3 9.7l6.2-.9z" fill="#181B45"/></svg>';
+const R = {
+  soc, $, RM, beep, stars: 0, level: 0,
+  good() { beep(660, .08, 'triangle'); beep(990, .12, 'triangle', .04, .08); },
+  soft() { beep(392, .14, 'sine', .035); beep(330, .18, 'sine', .03, .12); },
+  hud(label) {
+    return `<div class="hud"><div class="lv" aria-label="Nivel ${R.level} de 3">${[1, 2, 3].map(n => `<i class="${n < R.level ? 'done' : n === R.level ? 'now' : ''}"></i>`).join('')}</div><span class="stars" id="stars" aria-label="${R.stars} estrellas">${STAR}<span>${R.stars}</span></span></div>${label ? `<div class="lvl">${label}</div>` : ''}`;
+  },
+  star(n = 1) { R.stars += n; const s = $('#stars'); if (s) { s.lastChild.textContent = R.stars; s.setAttribute('aria-label', R.stars + ' estrellas'); s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); } },
+  focusFirst() { setTimeout(() => { const b = soc.querySelector('.gbody button:not(:disabled), .gbody input'); b && b.focus({ preventScroll: true }); }, 20); },
+  pistas(el, list) {
+    let k = 0;
+    el.className = 'hint';
+    if (!list || !list.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<button class="hbtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Ver pista</span></button>`;
+    const b = el.firstChild;
+    b.addEventListener('click', () => {
+      if (k >= list.length) return;
+      const p = document.createElement('p'); p.innerHTML = list[k++]; el.appendChild(p); p.classList.add('pop');
+      beep(1100, .05, 'sine', .03);
+      b.lastChild.textContent = k < list.length ? 'Otra pista' : 'No hay más pistas';
+      b.disabled = k >= list.length;
+    });
+  },
+  intro({ arte, titulo, lead, niveles }) {
+    R.level = 0;
+    soc.innerHTML = `${R.hud('')}
+      <div class="gbody" style="margin-top:18px;text-align:center;justify-items:center">
+        ${arte}
+        <h2>${titulo}</h2>
+        <p class="lead">${lead}</p>
+        <div class="howto" style="text-align:left;width:100%">${niveles.map((n, i) => `<div><b>Nivel ${i + 1}.</b> ${n}</div>`).join('')}</div>
+        <p class="lead" style="margin:0;font-size:13.5px">Sin reloj y sin vidas. Puedes pedir pistas cuando quieras.</p>
+        <button class="gbtn p" id="start" style="width:100%">Empezar</button>
+      </div>`;
+    $('#start').addEventListener('click', () => { beep(880, .06); window.RUMBO_RETO.start(R); });
+  },
+  final({ titulo, mapa, cerca }) {
+    R.level = 4;
+    beep(523, .1, 'triangle'); beep(659, .1, 'triangle', .04, .1); beep(784, .1, 'triangle', .04, .2); beep(1046, .18, 'triangle', .04, .3);
+    soc.innerHTML = `${R.hud('Reto terminado')}
+      <div class="gbody" style="margin-top:10px">
+        <div class="done-card pop"><small>Completaste los 3 niveles</small><b>${titulo}</b><small>${R.stars} estrellas</small></div>
+        <p class="lead" style="margin:4px 0 0;color:#fff;font-weight:700" id="rq">¿Qué nivel disfrutaste más?</p>
+        <div class="map" role="group" aria-labelledby="rq">${mapa.map((m, k) => `<button data-k="${k}">${m.icono}<span><b>${m.nombre}</b>${m.hiciste}</span></button>`).join('')}
+          <button data-k="-1"><span style="width:26px"></span><span><b>Ninguno mucho</b>También sirve saberlo.</span></button></div>
+        <div id="rout" aria-live="polite"></div>
+        <button class="gbtn" id="again">Jugar otra vez</button>
+      </div>`;
+    soc.querySelectorAll('.map button').forEach(b => b.addEventListener('click', () => {
+      soc.querySelectorAll('.map button').forEach(x => x.classList.toggle('sel', x === b));
+      const k = +b.dataset.k;
+      $('#rout').innerHTML = `<div class="verdict ok"><p>${k >= 0 ? `Anotado. Eso es lo que hace quien se especializa en <b>${mapa[k].nombre}</b>.` : `Anotado, y ya sabes algo valioso: qué descartar. Puedes mirar ${cerca}.`} Rumbo orienta, no decide.</p></div>`;
+      // la app puede escuchar este evento para guardar el interés del estudiante
+      window.dispatchEvent(new CustomEvent('rumbo-reto-reaccion', { detail: { carrera: C.codigo, nivel: k, especialidad: k >= 0 ? mapa[k].nombre : null, estrellas: R.stars } }));
+    }));
+    $('#again').addEventListener('click', () => { R.stars = 0; window.RUMBO_RETO.intro(R); R.focusFirst(); });
+    window.dispatchEvent(new CustomEvent('rumbo-reto-terminado', { detail: { carrera: C.codigo, estrellas: R.stars } }));
+    R.focusFirst();
+  },
+};
+window.RUMBO_RETO.intro(R);
+window.RUMBO_PLAYER = { play, pause, seek };
+})();
+
+</script>
+<script>
+// ?ver=video arranca el video; ?ver=reto lleva directo al reto (así lo abre el botón de la tarjeta)
+// ?embed=1 oculta «Todas las carreras» (la app pone su propio botón volver) y avisa a la app con postMessage.
+(() => {
+  const qs = new URLSearchParams(location.search), ver = qs.get('ver');
+  if (qs.get('embed') === '1') {
+    document.querySelector('.back').hidden = true;
+    ['rumbo-reto-terminado', 'rumbo-reto-reaccion'].forEach(tipo => window.addEventListener(tipo, e => { if (window.parent !== window) window.parent.postMessage({ tipo, ...e.detail }, '*'); }));
+  }
+  if (ver === 'reto') { document.getElementById('rcol').scrollIntoView({ block: 'start' }); const s = document.getElementById('start'); s && s.focus({ preventScroll: true }); }
+})();
+</script>
+<!--rumbo-extra-->
+<style id="rumbo-extra-css">
+.colh{justify-content:center;text-align:center}
+.rcol{justify-self:center;margin-inline:auto}
+.xabout{margin-inline:auto;text-align:center}
+.xhead{display:flex;flex-direction:column;align-items:center;text-align:center}
+.xhead .tags{justify-content:center}
+.steps{justify-content:center}
+.rv-listen{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:800 14px var(--f-b);cursor:pointer}
+.rv-listen[aria-pressed="true"]{background:var(--ink);color:#fff}
+.rv-listen:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+</style>
+<script id="rumbo-extra-js">
+// Lectura en voz alta de la descripción de la carrera (voz del navegador). Se detiene al empezar el video.
+(function () {
+  var p = document.querySelector('.xabout');
+  if (!p || !('speechSynthesis' in window)) return;
+  var ss = window.speechSynthesis, hablando = false;
+  var wrap = document.createElement('div');
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'rv-listen'; btn.setAttribute('aria-pressed', 'false');
+  var ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  function etiqueta() { btn.innerHTML = ICON + (hablando ? 'Detener' : 'Escuchar la descripción'); btn.setAttribute('aria-pressed', hablando ? 'true' : 'false'); }
+  function voz() {
+    var v = ss.getVoices(), pref = ['es-PE', 'es-MX', 'es-US', 'es-CO', 'es-AR', 'es-ES'];
+    for (var i = 0; i < pref.length; i++) for (var j = 0; j < v.length; j++) if (v[j].lang.replace('_', '-') === pref[i]) return v[j];
+    for (var k = 0; k < v.length; k++) if (/^es/i.test(v[k].lang)) return v[k];
+    return null;
+  }
+  function parar() { ss.cancel(); hablando = false; etiqueta(); }
+  function decir() {
+    ss.cancel();
+    var u = new SpeechSynthesisUtterance(p.textContent.trim());
+    u.lang = 'es-PE'; u.rate = 1;
+    var v = voz(); if (v) u.voice = v;
+    u.onstart = function () { hablando = true; etiqueta(); };
+    u.onend = u.onerror = function () { hablando = false; etiqueta(); };
+    ss.speak(u);
+  }
+  btn.addEventListener('click', function () { if (hablando) parar(); else decir(); });
+  wrap.appendChild(btn); p.insertAdjacentElement('afterend', wrap); etiqueta();
+  var narr = document.getElementById('narr');
+  if (narr) narr.addEventListener('play', parar);
+  window.addEventListener('pagehide', function () { ss.cancel(); });
+  // Lee la descripción al entrar, salvo que la app tenga la voz de Rumbi silenciada (?voz=0). Si el navegador lo bloquea, queda el botón.
+  if (new URLSearchParams(location.search).get('voz') !== '0') {
+    var intentar = function () { try { decir(); } catch (e) {} };
+    if (ss.getVoices().length) intentar(); else ss.addEventListener('voiceschanged', function once() { ss.removeEventListener('voiceschanged', once); intentar(); });
+  }
+})();
+</script>
+</body>
+</html>

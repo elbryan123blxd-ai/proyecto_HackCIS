@@ -1,0 +1,362 @@
+[
+ {
+  "codigo": "C01",
+  "slug": "ingenieria-de-sistemas",
+  "nombre": "Ingeniería de Sistemas",
+  "tipo": "Universidad",
+  "area": "Tecnología",
+  "duracion": 61.1,
+  "pagina": "carreras/ingenieria-de-sistemas/index.html"
+ },
+ {
+  "codigo": "C02",
+  "slug": "ciencia-de-datos",
+  "nombre": "Ciencia de Datos",
+  "tipo": "Universidad",
+  "area": "Tecnología",
+  "duracion": 62.2,
+  "pagina": "carreras/ciencia-de-datos/index.html"
+ },
+ {
+  "codigo": "C03",
+  "slug": "ingenieria-de-software",
+  "nombre": "Ingeniería de Software",
+  "tipo": "Universidad",
+  "area": "Tecnología",
+  "duracion": 61.7,
+  "pagina": "carreras/ingenieria-de-software/index.html"
+ },
+ {
+  "codigo": "C04",
+  "slug": "ciberseguridad",
+  "nombre": "Ciberseguridad",
+  "tipo": "Universidad",
+  "area": "Tecnología",
+  "duracion": 59.4,
+  "pagina": "carreras/ciberseguridad/index.html"
+ },
+ {
+  "codigo": "C05",
+  "slug": "ingenieria-electronica",
+  "nombre": "Ingeniería Electrónica",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 59.4,
+  "pagina": "carreras/ingenieria-electronica/index.html"
+ },
+ {
+  "codigo": "C06",
+  "slug": "ingenieria-industrial",
+  "nombre": "Ingeniería Industrial",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 64.7,
+  "pagina": "carreras/ingenieria-industrial/index.html"
+ },
+ {
+  "codigo": "C07",
+  "slug": "ingenieria-civil",
+  "nombre": "Ingeniería Civil",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 63.5,
+  "pagina": "carreras/ingenieria-civil/index.html"
+ },
+ {
+  "codigo": "C08",
+  "slug": "ingenieria-mecanica",
+  "nombre": "Ingeniería Mecánica",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 63.6,
+  "pagina": "carreras/ingenieria-mecanica/index.html"
+ },
+ {
+  "codigo": "C09",
+  "slug": "ingenieria-ambiental",
+  "nombre": "Ingeniería Ambiental",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 63,
+  "pagina": "carreras/ingenieria-ambiental/index.html"
+ },
+ {
+  "codigo": "C10",
+  "slug": "ingenieria-de-minas",
+  "nombre": "Ingeniería de Minas",
+  "tipo": "Universidad",
+  "area": "Ingeniería",
+  "duracion": 63.1,
+  "pagina": "carreras/ingenieria-de-minas/index.html"
+ },
+ {
+  "codigo": "C11",
+  "slug": "medicina-humana",
+  "nombre": "Medicina Humana",
+  "tipo": "Universidad",
+  "area": "Salud",
+  "duracion": 61.4,
+  "pagina": "carreras/medicina-humana/index.html"
+ },
+ {
+  "codigo": "C12",
+  "slug": "enfermeria",
+  "nombre": "Enfermería",
+  "tipo": "Universidad",
+  "area": "Salud",
+  "duracion": 61.5,
+  "pagina": "carreras/enfermeria/index.html"
+ },
+ {
+  "codigo": "C13",
+  "slug": "psicologia",
+  "nombre": "Psicología",
+  "tipo": "Universidad",
+  "area": "Salud",
+  "duracion": 62.7,
+  "pagina": "carreras/psicologia/index.html"
+ },
+ {
+  "codigo": "C14",
+  "slug": "odontologia",
+  "nombre": "Odontología",
+  "tipo": "Universidad",
+  "area": "Salud",
+  "duracion": 61.9,
+  "pagina": "carreras/odontologia/index.html"
+ },
+ {
+  "codigo": "C15",
+  "slug": "nutricion-y-dietetica",
+  "nombre": "Nutrición y Dietética",
+  "tipo": "Universidad",
+  "area": "Salud",
+  "duracion": 60.3,
+  "pagina": "carreras/nutricion-y-dietetica/index.html"
+ },
+ {
+  "codigo": "C16",
+  "slug": "administracion",
+  "nombre": "Administración",
+  "tipo": "Universidad",
+  "area": "Negocios",
+  "duracion": 61.9,
+  "pagina": "carreras/administracion/index.html"
+ },
+ {
+  "codigo": "C17",
+  "slug": "contabilidad",
+  "nombre": "Contabilidad",
+  "tipo": "Universidad",
+  "area": "Negocios",
+  "duracion": 63.4,
+  "pagina": "carreras/contabilidad/index.html"
+ },
+ {
+  "codigo": "C18",
+  "slug": "economia",
+  "nombre": "Economía",
+  "tipo": "Universidad",
+  "area": "Negocios",
+  "duracion": 64,
+  "pagina": "carreras/economia/index.html"
+ },
+ {
+  "codigo": "C19",
+  "slug": "marketing",
+  "nombre": "Marketing",
+  "tipo": "Universidad",
+  "area": "Negocios",
+  "duracion": 62.1,
+  "pagina": "carreras/marketing/index.html"
+ },
+ {
+  "codigo": "C20",
+  "slug": "negocios-internacionales",
+  "nombre": "Negocios Internacionales",
+  "tipo": "Universidad",
+  "area": "Negocios",
+  "duracion": 62.8,
+  "pagina": "carreras/negocios-internacionales/index.html"
+ },
+ {
+  "codigo": "C21",
+  "slug": "derecho",
+  "nombre": "Derecho",
+  "tipo": "Universidad",
+  "area": "Sociales y comunicación",
+  "duracion": 62.4,
+  "pagina": "carreras/derecho/index.html"
+ },
+ {
+  "codigo": "C22",
+  "slug": "ciencias-de-la-comunicacion",
+  "nombre": "Ciencias de la Comunicación",
+  "tipo": "Universidad",
+  "area": "Sociales y comunicación",
+  "duracion": 61.9,
+  "pagina": "carreras/ciencias-de-la-comunicacion/index.html"
+ },
+ {
+  "codigo": "C23",
+  "slug": "educacion",
+  "nombre": "Educación",
+  "tipo": "Universidad",
+  "area": "Sociales y comunicación",
+  "duracion": 61.3,
+  "pagina": "carreras/educacion/index.html"
+ },
+ {
+  "codigo": "C24",
+  "slug": "trabajo-social",
+  "nombre": "Trabajo Social",
+  "tipo": "Universidad",
+  "area": "Sociales y comunicación",
+  "duracion": 63.1,
+  "pagina": "carreras/trabajo-social/index.html"
+ },
+ {
+  "codigo": "C25",
+  "slug": "arquitectura",
+  "nombre": "Arquitectura",
+  "tipo": "Universidad",
+  "area": "Arte y diseño",
+  "duracion": 65.3,
+  "pagina": "carreras/arquitectura/index.html"
+ },
+ {
+  "codigo": "C26",
+  "slug": "diseno-grafico",
+  "nombre": "Diseño Gráfico",
+  "tipo": "Universidad",
+  "area": "Arte y diseño",
+  "duracion": 65,
+  "pagina": "carreras/diseno-grafico/index.html"
+ },
+ {
+  "codigo": "C27",
+  "slug": "desarrollo-de-software",
+  "nombre": "Desarrollo de Software",
+  "tipo": "Instituto",
+  "area": "Tecnología",
+  "duracion": 64.1,
+  "pagina": "carreras/desarrollo-de-software/index.html"
+ },
+ {
+  "codigo": "C28",
+  "slug": "redes-y-computacion-en-la-nube",
+  "nombre": "Redes y Computación en la Nube",
+  "tipo": "Instituto",
+  "area": "Tecnología",
+  "duracion": 63.4,
+  "pagina": "carreras/redes-y-computacion-en-la-nube/index.html"
+ },
+ {
+  "codigo": "C29",
+  "slug": "soporte-de-tecnologias-de-la-informacion",
+  "nombre": "Soporte de Tecnologías de la Información",
+  "tipo": "Instituto",
+  "area": "Tecnología",
+  "duracion": 62.3,
+  "pagina": "carreras/soporte-de-tecnologias-de-la-informacion/index.html"
+ },
+ {
+  "codigo": "C30",
+  "slug": "diseno-y-desarrollo-web",
+  "nombre": "Diseño y Desarrollo Web",
+  "tipo": "Instituto",
+  "area": "Tecnología",
+  "duracion": 66.8,
+  "pagina": "carreras/diseno-y-desarrollo-web/index.html"
+ },
+ {
+  "codigo": "C31",
+  "slug": "electronica-y-automatizacion-industrial",
+  "nombre": "Electrónica y Automatización Industrial",
+  "tipo": "Instituto",
+  "area": "Industria",
+  "duracion": 65.2,
+  "pagina": "carreras/electronica-y-automatizacion-industrial/index.html"
+ },
+ {
+  "codigo": "C32",
+  "slug": "mecatronica-automotriz",
+  "nombre": "Mecatrónica Automotriz",
+  "tipo": "Instituto",
+  "area": "Industria",
+  "duracion": 64.3,
+  "pagina": "carreras/mecatronica-automotriz/index.html"
+ },
+ {
+  "codigo": "C33",
+  "slug": "electricidad-industrial",
+  "nombre": "Electricidad Industrial",
+  "tipo": "Instituto",
+  "area": "Industria",
+  "duracion": 63.7,
+  "pagina": "carreras/electricidad-industrial/index.html"
+ },
+ {
+  "codigo": "C34",
+  "slug": "enfermeria-tecnica",
+  "nombre": "Enfermería Técnica",
+  "tipo": "Instituto",
+  "area": "Salud",
+  "duracion": 61.6,
+  "pagina": "carreras/enfermeria-tecnica/index.html"
+ },
+ {
+  "codigo": "C35",
+  "slug": "gastronomia",
+  "nombre": "Gastronomía",
+  "tipo": "Instituto",
+  "area": "Servicios",
+  "duracion": 61,
+  "pagina": "carreras/gastronomia/index.html"
+ },
+ {
+  "codigo": "C36",
+  "slug": "administracion-de-empresas-tecnica",
+  "nombre": "Administración de Empresas (técnica)",
+  "tipo": "Instituto",
+  "area": "Negocios",
+  "duracion": 64.5,
+  "pagina": "carreras/administracion-de-empresas-tecnica/index.html"
+ },
+ {
+  "codigo": "C37",
+  "slug": "contabilidad-tecnica",
+  "nombre": "Contabilidad (técnica)",
+  "tipo": "Instituto",
+  "area": "Negocios",
+  "duracion": 64.8,
+  "pagina": "carreras/contabilidad-tecnica/index.html"
+ },
+ {
+  "codigo": "C38",
+  "slug": "logistica-y-operaciones",
+  "nombre": "Logística y Operaciones",
+  "tipo": "Instituto",
+  "area": "Negocios",
+  "duracion": 60.6,
+  "pagina": "carreras/logistica-y-operaciones/index.html"
+ },
+ {
+  "codigo": "C39",
+  "slug": "marketing-digital-y-publicidad",
+  "nombre": "Marketing Digital y Publicidad",
+  "tipo": "Instituto",
+  "area": "Arte y diseño",
+  "duracion": 64.5,
+  "pagina": "carreras/marketing-digital-y-publicidad/index.html"
+ },
+ {
+  "codigo": "C40",
+  "slug": "turismo-y-hoteleria",
+  "nombre": "Turismo y Hotelería",
+  "tipo": "Instituto",
+  "area": "Servicios",
+  "duracion": 62.5,
+  "pagina": "carreras/turismo-y-hoteleria/index.html"
+ }
+]

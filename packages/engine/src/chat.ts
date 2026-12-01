@@ -69,7 +69,7 @@ export function deterministicReply(intent: QuickIntent | null, P: Profile, text 
     return R.top.map((x) => `• ${x.c.nombre}: ${x.c.dur} años, ${costTxt(x.c)}, afinidad ${x.s}.`).join("\n") + "\n\n¿Cuál te da más curiosidad de probar con «Un día en la vida»?";
   if (intent === "money")
     return R.top.map((x) => `• ${x.c.nombre}: ${costFit(x.c, P)} Total aproximado de pensiones: ${money(costTotals(x.c).minTotal)}–${money(costTotals(x.c).maxTotal)}.`).join("\n") +
-      "\n\nSon pensiones referenciales. Revisa becas y créditos en la pestaña Familia y confirma requisitos y fechas en la fuente oficial.";
+      "\n\nSon pensiones referenciales. Revisa becas y créditos en la pestaña Oportunidades y confirma requisitos y fechas en la fuente oficial.";
   const c = CARRERA_BY_ID[a.id]!;
   return `Puedo ayudarte con tus 3 rumbos. Prueba una pregunta rápida de abajo, o pregúntame por ${c.nombre} u otra carrera del catálogo.`;
 }

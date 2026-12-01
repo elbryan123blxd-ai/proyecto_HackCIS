@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probador del orientador</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--ink:#1d2433;--mut:#667085;--ac:#2f6fed;--line:#e3e6ec;--ok:#1a7f4b;--warn:#b7791f;--no:#8a8f99}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;flex:1}
+  header input{width:340px;max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+  button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+  button:disabled{opacity:.5;cursor:default}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;padding:12px;max-width:1100px;margin:0 auto}
+  @media(max-width:800px){main{grid-template-columns:1fr}}
+  .col{display:flex;flex-direction:column;gap:10px}
+  #chat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:300px;max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+  .m.a{background:#eef2fb;align-self:flex-start}
+  .m.u{background:var(--ac);color:#fff;align-self:flex-end}
+  .m.apoyo{background:#fff4e5;border:1px solid #f3d29b}
+  .m.bloq{background:#f3f4f6;border:1px dashed var(--no)}
+  .tag{font-size:11px;color:var(--mut);margin-top:2px}
+  #sug{display:flex;gap:6px;flex-wrap:wrap}
+  #sug button{font-size:13px;border-radius:999px}
+  form{display:flex;gap:6px}
+  form input{flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  aside .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  aside h3{margin:0 0 6px;font-size:13px}
+  .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0}
+  .bar i{display:block;height:100%;background:var(--ac)}
+  pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:11px;max-height:220px;overflow:auto}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .rec h3{margin:0}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:6px}
+  .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:middle}
+  .alto{background:var(--ok)}.medio{background:var(--warn)}.exploratorio{background:var(--no)}
+  .rec h4{margin:10px 0 2px;font-size:13px}
+  .rec ul{margin:2px 0 0;padding-left:18px}
+  .chips span{display:inline-block;background:#eef2fb;border-radius:6px;padding:1px 7px;margin:2px 3px 2px 0;font-size:12px}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--ac)}
+  .pres{padding:4px 8px;border-radius:6px;font-size:13px;margin-top:6px}
+  .pres.cabe_en_cualquiera{background:#e6f4ec}.pres.solo_economica_o_publica{background:#fdf3de}.pres.fuera{background:#f0f1f3}.pres.sin_dato{background:#f0f1f3}
+  .fam{background:#f7f8fa;border-radius:6px;padding:6px 8px;margin-top:6px}
+  .err{color:#b42318}
+</style>
+</head>
+<body>
+<header>
+  <h1>Probador del orientador vocacional <small style="color:#667085;font-weight:400">v4</small></h1>
+  <input id="api" value="" placeholder="https://TU-API.execute-api.us-east-1.amazonaws.com" title="URL de la API">
+  <button id="nuevo">Nueva conversación</button>
+</header>
+<main>
+  <div class="col">
+    <div id="chat"></div>
+    <div id="sug"></div>
+    <form id="f"><input id="t" autocomplete="off" placeholder="Escribe como si fueras un estudiante…" maxlength="600"><button class="p" id="enviar">Enviar</button></form>
+    <div><button id="ver" disabled>Ver mis opciones</button> <span id="listo" style="color:var(--mut);font-size:13px"></span></div>
+    <div id="recs" class="col"></div>
+  </div>
+  <aside class="col">
+    <div class="box"><h3>Lo que voy entendiendo</h3><div id="entiende" style="color:var(--mut)">Aún nada.</div></div>
+    <div class="box"><h3>Estado</h3><div id="estado" style="color:var(--mut)">—</div></div>
+    <div class="box"><details><summary>Perfil (JSON, depuración)</summary><pre id="json"></pre></details></div>
+  </aside>
+</main>
+<script>
+const SALUDO="Hola, soy tu guía para explorar qué estudiar. No hay respuestas correctas. Para empezar: ¿qué te gusta hacer en tu tiempo libre?";
+const FRASE={R:"Trabajar con cosas, máquinas o herramientas",I:"Investigar y resolver problemas",A:"Crear, diseñar y expresarte",S:"Ayudar y acompañar a otras personas",E:"Liderar, convencer y emprender",C:"Organizar y trabajar con orden y números"};
+const arr=a=>a==null||a===""?[]:Array.isArray(a)?a:[a];
+const $=id=>document.getElementById(id);
+let hist=[],perfil=null,turnos=0,ocupado=false;
+const api=()=>$("api").value.replace(/\/+$/,"");
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function burbuja(rol,txt,cls=""){const d=document.createElement("div");d.className="m "+rol+" "+cls;d.textContent=txt;$("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+function reiniciar(){hist=[{rol:"assistant",texto:SALUDO}];perfil=null;turnos=0;$("chat").innerHTML="";$("recs").innerHTML="";$("sug").innerHTML="";burbuja("a",SALUDO);panel(null,null);$("ver").disabled=true;$("listo").textContent=""}
+async function post(ruta,cuerpo){
+  const r=await fetch(api()+ruta,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error((j.error||r.status)+(j.detalle?": "+j.detalle:""));
+  return j;
+}
+function panel(p,e){
+  if(!p){$("entiende").textContent="Aún nada.";$("estado").textContent="—";$("json").textContent="";return}
+  const r=p.riasec||{};let h="";
+  for(const L of Object.keys(FRASE)){const o=r[L]||r[L.toLowerCase()];const pt=o&&typeof o==="object"?o.puntaje:o;
+    if(pt>=2) h+=`<div><b>${L}</b> ${esc(FRASE[L])} (${pt})<div class="bar"><i style="width:${pt*20}%"></i></div>${o&&o.evidencia&&o.evidencia.length?`<div style="color:var(--mut)">“${esc([].concat(o.evidencia).join('”, “'))}”</div>`:""}</div>`}
+  $("entiende").innerHTML=h||"Aún poco claro.";
+  if(e){$("estado").innerHTML=`Confianza: <b>${esc(e.confianza)}</b><br>Turnos: ${e.turnos}<br>Faltan: ${esc(arr(e.campos_faltantes).join(", ")||"nada")}`}
+  $("json").textContent=JSON.stringify(p,null,1);
+}
+async function enviar(texto){
+  if(ocupado||!texto.trim())return;ocupado=true;
+  $("sug").innerHTML="";burbuja("u",texto);hist.push({rol:"user",texto});turnos++;
+  const pend=burbuja("a","…");
+  try{
+    const j=await post("/chat",{historial:hist,perfil});
+    pend.textContent=j.mensaje;
+    if(j.tipo==="apoyo")pend.classList.add("apoyo");
+    if(j.tipo==="bloqueado")pend.classList.add("bloq");
+    if(j.tipo!=="conversacion"){const t=document.createElement("div");t.className="tag";t.textContent="tipo: "+j.tipo;$("chat").appendChild(t)}
+    hist.push({rol:"assistant",texto:j.mensaje});
+    if(j.perfil){perfil=j.perfil}
+    panel(perfil,j.estado);
+    if(j.estado){$("ver").disabled=turnos<2;$("listo").textContent=j.estado.listo_para_recomendar?"Ya hay suficiente información.":(turnos>=2?"Las opciones serán más generales todavía.":"")}
+    if(j.tipo==="conversacion")arr(j.sugerencias).forEach(s=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>enviar(s);$("sug").appendChild(b)});
+  }catch(e){pend.innerHTML='<span class="err">Error: '+esc(e.message)+'</span>';hist.pop();turnos--}
+  ocupado=false;$("chat").scrollTop=1e9;
+}
+const lista=(a)=>a&&a.length?"<ul>"+a.map(x=>"<li>"+esc(typeof x==="string"?x:(x.rasgo?`${x.rasgo}${x.evidencia?` — <i>“${x.evidencia}”</i>`:""}`:JSON.stringify(x)))+"</li>").join("")+"</ul>":"";
+const listaH=(a)=>(a=arr(a)).length?"<ul>"+a.map(x=>"<li>"+(typeof x==="string"?esc(x):`${esc(x.rasgo)}${x.evidencia?` — <i>“${esc(x.evidencia)}”</i>`:""}`)+"</li>").join("")+"</ul>":"";
+const chips=a=>(a=arr(a)).length?'<div class="chips">'+a.map(x=>"<span>"+esc(x)+"</span>").join("")+"</div>":"";
+const sol=n=>n==null?"—":"S/ "+Number(n).toLocaleString("es-PE");
+function tarjeta(r){
+  const m=r.mercado||{},pr=r.pension||{},ps=r.presupuesto||{},ra=r.ruta_alterna;
+  const et={alto:"Va muy con lo que me contaste",medio:"Tiene varias cosas en común contigo",exploratorio:"Vale la pena mirarla"}[r.nivel_ajuste]||r.nivel_ajuste;
+  const d=document.createElement("div");d.className="rec";
+  d.innerHTML=`<h3>${esc(r.nombre)}<span class="badge ${esc(r.nivel_ajuste)}">${esc(et)}</span></h3>
+  <div class="sub">${esc(r.tipo)} · ${esc(r.area)} · ${esc(r.duracion_anios)} años · Pensión ${sol(pr.min)}–${sol(pr.max)}/mes</div>
+  <div class="pres ${esc(ps.estado)}">${esc(ps.mensaje||"")}</div>
+  <h4>Te encaja porque…</h4>${listaH(r.por_que_te_encaja)}
+  <h4>Ten en cuenta</h4>${listaH(r.ten_en_cuenta)}
+  ${r.responde_a_tu_preocupacion?`<h4>Sobre lo que te preocupa</h4><div>${esc(r.responde_a_tu_preocupacion)}</div>`:""}
+  <h4>Requisitos</h4>${chips(r.requisitos)}
+  <h4>Cursos relacionados</h4>${chips(r.cursos_relacionados)}
+  <h4>Salidas laborales</h4>${chips(r.salidas_laborales)}
+  <h4>Cómo explorarla</h4>${listaH(r.como_explorarla)}
+  <div class="fam"><b>Para conversar en familia:</b> ${esc(r.resumen_familia)}</div>
+  ${ra?`<h4>Otra ruta hacia lo mismo</h4><div>${esc(ra.nombre)} · ${esc(ra.duracion_anios)} años · ${sol(ra.pension_min)}–${sol(ra.pension_max)}/mes<br><span style="color:var(--mut)">${esc(ra.presupuesto_mensaje||"")}</span></div>`:""}
+  <details><summary>Datos del mercado laboral (referenciales)</summary>
+    <div>${esc(m.demanda_texto||"")}</div>
+    <div>Ingreso primer año: ${m.ingreso_primer_anio?sol(m.ingreso_primer_anio.promedio):"—"} · Egresados 2018–2022: ${m.ingreso_egresados_2018_2022?`${sol(m.ingreso_egresados_2018_2022.promedio)} (p10 ${sol(m.ingreso_egresados_2018_2022.p10)} – p90 ${sol(m.ingreso_egresados_2018_2022.p90)})`:"—"}</div>
+    ${m.nota?`<div style="color:var(--mut)">${esc(m.nota)} (${esc(m.calidad_dato||"")})</div>`:""}
+  </details>`;
+  return d;
+}
+async function ver(){
+  $("ver").disabled=true;$("recs").innerHTML='<div class="rec">Preparando tus opciones…</div>';
+  try{
+    const j=await post("/recomendar",{perfil,turnos});
+    const box=$("recs");box.innerHTML="";
+    const h=document.createElement("div");h.className="rec";
+    h.innerHTML=`<b>${esc(j.mensaje_inicial)}</b><div class="tag">confianza: ${esc(j.confianza)} · explicación: ${esc(j.explicacion_origen)} (solo depuración)</div>`;box.appendChild(h);
+    arr(j.recomendaciones).forEach(r=>box.appendChild(tarjeta(r)));
+    const f=document.createElement("div");f.className="rec";
+    f.innerHTML=`<div>${esc(j.mensaje_cierre)}</div><div class="sub" style="margin-top:8px">${esc(j.aviso)}</div><div class="sub">${Object.values(j.fuentes&&typeof j.fuentes==='object'?j.fuentes:{}).map(esc).join("<br>")}</div>`;box.appendChild(f);
+    box.scrollIntoView({behavior:"smooth"});
+  }catch(e){console.error(e);$("recs").innerHTML='<div class="rec err">Error: '+esc(e.message)+"<pre>"+esc(e.stack||"")+"</pre></div>"}
+  $("ver").disabled=false;
+}
+$("f").onsubmit=e=>{e.preventDefault();const v=$("t").value;$("t").value="";enviar(v)};
+$("ver").onclick=ver;$("nuevo").onclick=reiniciar;reiniciar();
+</script>
+</body>
+</html>
